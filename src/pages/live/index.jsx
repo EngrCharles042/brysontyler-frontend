@@ -407,19 +407,6 @@ export default function LiveRoomPage({ role = "creator" }) {
         </div>
       )}
 
-      <style>{`
-        @keyframes float {
-          0% {
-            transform: translateY(0) scale(1);
-            opacity: 1;
-          }
-
-          100% {
-            transform: translateY(-200px) scale(1.5);
-            opacity: 0;
-          }
-        }
-      `}</style>
     </div>
   );
 }

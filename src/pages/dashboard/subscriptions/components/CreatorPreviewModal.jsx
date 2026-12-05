@@ -13,7 +13,6 @@ import { useCreateSubscription } from "@/hooks/usePayment";
 import { useCreatorr } from "@/hooks/useFan";
 import { useState } from "react";
 
-import "./gasc.css";
 
 export default function CreatorPreviewModal({
   creator,
@@ -555,15 +554,15 @@ export default function CreatorPreviewModal({
 
                 <div className="absolute inset-0 pointer-events-none overflow-hidden">
 
-                  <div className="moving-watermark">
+                  <div className="absolute bottom-[30px] -left-[300px] flex items-center gap-3 opacity-[.17] select-none whitespace-nowrap animate-[watermarkMove_18s_linear_infinite]">
 
                     <img
                       src="https://res.cloudinary.com/zy7u4nqi/image/upload/v1783268228/favicon2_tzcc8h.jpg"
                       alt="logo"
-                      className="watermark-logo"
+                      className="w-[42px] h-[42px] object-contain"
                     />
 
-                    <span className="watermark-text">
+                    <span className="text-[30px] font-black tracking-[5px] text-white uppercase">
                       BRYSON TYLER
                     </span>
 
@@ -597,15 +596,15 @@ export default function CreatorPreviewModal({
 
                 <div className="absolute inset-0 pointer-events-none overflow-hidden">
 
-                  <div className="moving-watermark">
+                  <div className="absolute bottom-[30px] -left-[300px] flex items-center gap-3 opacity-[.17] select-none whitespace-nowrap animate-[watermarkMove_18s_linear_infinite]">
 
                     <img
                       src="https://res.cloudinary.com/zy7u4nqi/image/upload/v1783268228/favicon2_tzcc8h.jpg"
                       alt="logo"
-                      className="watermark-logo"
+                      className="w-[42px] h-[42px] object-contain"
                     />
 
-                    <span className="watermark-text">
+                    <span className="text-[30px] font-black tracking-[5px] text-white uppercase">
                       BRYSON TYLER
                     </span>
 
