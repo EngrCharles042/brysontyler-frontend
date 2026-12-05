@@ -1,96 +1,94 @@
+import { lazy } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 
-// Layouts
+// Layouts — eager (shared chrome, stay mounted across nav)
 import AuthLayout from "@/layouts/AuthLayout";
 import AdminLayout from "@/layouts/AdminLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import DashboardSettingsLayout from "@/layouts/DashboardSettingsLayout";
 import ProfileLayout from "@/layouts/ProfileLayout";
 
-// Guards
+// Guards — eager (tiny, used everywhere)
 import ProtectedRoute from "@/guards/ProtectedRoute";
 import AuthRoute from "@/guards/AuthRoute";
 import { useAuthStore } from "@/store/useAuthStore";
+import { useEffect } from "react";
+
 // Public pages
-// import Landing from "@/pages/landing";
-import HomePage from "@/pages/home";
-import CreatorsPage from "@/pages/creators";
-import AllStreamsPage from "@/pages/all-streams";
-import LivePage from "@/pages/live";
-import OnboardingPage from "@/pages/onboarding";
+const HomePage = lazy(() => import("@/pages/home"));
+const CreatorsPage = lazy(() => import("@/pages/creators"));
+const AllStreamsPage = lazy(() => import("@/pages/all-streams"));
+const LivePage = lazy(() => import("@/pages/live"));
+const OnboardingPage = lazy(() => import("@/pages/onboarding"));
+const PublicProfilePage = lazy(() => import("./pages/PublicProfilePage"));
+const NotificationsPage = lazy(() => import("./pages/notifications"));
 
 // Auth-group pages
-import LoginPage from "@/pages/login";
-import SignupPage from "@/pages/signup";
-import ForgotPasswordPage from "@/pages/forgot-password";
-import VerifyEmailPage from "@/pages/verify-email";
-import ResetPasswordPage from "@/pages/reset-password";
-import KycPage from "@/pages/Kyc";
-import KycCompletePage from "@/pages/KycComplete";
-import CoverImagePage from "@/pages/CoverImage";
-import ProfileImagePage from "@/pages/ProfileImage";
-import CreatorPendingPage from "@/pages/CreatorPending";
-import CreatorProfilePagePage from "@/pages/CreatorProfilePage";
-import CreatorVerificationPage from "@/pages/CreatorVerification";
+const LoginPage = lazy(() => import("@/pages/login"));
+const SignupPage = lazy(() => import("@/pages/signup"));
+const ForgotPasswordPage = lazy(() => import("@/pages/forgot-password"));
+const VerifyEmailPage = lazy(() => import("@/pages/verify-email"));
+const ResetPasswordPage = lazy(() => import("@/pages/reset-password"));
+const KycPage = lazy(() => import("@/pages/Kyc"));
+const KycCompletePage = lazy(() => import("@/pages/KycComplete"));
+const CoverImagePage = lazy(() => import("@/pages/CoverImage"));
+const ProfileImagePage = lazy(() => import("@/pages/ProfileImage"));
+const CreatorPendingPage = lazy(() => import("@/pages/CreatorPending"));
+const CreatorProfilePagePage = lazy(() => import("@/pages/CreatorProfilePage"));
+const CreatorVerificationPage = lazy(() => import("@/pages/CreatorVerification"));
 
 // Admin pages
-import AdminPage from "@/pages/admin";
-import AdminPayoutsPage from "@/pages/admin/payouts";
-import AdminPendingCreatorsPage from "@/pages/admin/pending-creators";
-import AdminCreatorsPage from "@/pages/admin/creators";
-import AdminFansPage from "@/pages/admin/fans";
-import AdminLivePage from "@/pages/admin/AdminLive";
-import AdminLoginPage from "@/pages/admin/login";
-import AdminContentReviewPage from "@/pages/admin/content-review";
-import AdminNotificationsPage from "@/pages/admin/notifications";
-import AdminSecurityPage from "@/pages/admin/security";
-import AdminSettingsPage from "@/pages/admin/settings";
-import AdminGalleryPage from "@/pages/admin/brand-gallery";
-import AdminMembershipsPage from "@/pages/admin/memberships";
-import AdminReportsPage from "@/pages/admin/reports";
-import AdminLiveRoom from "@/pages/admin/AdminLive/AdminLiveRoom";
-import AdminPaymentsPage from "@/pages/admin/payments";
+const AdminPage = lazy(() => import("@/pages/admin"));
+const AdminPayoutsPage = lazy(() => import("@/pages/admin/payouts"));
+const AdminPendingCreatorsPage = lazy(() => import("@/pages/admin/pending-creators"));
+const AdminCreatorsPage = lazy(() => import("@/pages/admin/creators"));
+const AdminFansPage = lazy(() => import("@/pages/admin/fans"));
+const AdminLivePage = lazy(() => import("@/pages/admin/AdminLive"));
+const AdminLoginPage = lazy(() => import("@/pages/admin/login"));
+const AdminContentReviewPage = lazy(() => import("@/pages/admin/content-review"));
+const AdminNotificationsPage = lazy(() => import("@/pages/admin/notifications"));
+const AdminSecurityPage = lazy(() => import("@/pages/admin/security"));
+const AdminSettingsPage = lazy(() => import("@/pages/admin/settings"));
+const AdminGalleryPage = lazy(() => import("@/pages/admin/brand-gallery"));
+const AdminMembershipsPage = lazy(() => import("@/pages/admin/memberships"));
+const AdminReportsPage = lazy(() => import("@/pages/admin/reports"));
+const AdminLiveRoom = lazy(() => import("@/pages/admin/AdminLive/AdminLiveRoom"));
+const AdminPaymentsPage = lazy(() => import("@/pages/admin/payments"));
 
 // Dashboard pages
-import DashboardPage from "@/pages/dashboard";
-import DashboardContentPage from "@/pages/dashboard/content";
-import DashBoardSubscriptionsPage from "@/pages/dashboard/subscriptions"
-import DashBoardMembershipPage from "@/pages/dashboard/membership"
-import DashboardMessagesPage from "@/pages/dashboard/messages";
-import DashboardSubscribersPage from "@/pages/dashboard/subscribers";
-import DashboardHistoryPage from "@/pages/dashboard/history";
-import DashboardAnalyticsPage from "@/pages/dashboard/analytics";
-// import NotificationsPage from "@/pages/dashboard/notifications";
-import DashboardPayoutsPage from "@/pages/dashboard/payouts";
-import DashboardGalleryPage from "@/pages/dashboard/gallery";
-import DashboardCollaborationsPage from "@/pages/dashboard/collaboration";
-import DashBoardWalletPage from "@/pages/dashboard/wallet/fan";
-import CreatorWalletPage from "@/pages/dashboard/wallet/creator";
-import DashboardSettingsPage from "@/pages/dashboard/settings";
-import DashboardSettingsNotificationsPage from "@/pages/dashboard/settings/notifications";
-import DashboardSettingsSecurityPage from "@/pages/dashboard/settings/security";
-import DashboardProfilePage from "@/pages/dashboard/settings/profile";
-import DashboardSettingsSubscriptionPage from "@/pages/dashboard/settings/subscription";
-import DashboardSettingsIdentityDocsPage from "@/pages/dashboard/settings/identity-docs";
-import DashboardSettingsPreferencesPage from "@/pages/dashboard/settings/preferences";
-import DashboardSettingsPaymentMethodPage from "@/pages/dashboard/settings/payment-method";
+const DashboardPage = lazy(() => import("@/pages/dashboard"));
+const DashboardContentPage = lazy(() => import("@/pages/dashboard/content"));
+const DashBoardSubscriptionsPage = lazy(() => import("@/pages/dashboard/subscriptions"));
+const DashBoardMembershipPage = lazy(() => import("@/pages/dashboard/membership"));
+const DashboardMessagesPage = lazy(() => import("@/pages/dashboard/messages"));
+const DashboardSubscribersPage = lazy(() => import("@/pages/dashboard/subscribers"));
+const DashboardHistoryPage = lazy(() => import("@/pages/dashboard/history"));
+const DashboardAnalyticsPage = lazy(() => import("@/pages/dashboard/analytics"));
+const DashboardPayoutsPage = lazy(() => import("@/pages/dashboard/payouts"));
+const DashboardGalleryPage = lazy(() => import("@/pages/dashboard/gallery"));
+const DashboardCollaborationsPage = lazy(() => import("@/pages/dashboard/collaboration"));
+const DashBoardWalletPage = lazy(() => import("@/pages/dashboard/wallet/fan"));
+const CreatorWalletPage = lazy(() => import("@/pages/dashboard/wallet/creator"));
+const DashboardSettingsPage = lazy(() => import("@/pages/dashboard/settings"));
+const DashboardSettingsNotificationsPage = lazy(() => import("@/pages/dashboard/settings/notifications"));
+const DashboardSettingsSecurityPage = lazy(() => import("@/pages/dashboard/settings/security"));
+const DashboardProfilePage = lazy(() => import("@/pages/dashboard/settings/profile"));
+const DashboardSettingsSubscriptionPage = lazy(() => import("@/pages/dashboard/settings/subscription"));
+const DashboardSettingsIdentityDocsPage = lazy(() => import("@/pages/dashboard/settings/identity-docs"));
+const DashboardSettingsPreferencesPage = lazy(() => import("@/pages/dashboard/settings/preferences"));
+const DashboardSettingsPaymentMethodPage = lazy(() => import("@/pages/dashboard/settings/payment-method"));
+const DashboardLivePage = lazy(() => import("@/pages/dashboard/live/fan"));
+const CreatorLivePage = lazy(() => import("@/pages/dashboard/live/creator"));
+const LiveRoomPage = lazy(() => import("@/pages/dashboard/live/fan/room"));
+const CreatorRoomPage = lazy(() => import("@/pages/dashboard/live/creator/room"));
+const PaymentPage = lazy(() => import("./pages/dashboard/payments"));
+const BankTransferPaymentPage = lazy(() => import("./pages/dashboard/bankTransferPage"));
+const CardPaymentPage = lazy(() => import("./pages/cardPayment"));
 
 // Profile pages
-import ProfilePage from "@/pages/profile";
-import ProfileFollowingPage from "@/pages/profile/following";
-import ProfileWalletPage from "@/pages/profile/wallet";
-import { useEffect } from "react";
-import Landing from "./pages/landing/Landing";
-import DashboardLivePage from "@/pages/dashboard/live/fan";
-import CreatorLivePage from "@/pages/dashboard/live/creator";
-
-import LiveRoomPage from "@/pages/dashboard/live/fan/room";
-import CreatorRoomPage from "@/pages/dashboard/live/creator/room";
-import PaymentPage from "./pages/dashboard/payments";
-import BankTransferPaymentPage from "./pages/dashboard/bankTransferPage";
-import CardPaymentPage from "./pages/cardPayment";
-import PublicProfilePage from "./pages/PublicProfilePage";
-import NotificationsPage from "./pages/notifications";
+const ProfilePage = lazy(() => import("@/pages/profile"));
+const ProfileFollowingPage = lazy(() => import("@/pages/profile/following"));
+const ProfileWalletPage = lazy(() => import("@/pages/profile/wallet"));
 
 function NotFound() {
   return (
@@ -168,7 +166,7 @@ export default function App() {
           <Route path="settings" element={<AdminSettingsPage />} />
         </Route>
       </Route>
-  
+
       {/* ---------- Dashboard (protected) ---------- */}
      <Route element={<ProtectedRoute />}>
   <Route path="/dashboard" element={<DashboardLayout />}>
