@@ -2,9 +2,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SubscribeModal from "./modals/SubscribeModal";
-import gad from "./Video (1).mov";
-import gad1 from "./Video (2).mov";
-import gad2 from "./Video (3).mov";
 import { useRouter } from "@/compat/navigation";
 import { useAuthStore } from "@/store/useAuthStore";
 
@@ -17,17 +14,17 @@ const MEDIA_ASSETS = [
   // },
   {
     type: "video",
-    src: gad2,
+    src: "/videos/hero-3.mov",
   },
   {
     type: "video",
-    src: gad1,
+    src: "/videos/hero-2.mov",
   },
   {
     type: "video",
-    src: gad,
+    src: "/videos/hero-1.mov",
   },
-  
+
 ];
 
 export default function Hero() {
