@@ -14,15 +14,15 @@ const MEDIA_ASSETS = [
   // },
   {
     type: "video",
-    src: "/videos/hero-3.mov",
+    src: "/videos/hero-3.mp4",
   },
   {
     type: "video",
-    src: "/videos/hero-2.mov",
+    src: "/videos/hero-2.mp4",
   },
   {
     type: "video",
-    src: "/videos/hero-1.mov",
+    src: "/videos/hero-1.mp4",
   },
 
 ];
