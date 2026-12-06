@@ -3,7 +3,6 @@ import {
   Crown,
   Play,
   Lock,
-  Loader2,
   CheckCircle,
   Image as ImageIcon,
 } from "lucide-react";
@@ -12,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { useCreateSubscription } from "@/hooks/usePayment";
 import { useCreatorr } from "@/hooks/useFan";
 import { useState } from "react";
+import PaymentMethodModal from "@/components/modals/PaymentMethodModal";
 
 
 export default function CreatorPreviewModal({
@@ -33,9 +33,6 @@ export default function CreatorPreviewModal({
 
   const [showPaymentModal, setShowPaymentModal] =
     useState(false);
-
-  const [selectedProvider, setSelectedProvider] =
-    useState("nowpayments");
 
   const [isCreatingPayment, setIsCreatingPayment] =
     useState(false);
@@ -74,38 +71,30 @@ export default function CreatorPreviewModal({
   ==========================================
   */
 
-  const handleContinuePayment =
-    async () => {
-      try {
-        setIsCreatingPayment(true);
+  const handleContinuePayment = async (provider) => {
+    try {
+      setIsCreatingPayment(true);
 
-        const res =
-          await mutateAsync({
-            creatorId: creator._id,
-            provider:
-              selectedProvider,
-          });
+      const res = await mutateAsync({
+        creatorId: creator._id,
+        provider,
+      });
 
-        setShowPaymentModal(false);
+      setShowPaymentModal(false);
 
-        if (
-          selectedProvider ===
-          "paxum"
-        ) {
-          navigate(
-            `/dashboard/payment/card/${res.payment._id}`
-          );
-        } else {
-          navigate(
-            `/dashboard/payment/${res.payment._id}`
-          );
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setIsCreatingPayment(false);
+      if (provider === "paxum") {
+        navigate(`/dashboard/payment/card/${res.payment._id}`);
+      } else if (provider === "bank_transfer") {
+        navigate(`/dashboard/payment/bank/${res.payment._id}`);
+      } else {
+        navigate(`/dashboard/payment/${res.payment._id}`);
       }
-    };
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsCreatingPayment(false);
+    }
+  };
 
   /*
   ==========================================
@@ -667,141 +656,12 @@ export default function CreatorPreviewModal({
           PAYMENT MODAL
       ========================================== */}
 
-      {showPaymentModal && (
-
-        <div className="fixed inset-0 z-[150] bg-black/70 backdrop-blur-sm flex items-center justify-center p-5">
-
-          <div className="bg-zinc-900 rounded-3xl w-full max-w-lg p-8 border border-white/10">
-
-            <h2 className="text-3xl font-black">
-              Choose Payment Method
-            </h2>
-
-            <p className="text-zinc-400 mt-2">
-              Select how you'd like to pay.
-            </p>
-
-            <div className="space-y-4 mt-8">
-
-              {/* CRYPTO */}
-
-              <button
-                disabled={
-                  isCreatingPayment
-                }
-                onClick={() =>
-                  setSelectedProvider(
-                    "nowpayments"
-                  )
-                }
-                className={`w-full rounded-2xl p-5 border transition ${
-                  selectedProvider ===
-                  "nowpayments"
-                    ? "border-pink-500 bg-pink-500/10"
-                    : "border-white/10 hover:border-white/20"
-                }`}
-              >
-
-                <div className="text-left">
-
-                  <h3 className="font-bold">
-                    Crypto
-                  </h3>
-
-                  <p className="text-sm text-zinc-400">
-                    BTC • ETH • USDT
-                  </p>
-
-                </div>
-
-              </button>
-
-              {/* CARD */}
-
-              <button
-                disabled={
-                  isCreatingPayment
-                }
-                onClick={() =>
-                  setSelectedProvider(
-                    "paxum"
-                  )
-                }
-                className={`w-full rounded-2xl p-5 border transition ${
-                  selectedProvider ===
-                  "paxum"
-                    ? "border-pink-500 bg-pink-500/10"
-                    : "border-white/10 hover:border-white/20"
-                }`}
-              >
-
-                <div className="text-left">
-
-                  <h3 className="font-bold">
-                    Credit / Debit Card
-                  </h3>
-
-                  <p className="text-sm text-zinc-400">
-                    Secure card payment via Paxum
-                  </p>
-
-                </div>
-
-              </button>
-
-            </div>
-
-            <div className="flex gap-4 mt-8">
-
-              <button
-                disabled={
-                  isCreatingPayment
-                }
-                onClick={() =>
-                  setShowPaymentModal(
-                    false
-                  )
-                }
-                className="flex-1 h-12 rounded-xl border border-white/10 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Cancel
-              </button>
-
-              <button
-                onClick={
-                  handleContinuePayment
-                }
-                disabled={
-                  isCreatingPayment
-                }
-                className={`flex-1 h-12 rounded-xl flex items-center justify-center gap-2 transition ${
-                  isCreatingPayment
-                    ? "bg-pink-500/60 cursor-not-allowed"
-                    : "bg-pink-600 hover:bg-pink-700"
-                }`}
-              >
-
-                {isCreatingPayment ? (
-                  <>
-                    <Loader2
-                      size={18}
-                      className="animate-spin"
-                    />
-                    Creating Payment...
-                  </>
-                ) : (
-                  "Continue"
-                )}
-
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      )}
+      <PaymentMethodModal
+        open={showPaymentModal}
+        onClose={() => setShowPaymentModal(false)}
+        onConfirm={handleContinuePayment}
+        isLoading={isCreatingPayment}
+      />
 
     </div>
   );

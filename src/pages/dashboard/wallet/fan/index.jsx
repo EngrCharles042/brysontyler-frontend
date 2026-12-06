@@ -7,7 +7,6 @@ import {
   Download,
   Receipt,
   ArrowDownLeft,
-  Loader2,
 } from "lucide-react";
 
 import { useMemo, useState } from "react";
@@ -17,16 +16,15 @@ import {  useBuyCoins,useDepositWallet } from "@/hooks/usePayment";
 import { useWallet  } from "@/hooks/useWallet";
 
 import AddFundsModal from "./components/AddFundsModal";
+import PaymentMethodModal from "@/components/modals/PaymentMethodModal";
 
 
 export default function FanWalletPage() {
  const navigate = useNavigate();
- const [loadingCoin, setLoadingCoin] = useState(null);
 const [showModal, setShowModal] =
   useState(false);
 const user = useAuthStore((state) => state.user);
 const [showPaymentModal, setShowPaymentModal] = useState(false);
-const [selectedProvider, setSelectedProvider] = useState("nowpayments");
 const [isCreatingPayment, setIsCreatingPayment] = useState(false);
 
 const [paymentAction, setPaymentAction] = useState(null);
@@ -62,32 +60,6 @@ const totalSpent = useMemo(() => {
     .reduce((sum, tx) => sum + Number(tx.amount), 0);
 }, [transactions]);
 
-const increase = (type)=>{
-
-setQuantities(prev=>({
-
-...prev,
-
-[type]:prev[type]+1
-
-}));
-
-};
-
-const decrease=(type)=>{
-
-setQuantities(prev=>({
-
-...prev,
-
-[type]:
-
-Math.max(1,prev[type]-1)
-
-}));
-
-};
-
 const coinTypes = [
   {
     type: "gold",
@@ -108,6 +80,11 @@ const coinTypes = [
     description: "Entry Value",
   },
 ];
+
+const totalCoinValue = coinTypes.reduce(
+  (sum, c) => sum + (user?.coinBalances?.[c.type] || 0) * c.price,
+  0
+);
 
 const [quantities, setQuantities] = useState({
   gold: 1,
@@ -141,7 +118,7 @@ const handleAddFunds = (amount) => {
 
 
 
-const handleContinuePayment = async () => {
+const handleContinuePayment = async (provider) => {
     try {
         setIsCreatingPayment(true);
 
@@ -150,7 +127,7 @@ const handleContinuePayment = async () => {
         if (paymentAction === "wallet") {
             res = await createWalletPayment({
                 amount: pendingAmount,
-                provider: selectedProvider,
+                provider,
             });
         }
 
@@ -158,20 +135,21 @@ const handleContinuePayment = async () => {
             res = await createCoinPayment({
                 coinType: pendingCoin.coinType,
                 quantity: pendingCoin.quantity,
-                provider: selectedProvider,
+                provider,
             });
         }
 
         setShowPaymentModal(false);
 
-        // navigate(`/dashboard/payment/${res.payment._id}`);
-    if (selectedProvider === "paxum") {
-        navigate(`/dashboard/payment/card/${res.payment._id}`);
-    } else {
-        navigate(`/dashboard/payment/${res.payment._id}`);
-    }
-      }catch (err) {
-    console.error("Deposit Error:", err.response?.data || err);
+        if (provider === "paxum") {
+            navigate(`/dashboard/payment/card/${res.payment._id}`);
+        } else if (provider === "bank_transfer") {
+            navigate(`/dashboard/payment/bank/${res.payment._id}`);
+        } else {
+            navigate(`/dashboard/payment/${res.payment._id}`);
+        }
+    } catch (err) {
+        console.error("Deposit Error:", err.response?.data || err);
     } finally {
         setIsCreatingPayment(false);
     }
@@ -258,7 +236,7 @@ const handleContinuePayment = async () => {
 </div>
 
     <p className="mt-3 font-semibold">
-      ≈ ${(user?.coinBalance / 100).toFixed(2)}
+      ≈ ${totalCoinValue.toFixed(2)}
     </p>
 
   </div>
@@ -449,7 +427,7 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
       </div>
 
       <button
-disabled={loadingCoin === coin.type}
+        disabled={isCreatingPayment}
         onClick={() =>
           handleBuyCoins(
             coin.type,
@@ -458,18 +436,7 @@ disabled={loadingCoin === coin.type}
         }
         className="mt-8 w-full rounded-2xl bg-yellow-500 text-black py-3 font-black hover:bg-yellow-400 disabled:opacity-60 flex justify-center items-center gap-2"
       >
-        {
-loadingCoin === coin.type ? (
-    <>
-        <Loader2
-            size={18}
-            className="animate-spin"
-        />
-        Creating Payment...
-    </>
-) : (
-    "Buy Coins"
-)}
+        Buy Coins
       </button>
 
     </div>
@@ -495,18 +462,23 @@ loadingCoin === coin.type ? (
 
         <div>
 
+          {transactions.length === 0 && (
+            <div className="px-8 py-10 text-center text-zinc-500">
+              No transactions yet.
+            </div>
+          )}
+
           {transactions.map((tx) => {
-const success = [
+            const success = [
+              "confirmed",
+              "finished",
+              "sending",
+              "partially_paid",
+            ].includes(tx.paymentStatus);
 
-"confirmed",
+            const isCredit = tx.type === "deposit";
 
-"finished",
-
-"sending",
-
-"partially_paid",
-
-].includes(tx.paymentStatus);
+            return (
             <div
               key={tx._id}
               className="flex justify-between items-center px-8 py-6 border-b border-white/5 last:border-none hover:bg-white/[0.02] transition"
@@ -560,18 +532,20 @@ tx.paymentType==="subscription" &&
               </div>
 
               <div
-              
                 className={`font-black text-lg ${
-    success
-        ? "text-green-400"
-        : "text-red-400"
-}`}
+                  success
+                    ? isCredit
+                      ? "text-green-400"
+                      : "text-white"
+                    : "text-red-400"
+                }`}
               >
--${tx.amount}              </div>
+                {isCredit ? "+" : "-"}${Number(tx.amount).toFixed(2)}
+              </div>
 
             </div>
-
-})}
+            );
+          })}
 
         </div>
 
@@ -582,101 +556,12 @@ tx.paymentType==="subscription" &&
     onSubmit={handleAddFunds}
     isPending={isCreatingPayment}
 />
-{showPaymentModal && (
-  <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-5">
-
-    <div className="bg-zinc-900 rounded-3xl w-full max-w-lg p-8 border border-white/10">
-
-      <h2 className="text-3xl font-black">
-        Choose Payment Method
-      </h2>
-
-      <p className="text-zinc-400 mt-2">
-        Select how you'd like to pay.
-      </p>
-
-      <div className="space-y-4 mt-8">
-
-        <button
-          disabled={isCreatingPayment}
-          onClick={() => setSelectedProvider("nowpayments")}
-          className={`w-full rounded-2xl p-5 border transition ${
-            selectedProvider === "nowpayments"
-              ? "border-pink-500 bg-pink-500/10"
-              : "border-white/10 hover:border-white/20"
-          }`}
-        >
-          <div className="text-left">
-            <h3 className="font-bold">
-              Crypto
-            </h3>
-
-            <p className="text-sm text-zinc-400">
-              BTC • ETH • USDT
-            </p>
-          </div>
-        </button>
-
-        <button
-          disabled={isCreatingPayment}
-          onClick={() => setSelectedProvider("paxum")}
-          className={`w-full rounded-2xl p-5 border transition ${
-            selectedProvider === "paxum"
-              ? "border-pink-500 bg-pink-500/10"
-              : "border-white/10 hover:border-white/20"
-          }`}
-        >
-          <div className="text-left">
-            <h3 className="font-bold">
-              Credit / Debit Card
-            </h3>
-
-            <p className="text-sm text-zinc-400">
-              Secure card payment via Paxum
-            </p>
-          </div>
-        </button>
-
-      </div>
-
-      <div className="flex gap-4 mt-8">
-
-        <button
-          disabled={isCreatingPayment}
-          onClick={() => setShowPaymentModal(false)}
-          className="flex-1 h-12 rounded-xl border border-white/10 disabled:opacity-50"
-        >
-          Cancel
-        </button>
-
-        <button
-          onClick={handleContinuePayment}
-          disabled={isCreatingPayment}
-          className={`flex-1 h-12 rounded-xl flex items-center justify-center gap-2 transition ${
-            isCreatingPayment
-              ? "bg-pink-500/60 cursor-not-allowed"
-              : "bg-pink-600 hover:bg-pink-700"
-          }`}
-        >
-          {isCreatingPayment ? (
-            <>
-              <Loader2
-                size={18}
-                className="animate-spin"
-              />
-              Creating Payment...
-            </>
-          ) : (
-            "Continue"
-          )}
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-)}
+<PaymentMethodModal
+  open={showPaymentModal}
+  onClose={() => setShowPaymentModal(false)}
+  onConfirm={handleContinuePayment}
+  isLoading={isCreatingPayment}
+/>
     </div>
   );
 }
