@@ -73,8 +73,8 @@ export default function SettingsLayout() {
               href={tab.href}
               className={`block w-full rounded-xl px-4 py-3 font-bold transition ${
                 isActive
-                  ? "bg-yellow-500 text-black"
-                  : "text-zinc-500 hover:bg-white/5 hover:text-white"
+                  ? "text-yellow-400"
+                  : "text-zinc-500 hover:bg-yellow-500 hover:text-black"
               }`}
             >
               {tab.name}

@@ -237,8 +237,8 @@ duration-300
     transition
     ${
       active
-        ? "bg-yellow-500 text-black font-bold"
-        : "text-zinc-500 hover:text-white"
+        ? "text-yellow-400 font-bold"
+        : "text-zinc-500 hover:bg-yellow-500 hover:text-black hover:font-bold"
     }
   `}
 >
@@ -278,10 +278,10 @@ lg:px-4
 py-3
 rounded-xl
 transition
- ${
+${
                   active
-                    ? "bg-yellow-500 text-black font-bold"
-                    : "text-zinc-500 hover:text-white"
+                    ? "text-yellow-400 font-bold"
+                    : "text-zinc-500 hover:bg-yellow-500 hover:text-black hover:font-bold"
                 }`}
               >
                 <Icon size={18} />

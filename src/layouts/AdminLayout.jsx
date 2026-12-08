@@ -150,8 +150,8 @@ font-medium
 text-sm
 ${
 active
-? "bg-amber-600/10 text-amber-500 border border-amber-500/20"
-: "text-zinc-600 hover:text-white hover:bg-white/5"
+? "text-yellow-400 font-bold"
+: "text-zinc-600 hover:bg-yellow-500 hover:text-black hover:font-bold"
 }
 `}               
                 >
