@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import AnimatedOutlet from "@/components/AnimatedOutlet";
 import { useRouter } from "../compat/navigation";
 import { Home } from "lucide-react";
 import { ProfileSidebarLink } from "../components/ui/ProfileSidearLink";
@@ -69,7 +69,7 @@ export default function ProfileLayout() {
         </nav>
 
         <main className="flex-grow bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800 w-full md:max-w-2xl">
-          <Outlet />
+          <AnimatedOutlet />
         </main>
       </div>
     </div>

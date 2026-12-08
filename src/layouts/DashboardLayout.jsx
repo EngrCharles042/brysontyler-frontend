@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import AnimatedOutlet from "@/components/AnimatedOutlet";
 import { usePathname, useRouter } from "../compat/navigation";
 import {
   BarChart3,
@@ -327,7 +327,7 @@ overflow-y-auto
 p-4
 sm:p-6
 lg:p-12
-">        <Outlet />
+">        <AnimatedOutlet />
       </main>
     </div>
   );

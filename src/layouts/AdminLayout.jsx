@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import AnimatedOutlet from "@/components/AnimatedOutlet";
 import { usePathname, useRouter } from "../compat/navigation";
 import {
   ShieldCheck,
@@ -187,7 +187,7 @@ p-4
 sm:p-6
 lg:p-12
 ">        <div className="max-w-6xl mx-auto">
-          <Outlet />
+          <AnimatedOutlet />
         </div>
       </main>
     </div>

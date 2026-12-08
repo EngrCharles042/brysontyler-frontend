@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import AnimatedOutlet from "@/components/AnimatedOutlet";
 import Link from "@/compat/Link";
 import { usePathname } from "@/compat/navigation";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -85,7 +85,7 @@ export default function SettingsLayout() {
       </aside>
 
       <main className="flex-1 rounded-3xl border border-white/5 bg-zinc-900 p-10 min-h-[500px]">
-        <Outlet />
+        <AnimatedOutlet />
       </main>
 
     </div>

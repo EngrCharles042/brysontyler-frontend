@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import AnimatedOutlet from "@/components/AnimatedOutlet";
 import { useRouter } from "../compat/navigation";
 import { ArrowLeft, Home } from "lucide-react";
 
@@ -55,7 +55,7 @@ export default function AuthLayout() {
             </p>
           </div>
 
-          <Outlet />
+          <AnimatedOutlet />
         </div>
       </div>
     </div>
