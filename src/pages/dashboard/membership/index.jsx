@@ -49,7 +49,9 @@ const currentPlan =
     membership?.plan || "FREE";
 
 const status =
-    membership?.status || "active";
+    currentPlan === "FREE"
+        ? "active"
+        : membership?.status || "active";
 
 const expiry =
     membership?.endDate;

@@ -11,6 +11,7 @@ import {
   useCancelSubscription,
 } from "@/hooks/useSubscription";
 import { X, UserPlus } from "lucide-react";
+import { motion } from "framer-motion";
 import { useCreators } from "@/hooks/useCreator";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../../store/useAuthStore";
@@ -126,45 +127,31 @@ if (isLoading) {
       {/* Stats */}
 
       <div className="grid md:grid-cols-4 gap-6">
-        
 
-        <div className="bg-zinc-900 rounded-3xl border border-white/5 p-7">
-          <p className="text-xs uppercase text-zinc-500 font-bold tracking-widest">
-            Active Plans
-          </p>
+        {[
+          { label: "Active Plans", value: activePlans },
+          { label: "Monthly Spend", value: `$${monthlySpend}` },
+          { label: "Expiring Soon", value: expiringSoon },
+          { label: "Total Creators", value: totalCreators },
+        ].map((stat) => (
+          <motion.div
+            key={stat.label}
+            whileHover={{
+              borderColor: "rgb(234,179,8)",
+              boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+            }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="group bg-zinc-900 rounded-3xl border border-white/5 p-7"
+          >
+            <p className="text-xs uppercase text-zinc-500 font-bold tracking-widest">
+              {stat.label}
+            </p>
 
-          <h2 className="text-4xl font-black mt-3">
-            {activePlans}
-          </h2>
-        </div>
-
-        <div className="bg-zinc-900 rounded-3xl border border-white/5 p-7">
-          <p className="text-xs uppercase text-zinc-500 font-bold tracking-widest">
-            Monthly Spend
-          </p>
-
-          <h2 className="text-4xl font-black mt-3 text-yellow-400">
-${monthlySpend}          </h2>
-        </div>
-
-        <div className="bg-zinc-900 rounded-3xl border border-white/5 p-7">
-          <p className="text-xs uppercase text-zinc-500 font-bold tracking-widest">
-            Expiring Soon
-          </p>
-
-          <h2 className="text-4xl font-black mt-3">
-{expiringSoon}          </h2>
-        </div>
-
-        <div className="bg-zinc-900 rounded-3xl border border-white/5 p-7">
-          <p className="text-xs uppercase text-zinc-500 font-bold tracking-widest">
-            Total Creators
-          </p>
-
-          <h2 className="text-4xl font-black mt-3">
-            {totalCreators}
-          </h2>
-        </div>
+            <h2 className="text-4xl font-black mt-3 transition-colors group-hover:text-yellow-400">
+              {stat.value}
+            </h2>
+          </motion.div>
+        ))}
 
       </div>
 
@@ -202,9 +189,15 @@ ${monthlySpend}          </h2>
 
         {filtered.map((item) => (
 
-          <div
+          <motion.div
             key={item.id}
-            className="bg-zinc-900 border border-white/5 rounded-3xl p-7 hover:border-yellow-500/40 transition"
+            whileHover={{
+              y: -8,
+              borderColor: "rgb(234,179,8)",
+              boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+            }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="bg-zinc-900 border border-white/5 rounded-3xl p-7"
           >
 
             <div className="flex justify-between items-start">
@@ -284,24 +277,27 @@ ${item.amount}/month
 
             <div className="flex gap-4 mt-8">
 
-              <button
-              onClick={() =>
-    setSelectedCreator(item.creatorId)
-}  className="flex-1 bg-yellow-500 hover:bg-yellow-400 text-black py-3 rounded-2xl font-black"
->
-  Visit Creator
-</button>
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setSelectedCreator(item.creatorId)}
+                className="flex-1 bg-white text-black hover:bg-yellow-500 transition-colors py-3 rounded-2xl font-black"
+              >
+                Visit Creator
+              </motion.button>
 
-              <button
-  onClick={() => cancelSubscription(item._id)}
-  className="flex-1 bg-black border border-red-500/30 text-red-400 hover:bg-red-500 hover:text-white py-3 rounded-2xl font-black"
->
-  Cancel
-</button>
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => cancelSubscription(item._id)}
+                className="flex-1 bg-black border border-red-500/30 text-red-400 hover:bg-red-500 hover:text-white transition-colors py-3 rounded-2xl font-black"
+              >
+                Cancel
+              </motion.button>
 
             </div>
 
-          </div>
+          </motion.div>
 
         ))}
 
@@ -339,9 +335,15 @@ ${item.amount}/month
 
         {availableCreators.map((creator) => (
 
-  <div
+  <motion.div
     key={creator._id}
-    className="rounded-3xl bg-zinc-900 border border-white/5 p-6 hover:border-yellow-500/40 transition"
+    whileHover={{
+      y: -8,
+      borderColor: "rgb(234,179,8)",
+      boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+    }}
+    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    className="rounded-3xl bg-zinc-900 border border-white/5 p-6"
   >
 
     <div className="w-20 h-20 rounded-full overflow-hidden bg-zinc-800">
@@ -380,23 +382,25 @@ ${item.amount}/month
 
    <div className="mt-8">
 
-    <button
+    <motion.button
+        whileHover={isFree ? undefined : { scale: 1.02 }}
+        whileTap={isFree ? undefined : { scale: 0.97 }}
         disabled={isFree}
         onClick={() =>
             !isFree &&
 setSelectedCreator(creator)        }
-        className={`w-full py-3 rounded-2xl font-black ${
+        className={`w-full py-3 rounded-2xl font-black transition-colors ${
             isFree
                 ? "bg-zinc-700 text-zinc-400 cursor-not-allowed"
-                : "bg-yellow-500 text-black hover:bg-yellow-400"
+                : "bg-white text-black hover:bg-yellow-500"
         }`}
     >
         {isFree ? "VIP Required" : "View Profile"}
-    </button>
+    </motion.button>
 
 </div>
 
-  </div>
+  </motion.div>
 
 ))}
 
