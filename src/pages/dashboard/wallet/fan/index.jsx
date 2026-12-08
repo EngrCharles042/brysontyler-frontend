@@ -18,6 +18,16 @@ import { useWallet  } from "@/hooks/useWallet";
 import AddFundsModal from "./components/AddFundsModal";
 import PaymentMethodModal from "@/components/modals/PaymentMethodModal";
 
+const STATUS_BADGES = {
+  waiting: { label: "Waiting", className: "bg-amber-500/10 text-amber-400" },
+  pending: { label: "Pending", className: "bg-amber-500/10 text-amber-400" },
+  pending_verification: { label: "Verifying", className: "bg-amber-500/10 text-amber-400" },
+  receipt_uploaded: { label: "Receipt Uploaded", className: "bg-blue-500/10 text-blue-400" },
+  failed: { label: "Failed", className: "bg-red-500/10 text-red-400" },
+  cancelled: { label: "Cancelled", className: "bg-zinc-500/10 text-zinc-400" },
+  rejected: { label: "Rejected", className: "bg-red-500/10 text-red-400" },
+};
+
 
 export default function FanWalletPage() {
  const navigate = useNavigate();
@@ -469,14 +479,8 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
           )}
 
           {transactions.map((tx) => {
-            const success = [
-              "confirmed",
-              "finished",
-              "sending",
-              "partially_paid",
-            ].includes(tx.paymentStatus);
-
-            const isCredit = tx.type === "deposit";
+            const isCredit = tx.paymentType === "wallet";
+            const badge = STATUS_BADGES[tx.paymentStatus];
 
             return (
             <div
@@ -488,7 +492,7 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
 
                 <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center">
 
-                  {tx.type === "deposit" ? (
+                  {isCredit ? (
                     <Download className="text-green-400" size={20} />
                   ) : (
                     <CreditCard className="text-yellow-400" size={20} />
@@ -531,16 +535,22 @@ tx.paymentType==="subscription" &&
 
               </div>
 
-              <div
-                className={`font-black text-lg ${
-                  success
-                    ? isCredit
-                      ? "text-green-400"
-                      : "text-white"
-                    : "text-red-400"
-                }`}
-              >
-                {isCredit ? "+" : "-"}${Number(tx.amount).toFixed(2)}
+              <div className="flex items-center gap-3">
+                {badge && (
+                  <span
+                    className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full ${badge.className}`}
+                  >
+                    {badge.label}
+                  </span>
+                )}
+
+                <div
+                  className={`font-black text-lg ${
+                    isCredit ? "text-green-400" : "text-red-400"
+                  }`}
+                >
+                  {isCredit ? "+" : "-"}${Number(tx.amount).toFixed(2)}
+                </div>
               </div>
 
             </div>
