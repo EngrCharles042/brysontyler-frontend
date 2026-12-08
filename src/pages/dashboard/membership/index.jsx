@@ -15,6 +15,7 @@ import {
 } from "@/hooks/usePayment";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useState } from "react";
+import { toast } from "react-toastify";
 import PaymentMethodModal from "@/components/modals/PaymentMethodModal";
 export default function FanMembershipPage() {
  const user = useAuthStore((state) => state.user);
@@ -79,6 +80,9 @@ const handleContinuePayment = (provider) => {
     } else {
         navigate(`/dashboard/payment/${payment._id}`);
     }
+},
+           onError: (err) => {
+    toast.error(err.message || "Payment failed. Please try again.");
 },
         }
     );

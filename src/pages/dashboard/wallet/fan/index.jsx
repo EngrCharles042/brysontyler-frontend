@@ -11,6 +11,7 @@ import {
 
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useAuthStore } from "@/store/useAuthStore";
 import {  useBuyCoins,useDepositWallet } from "@/hooks/usePayment";
 import { useWallet  } from "@/hooks/useWallet";
@@ -164,7 +165,8 @@ const handleContinuePayment = async (provider) => {
             navigate(`/dashboard/payment/${res.payment._id}`);
         }
     } catch (err) {
-        console.error("Deposit Error:", err.response?.data || err);
+        console.error("Deposit Error:", err);
+        toast.error(err.message || "Payment failed. Please try again.");
     } finally {
         setIsCreatingPayment(false);
     }
@@ -484,7 +486,9 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
           )}
 
           {transactions.map((tx) => {
-            const isCredit = tx.paymentType === "wallet";
+            const isWalletDeposit = tx.paymentType === "wallet";
+            const isCoinPurchase = tx.paymentType === "coins";
+            const isCredit = isWalletDeposit || isCoinPurchase;
             const badge = STATUS_BADGES[tx.paymentStatus];
 
             return (
@@ -554,7 +558,9 @@ tx.paymentType==="subscription" &&
                     isCredit ? "text-green-400" : "text-red-400"
                   }`}
                 >
-                  {isCredit ? "+" : "-"}${Number(tx.amount).toFixed(2)}
+                  {isCoinPurchase
+                    ? `+${tx.coinPurchase.quantity} ${tx.coinPurchase.coinType}`
+                    : `${isCredit ? "+" : "-"}$${Number(tx.amount).toFixed(2)}`}
                 </div>
               </div>
 

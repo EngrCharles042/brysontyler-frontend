@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useCreateSubscription } from "@/hooks/usePayment";
 import { useCreatorr } from "@/hooks/useFan";
 import { useState } from "react";
@@ -96,6 +97,7 @@ export default function CreatorPreviewModal({
       }
     } catch (err) {
       console.error(err);
+      toast.error(err.message || "Payment failed. Please try again.");
     } finally {
       setIsCreatingPayment(false);
     }
