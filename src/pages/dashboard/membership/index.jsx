@@ -65,6 +65,13 @@ const handleContinuePayment = (provider) => {
         },
         {
            onSuccess: ({ payment }) => {
+    setShowPaymentModal(false);
+
+    if (provider === "chain2pay" && payment.invoiceUrl) {
+        window.location.href = payment.invoiceUrl;
+        return;
+    }
+
     if (provider === "paxum") {
         navigate(`/dashboard/payment/card/${payment._id}`);
     } else if (provider === "bank_transfer") {
@@ -72,8 +79,6 @@ const handleContinuePayment = (provider) => {
     } else {
         navigate(`/dashboard/payment/${payment._id}`);
     }
-
-    setShowPaymentModal(false);
 },
         }
     );

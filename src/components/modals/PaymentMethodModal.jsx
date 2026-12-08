@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 
 const ALL_PROVIDERS = [
   {
-    key: "nowpayments",
+    key: "chain2pay",
     title: "Crypto",
-    description: "BTC • ETH • USDT",
+    description: "BTC • ETH • USDT and more",
   },
   {
     key: "paxum",
@@ -25,7 +25,7 @@ export default function PaymentMethodModal({
   onConfirm,
   providers,
   isLoading = false,
-  defaultProvider = "nowpayments",
+  defaultProvider = "chain2pay",
 }) {
   const available = providers
     ? ALL_PROVIDERS.filter((p) => providers.includes(p.key))

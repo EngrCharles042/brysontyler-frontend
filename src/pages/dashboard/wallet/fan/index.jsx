@@ -151,6 +151,11 @@ const handleContinuePayment = async (provider) => {
 
         setShowPaymentModal(false);
 
+        if (provider === "chain2pay" && res.payment.invoiceUrl) {
+            window.location.href = res.payment.invoiceUrl;
+            return;
+        }
+
         if (provider === "paxum") {
             navigate(`/dashboard/payment/card/${res.payment._id}`);
         } else if (provider === "bank_transfer") {
