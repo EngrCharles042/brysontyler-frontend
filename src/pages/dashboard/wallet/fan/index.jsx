@@ -259,32 +259,46 @@ const handleContinuePayment = async (provider) => {
 
   </div>
 
-  <div className="rounded-3xl bg-zinc-900 border border-white/5 p-7">
+  <motion.div
+    whileHover={{
+      borderColor: "rgb(234,179,8)",
+      boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+    }}
+    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    className="group rounded-3xl bg-zinc-900 border border-white/5 p-7"
+  >
 
     <Wallet className="text-green-400" size={28} />
 
-    <p className="uppercase text-xs mt-5 text-zinc-500 font-bold">
+    <p className="uppercase text-xs mt-5 text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
       Wallet Balance
     </p>
 
     <h2 className="text-4xl font-black mt-2">
-${wallet?.balance?.toFixed(2) || "0.00"}   
+${wallet?.balance?.toFixed(2) || "0.00"}
  </h2>
 
     <p className="text-zinc-500 mt-3">
       Available Credit
     </p>
 
-  </div>
+  </motion.div>
 
-  <div className="rounded-3xl bg-zinc-900 border border-white/5 p-7">
+  <motion.div
+    whileHover={{
+      borderColor: "rgb(234,179,8)",
+      boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+    }}
+    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    className="group rounded-3xl bg-zinc-900 border border-white/5 p-7"
+  >
 
     <ArrowUpRight
       className="text-red-400"
       size={28}
     />
 
-    <p className="uppercase text-xs mt-5 text-zinc-500 font-bold">
+    <p className="uppercase text-xs mt-5 text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
       Total Spent
     </p>
 
@@ -296,16 +310,23 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
       Lifetime Spending
     </p>
 
-  </div>
+  </motion.div>
 
-  <div className="rounded-3xl bg-zinc-900 border border-white/5 p-7">
+  <motion.div
+    whileHover={{
+      borderColor: "rgb(234,179,8)",
+      boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+    }}
+    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    className="group rounded-3xl bg-zinc-900 border border-white/5 p-7"
+  >
 
     <CreditCard
       className="text-yellow-400"
       size={28}
     />
 
-    <p className="uppercase text-xs mt-5 text-zinc-500 font-bold">
+    <p className="uppercase text-xs mt-5 text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
       Membership
     </p>
 
@@ -317,7 +338,7 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
       Active
     </p>
 
-  </div>
+  </motion.div>
 
 </div>
 

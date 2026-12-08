@@ -143,11 +143,11 @@ if (isLoading) {
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
             className="group bg-zinc-900 rounded-3xl border border-white/5 p-7"
           >
-            <p className="text-xs uppercase text-zinc-500 font-bold tracking-widest">
+            <p className="text-xs uppercase text-zinc-500 font-bold tracking-widest transition-colors group-hover:text-yellow-400">
               {stat.label}
             </p>
 
-            <h2 className="text-4xl font-black mt-3 transition-colors group-hover:text-yellow-400">
+            <h2 className="text-4xl font-black mt-3">
               {stat.value}
             </h2>
           </motion.div>

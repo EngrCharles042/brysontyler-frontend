@@ -22,6 +22,7 @@ import {
 import { useAuthStore } from "@/store/useAuthStore";
 
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
 
 const iconMap = {
@@ -192,30 +193,28 @@ export default function NotificationsPage() {
 
       <div className="grid sm:grid-cols-2 gap-4">
 
-        <div className="rounded-3xl border border-white/5 bg-[#080808] p-6">
+        {[
+          { label: "Total Notifications", value: notifications.length },
+          { label: "Unread", value: unreadCount },
+        ].map((stat) => (
+          <motion.div
+            key={stat.label}
+            whileHover={{
+              borderColor: "rgb(234,179,8)",
+              boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+            }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="group rounded-3xl border border-white/5 bg-[#080808] p-6"
+          >
+            <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
+              {stat.label}
+            </p>
 
-          <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
-            Total Notifications
-          </p>
-
-          <h2 className="text-3xl font-black mt-3">
-            {notifications.length}
-          </h2>
-
-        </div>
-
-
-        <div className="rounded-3xl border border-yellow-500/20 bg-yellow-500/5 p-6">
-
-          <p className="text-xs uppercase tracking-widest text-yellow-500 font-bold">
-            Unread
-          </p>
-
-          <h2 className="text-3xl font-black mt-3">
-            {unreadCount}
-          </h2>
-
-        </div>
+            <h2 className="text-3xl font-black mt-3">
+              {stat.value}
+            </h2>
+          </motion.div>
+        ))}
 
       </div>
 
