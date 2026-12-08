@@ -12,6 +12,7 @@ import {
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { motion } from "framer-motion";
 import { useAuthStore } from "@/store/useAuthStore";
 import {  useBuyCoins,useDepositWallet } from "@/hooks/usePayment";
 import { useWallet  } from "@/hooks/useWallet";
@@ -387,9 +388,15 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
 
   {coinTypes.map((coin) => (
 
-    <div
+    <motion.div
       key={coin.type}
-      className="rounded-3xl bg-zinc-900 border border-white/5 p-7 hover:border-yellow-500 transition"
+      whileHover={{
+        y: -8,
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="rounded-3xl bg-zinc-900 border border-white/5 p-7"
     >
 
       <Coins
@@ -443,7 +450,9 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
 
       </div>
 
-      <button
+      <motion.button
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.97 }}
         disabled={isCreatingPayment}
         onClick={() =>
           handleBuyCoins(
@@ -451,12 +460,12 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
             quantities[coin.type]
           )
         }
-        className="mt-8 w-full rounded-2xl bg-yellow-500 text-black py-3 font-black hover:bg-yellow-400 disabled:opacity-60 flex justify-center items-center gap-2"
+        className="mt-8 w-full rounded-2xl bg-white text-black py-3 font-black hover:bg-yellow-500 transition-colors disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-white flex justify-center items-center gap-2"
       >
         Buy Coins
-      </button>
+      </motion.button>
 
-    </div>
+    </motion.div>
 
   ))}
 
