@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
+import Toggle from "@/components/ui/Toggle";
 import { useAuthStore } from "../../../../store/useAuthStore";
 
 export default function SubscriptionSettingsPage() {
@@ -136,22 +137,11 @@ useEffect(() => {
 
           </div>
 
-          <button
-            onClick={()=>toggle("freeTrial")}
-           className={`w-14 h-7 rounded-full relative ${
-  settings?.freeTrial ? "bg-yellow-500" : "bg-zinc-700"
-}`}
-          >
-
-            <div
-              className={`absolute top-1 w-5 h-5 rounded-full transition ${
-                settings.freeTrial
-                  ? "left-8 bg-black"
-                  : "left-1 bg-white"
-              }`}
-            />
-
-          </button>
+          <Toggle
+            checked={!!settings?.freeTrial}
+            onChange={() => toggle("freeTrial")}
+            ariaLabel="Free trial"
+          />
 
         </div>
 
@@ -202,22 +192,11 @@ useEffect(() => {
 
             </div>
 
-            <button
-              onClick={()=>toggle(item.key)}
-              className={`w-14 h-7 rounded-full relative ${
-  settings?.[item.key] ? "bg-yellow-500" : "bg-zinc-700"
-}`}
-            >
-
-              <div
-                className={`absolute top-1 w-5 h-5 rounded-full transition ${
-  settings?.[item.key]
-    ? "left-8 bg-black"
-    : "left-1 bg-white"
-}`}
-              />
-
-            </button>
+            <Toggle
+              checked={!!settings?.[item.key]}
+              onChange={() => toggle(item.key)}
+              ariaLabel={item.title}
+            />
 
           </div>
 

@@ -7,7 +7,10 @@ import {
   Bell,
   Settings2,
   Save,
+  Loader2,
 } from "lucide-react";
+import Toggle from "@/components/ui/Toggle";
+import { useUpdatePreferences } from "@/hooks/useFan";
 
 export default function PreferencesPage() {
   const user = useAuthStore((state) => state.user);
@@ -37,6 +40,15 @@ export default function PreferencesPage() {
       ...prev,
       [key]: !prev[key],
     }));
+  };
+
+  const { mutate: save, isPending: isSaving } = useUpdatePreferences();
+
+  const handleSave = () => {
+    save({
+      ...(user?.preferences || {}),
+      ...preferences,
+    });
   };
 
   const items = [
@@ -138,22 +150,11 @@ export default function PreferencesPage() {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => toggle(item.key)}
-                  className={`relative w-16 h-9 rounded-full transition ${
-                    preferences[item.key]
-                      ? "bg-yellow-500"
-                      : "bg-zinc-700"
-                  }`}
-                >
-                  <div
-                    className={`absolute top-1 h-7 w-7 rounded-full transition-all ${
-                      preferences[item.key]
-                        ? "left-8 bg-black"
-                        : "left-1 bg-white"
-                    }`}
-                  />
-                </button>
+                <Toggle
+                  checked={preferences[item.key]}
+                  onChange={() => toggle(item.key)}
+                  ariaLabel={item.title}
+                />
               </div>
             </div>
           );
@@ -183,9 +184,22 @@ export default function PreferencesPage() {
 
       {/* Save Button */}
 
-      <button className="flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-black font-black px-8 py-4 rounded-2xl transition">
-        <Save size={18} />
-        Save Preferences
+      <button
+        onClick={handleSave}
+        disabled={isSaving}
+        className="flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 disabled:opacity-60 disabled:cursor-not-allowed text-black font-black px-8 py-4 rounded-2xl transition"
+      >
+        {isSaving ? (
+          <>
+            <Loader2 size={18} className="animate-spin" />
+            Saving...
+          </>
+        ) : (
+          <>
+            <Save size={18} />
+            Save Preferences
+          </>
+        )}
       </button>
     </div>
   );

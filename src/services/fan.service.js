@@ -19,6 +19,16 @@ export const getCreatorById = (id) =>
   httpGet(`/fan/creator/${id}`);
 
 // ===============================
+// PREFERENCES
+// ===============================
+
+export const getPreferences = () =>
+  httpGet("/fan/preferences");
+
+export const updatePreferences = (preferences) =>
+  httpPatch("/fan/preferences", preferences);
+
+// ===============================
 // BANK TRANSFER
 // ===============================
 

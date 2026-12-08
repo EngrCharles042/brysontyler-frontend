@@ -7,6 +7,28 @@ import {
 import { toast } from "react-toastify";
 
 import * as fanService from "@/services/fan.service";
+import { useAuthStore } from "@/store/useAuthStore";
+
+export const useUpdatePreferences = () => {
+  const user = useAuthStore((state) => state.user);
+  const setUser = useAuthStore((state) => state.setUser);
+
+  return useMutation({
+    mutationFn: fanService.updatePreferences,
+
+    onSuccess: ({ preferences }) => {
+      if (user) {
+        setUser({ ...user, preferences });
+      }
+
+      toast.success("Preferences saved.");
+    },
+
+    onError: (err) => {
+      toast.error(err.message || "Could not save preferences.");
+    },
+  });
+};
 
 export const useFanDashboard = () =>
   useQuery({

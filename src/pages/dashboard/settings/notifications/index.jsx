@@ -4,9 +4,12 @@ import {
   Mail,
   MonitorSmartphone,
   Megaphone,
+  Loader2,
 } from "lucide-react";
 
 import { useAuthStore } from "@/store/useAuthStore";
+import Toggle from "@/components/ui/Toggle";
+import { useUpdatePreferences } from "@/hooks/useFan";
 
 export default function Notifications() {
   const user = useAuthStore((state) => state.user);
@@ -37,6 +40,15 @@ export default function Notifications() {
       ...prev,
       [key]: !prev[key],
     }));
+  };
+
+  const { mutate: save, isPending: isSaving } = useUpdatePreferences();
+
+  const handleSave = () => {
+    save({
+      ...(user?.preferences || {}),
+      ...settings,
+    });
   };
 
   const items = [
@@ -122,24 +134,11 @@ export default function Notifications() {
 
               </div>
 
-              <button
-                onClick={() => toggle(item.key)}
-                className={`self-end sm:self-auto w-14 h-7 ${
-                  settings[item.key]
-                    ? "bg-yellow-500"
-                    : "bg-zinc-700"
-                }`}
-              >
-
-                <div
-                  className={`absolute top-1 w-5 h-5 rounded-full transition ${
-                    settings[item.key]
-                      ? "left-8 bg-black"
-                      : "left-1 bg-white"
-                  }`}
-                />
-
-              </button>
+              <Toggle
+                checked={!!settings[item.key]}
+                onChange={() => toggle(item.key)}
+                ariaLabel={item.title}
+              />
 
             </div>
           );
@@ -147,8 +146,19 @@ export default function Notifications() {
 
       </div>
 
-      <button className="bg-yellow-500 hover:bg-yellow-400 text-black font-black px-8 py-4 rounded-2xl transition">
-        Save Notification Preferences
+      <button
+        onClick={handleSave}
+        disabled={isSaving}
+        className="bg-yellow-500 hover:bg-yellow-400 disabled:opacity-60 disabled:cursor-not-allowed text-black font-black px-8 py-4 rounded-2xl transition inline-flex items-center gap-2"
+      >
+        {isSaving ? (
+          <>
+            <Loader2 size={18} className="animate-spin" />
+            Saving...
+          </>
+        ) : (
+          "Save Notification Preferences"
+        )}
       </button>
 
     </div>
