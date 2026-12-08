@@ -9,6 +9,7 @@ import {
 
 import { useMemo, useState } from "react";
 import { useActivity } from "@/hooks/useActivity";
+import { motion } from "framer-motion";
 
 export default function FanHistoryPage() {
   const [search, setSearch] = useState("");
@@ -109,45 +110,30 @@ export default function FanHistoryPage() {
       {/* Stats */}
 <div className="grid md:grid-cols-4 gap-6">
 
-  <div className="bg-zinc-900 rounded-3xl border border-white/5 p-7">
-    <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
-      Payments
-    </p>
+  {[
+    { label: "Payments", value: paymentCount },
+    { label: "Subscriptions", value: subscriptionCount },
+    { label: "Active Plans", value: activeSubscriptions },
+    { label: "Total Spent", value: `$${totalSpent}` },
+  ].map((stat) => (
+    <motion.div
+      key={stat.label}
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group bg-zinc-900 rounded-3xl border border-white/5 p-7"
+    >
+      <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
+        {stat.label}
+      </p>
 
-    <h2 className="text-4xl font-black mt-3">
-      {paymentCount}
-    </h2>
-  </div>
-
-  <div className="bg-zinc-900 rounded-3xl border border-white/5 p-7">
-    <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
-      Subscriptions
-    </p>
-
-    <h2 className="text-4xl font-black mt-3">
-      {subscriptionCount}
-    </h2>
-  </div>
-
-  <div className="bg-zinc-900 rounded-3xl border border-white/5 p-7">
-    <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
-      Active Plans
-    </p>
-
-    <h2 className="text-4xl font-black mt-3">
-      {activeSubscriptions}
-    </h2>
-  </div>
-
-  <div className="bg-zinc-900 rounded-3xl border border-white/5 p-7">
-    <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
-      Total Spent
-    </p>
-
-    <h2 className="text-4xl font-black mt-3 text-yellow-400">
-      ${totalSpent}
-    </h2>
-  </div>
+      <h2 className="text-4xl font-black mt-3">
+        {stat.value}
+      </h2>
+    </motion.div>
+  ))}
 
 </div>
 

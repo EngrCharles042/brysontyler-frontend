@@ -18,6 +18,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Share2, Copy, Check } from "lucide-react";
 import { useNotifications } from "@/hooks/useNotifications";
+import { motion } from "framer-motion";
 
 export default function FanDashboardPage() {
 const { data: dashboard } = useFanDashboard();
@@ -199,15 +200,20 @@ gap-5">
           const Icon = card.icon;
 
           return (
-            <div
+            <motion.div
               key={card.title}
-              className="bg-zinc-900 rounded-3xl border border-white/5 p-5 lg:p-7 hover:border-yellow-500/30 transition"
+              whileHover={{
+                borderColor: "rgb(234,179,8)",
+                boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+              }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="group bg-zinc-900 rounded-3xl border border-white/5 p-5 lg:p-7"
             >
               <div className="flex justify-between">
 
                 <div>
 
-                  <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
+                  <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
                     {card.title}
                   </p>
 
@@ -227,7 +233,7 @@ gap-5">
                 </div>
 
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>

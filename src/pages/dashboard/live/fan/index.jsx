@@ -16,6 +16,7 @@ import {
   useJoinLive,
   useLiveSessions,
 } from "@/hooks/useLive";
+import { motion } from "framer-motion";
 
 export default function FanLivePage() {
   const navigate = useNavigate();
@@ -346,13 +347,20 @@ function Stat({
   color,
 }) {
   return (
-    <div className="rounded-3xl bg-zinc-900 border border-white/5 p-7">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl bg-zinc-900 border border-white/5 p-7"
+    >
 
       <div className="flex justify-between items-center">
 
         <div>
 
-          <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
+          <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
             {title}
           </p>
 
@@ -368,6 +376,6 @@ function Stat({
 
       </div>
 
-    </div>
+    </motion.div>
   );
 }

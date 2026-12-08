@@ -278,7 +278,7 @@ const handleContinuePayment = async (provider) => {
 ${wallet?.balance?.toFixed(2) || "0.00"}
  </h2>
 
-    <p className="text-zinc-500 mt-3">
+    <p className="text-green-400 mt-3">
       Available Credit
     </p>
 
@@ -306,7 +306,7 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
       ${totalSpent.toFixed(2)}
     </h2>
 
-    <p className="text-zinc-500 mt-3">
+    <p className="text-red-400 mt-3">
       Lifetime Spending
     </p>
 
