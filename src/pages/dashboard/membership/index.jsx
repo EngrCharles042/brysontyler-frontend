@@ -16,6 +16,7 @@ import {
 import { useAuthStore } from "@/store/useAuthStore";
 import { useState } from "react";
 import { toast } from "react-toastify";
+import { motion } from "framer-motion";
 import PaymentMethodModal from "@/components/modals/PaymentMethodModal";
 export default function FanMembershipPage() {
  const user = useAuthStore((state) => state.user);
@@ -187,7 +188,19 @@ if (isLoading) {
 <div className="grid xl:grid-cols-3 gap-6">
         {/* FREE */}
 
-        <div className="rounded-[28px] border border-white/5 bg-zinc-900 p-8">
+        <motion.div
+          whileHover={
+            currentPlan === "FREE"
+              ? undefined
+              : {
+                  y: -8,
+                  borderColor: "rgb(234,179,8)",
+                  boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+                }
+          }
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="rounded-[28px] border border-white/5 bg-zinc-900 p-8"
+        >
 
           <h2 className="text-3xl font-black">
 
@@ -227,11 +240,23 @@ if (isLoading) {
 
           </button>
 
-        </div>
+        </motion.div>
 
         {/* VIP */}
 
-        <div className="rounded-[32px] border border-yellow-500 bg-gradient-to-b from-yellow-500/10 to-black p-8">
+        <motion.div
+          whileHover={
+            currentPlan === "VIP"
+              ? undefined
+              : {
+                  y: -8,
+                  borderColor: "rgb(234,179,8)",
+                  boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+                }
+          }
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="rounded-[32px] border border-white/5 bg-zinc-900 p-8"
+        >
 
           <div className="flex justify-between">
 
@@ -245,9 +270,12 @@ if (isLoading) {
 
             </h2>
 
-            <Sparkles
-              className="text-yellow-400"
-            />
+            <motion.div
+              animate={{ y: [0, -4, 0], rotate: [0, 8, 0] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Sparkles className="text-yellow-400" />
+            </motion.div>
 
           </div>
 
@@ -277,10 +305,12 @@ if (isLoading) {
 
 </div>
 
-     <button
+     <motion.button
+whileHover={{ scale: currentPlan === "VIP" ? 1 : 1.02 }}
+whileTap={{ scale: currentPlan === "VIP" ? 1 : 0.97 }}
 disabled={loadingPlan !== null || currentPlan === "VIP"}
   onClick={() => handleMembership("VIP")}
-  className="mt-10 w-full rounded-2xl bg-yellow-500 py-4 text-black font-black hover:bg-yellow-400 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+  className="mt-10 w-full rounded-2xl bg-white text-black py-4 font-black hover:bg-yellow-500 transition-colors disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-white flex items-center justify-center gap-2"
 >
 {loadingPlan === "VIP" ? (
       <>
@@ -292,13 +322,25 @@ disabled={loadingPlan !== null || currentPlan === "VIP"}
   ) : (
     "Upgrade"
   )}
-</button>
+</motion.button>
 
-        </div>
+        </motion.div>
 
         {/* ELITE */}
 
-        <div className="rounded-[32px] border border-white/5 bg-zinc-900 p-8">
+        <motion.div
+          whileHover={
+            currentPlan === "ELITE"
+              ? undefined
+              : {
+                  y: -8,
+                  borderColor: "rgb(234,179,8)",
+                  boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+                }
+          }
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="rounded-[32px] border border-white/5 bg-zinc-900 p-8"
+        >
 
           <h2 className="text-3xl font-black">
 
@@ -334,10 +376,12 @@ disabled={loadingPlan !== null || currentPlan === "VIP"}
 
 </div>
 
-         <button
+         <motion.button
+whileHover={{ scale: currentPlan === "ELITE" ? 1 : 1.02 }}
+whileTap={{ scale: currentPlan === "ELITE" ? 1 : 0.97 }}
 disabled={loadingPlan !== null || currentPlan === "ELITE"}
     onClick={() => handleMembership("ELITE")}
-                className="mt-10 w-full rounded-2xl bg-white text-black py-4 font-black hover:bg-zinc-200"
+                className="mt-10 w-full rounded-2xl bg-white text-black py-4 font-black hover:bg-yellow-500 transition-colors disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-white flex items-center justify-center gap-2"
 
 >
 {loadingPlan === "ELITE" ? (
@@ -349,9 +393,9 @@ disabled={loadingPlan !== null || currentPlan === "ELITE"}
     "Current Plan"
   ) : (
     "Upgrade"
-  )}</button>
+  )}</motion.button>
 
-        </div>
+        </motion.div>
 
       </div>
 
