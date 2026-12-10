@@ -23,6 +23,7 @@ const timeout = config.timeout ?? 60000;
 headers: {
   ...(isFormData ? {} : { "Content-Type": "application/json" }),
   ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  ...(API_BASE.includes("ngrok") ? { "ngrok-skip-browser-warning": "true" } : {}),
   ...(config.headers || {}),
 },
 

@@ -23,6 +23,7 @@ import {
   useGetAuthUser,
 } from "@/hooks/useAuth";
 import { Share2, Copy, Check } from "lucide-react";
+import { motion } from "framer-motion";
 export default function CreatorDashboardPage() {
 const { push } = useRouter();
 
@@ -121,7 +122,7 @@ const recentActivity = [
     change: `${activeSubscribers.length} Active`,
     subtitle: "Current Members",
     icon: Users,
-    color: "text-sky-400",
+    color: "text-yellow-400",
   },
   {
     title: "Revenue",
@@ -137,7 +138,7 @@ const recentActivity = [
     change: `${content.filter(c => c.protection?.premium).length}`,
     subtitle: "Premium Posts",
     icon: Video,
-    color: "text-yellow-400",
+    color: "text-sky-400",
   },
 ];
 
@@ -201,13 +202,20 @@ const recentActivity = [
   {/* Right Side */}
   <div className="grid w-full grid-cols-2 gap-3 sm:gap-5 xl:max-w-md">
 
-    <div className="rounded-3xl border border-white/5 bg-white/[0.03] p-4 backdrop-blur-xl sm:p-6">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl border border-white/5 bg-white/[0.03] p-4 backdrop-blur-xl sm:p-6"
+    >
 
-      <p className="text-[10px] uppercase tracking-[.25em] text-zinc-500 sm:text-xs">
+      <p className="text-[10px] uppercase tracking-[.25em] text-yellow-400 sm:text-xs">
         Subscribers
       </p>
 
-      <h2 className="mt-3 text-2xl font-black text-yellow-400 sm:text-3xl lg:text-4xl">
+      <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl lg:text-4xl">
         {activeSubscribers.length}
       </h2>
 
@@ -215,15 +223,22 @@ const recentActivity = [
         Active Members
       </p>
 
-    </div>
+    </motion.div>
 
-    <div className="rounded-3xl border border-white/5 bg-white/[0.03] p-4 backdrop-blur-xl sm:p-6">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl border border-white/5 bg-white/[0.03] p-4 backdrop-blur-xl sm:p-6"
+    >
 
-      <p className="text-[10px] uppercase tracking-[.25em] text-zinc-500 sm:text-xs">
+      <p className="text-[10px] uppercase tracking-[.25em] text-emerald-400 sm:text-xs">
         Revenue
       </p>
 
-      <h2 className="mt-3 break-words text-xl font-black text-emerald-400 sm:text-3xl lg:text-4xl">
+      <h2 className="mt-3 break-words text-xl font-black text-white sm:text-3xl lg:text-4xl">
         ${totalRevenue.toLocaleString()}
       </h2>
 
@@ -231,15 +246,22 @@ const recentActivity = [
         Subscription Revenue
       </p>
 
-    </div>
+    </motion.div>
 
-    <div className="rounded-3xl border border-white/5 bg-white/[0.03] p-4 backdrop-blur-xl sm:p-6">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl border border-white/5 bg-white/[0.03] p-4 backdrop-blur-xl sm:p-6"
+    >
 
-      <p className="text-[10px] uppercase tracking-[.25em] text-zinc-500 sm:text-xs">
+      <p className="text-[10px] uppercase tracking-[.25em] text-sky-400 sm:text-xs">
         Content
       </p>
 
-      <h2 className="mt-3 text-2xl font-black text-sky-400 sm:text-3xl lg:text-4xl">
+      <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl lg:text-4xl">
         {content.length}
       </h2>
 
@@ -247,15 +269,22 @@ const recentActivity = [
         Uploaded Posts
       </p>
 
-    </div>
+    </motion.div>
 
-    <div className="rounded-3xl border border-white/5 bg-white/[0.03] p-4 backdrop-blur-xl sm:p-6">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl border border-white/5 bg-white/[0.03] p-4 backdrop-blur-xl sm:p-6"
+    >
 
-      <p className="text-[10px] uppercase tracking-[.25em] text-zinc-500 sm:text-xs">
+      <p className="text-[10px] uppercase tracking-[.25em] text-pink-400 sm:text-xs">
        Creator Verification
       </p>
 
-      <h2 className="mt-3 text-sm font-black text-pink-400 sm:text-lg lg:text-xl">
+      <h2 className="mt-3 text-sm font-black text-white sm:text-lg lg:text-xl">
 
         {creatorStatus === "approved"
           ? "Verified"
@@ -267,27 +296,27 @@ const recentActivity = [
 
       </h2>
 {creatorStatus === "not_submitted" && (
-    <Button
+    <button
         onClick={() => setOpen(true)}
-        className="mt-3"
+        className="mt-3 flex items-center gap-2 rounded-2xl border border-yellow-500/30 bg-yellow-500/10 px-5 py-3 text-yellow-400 transition hover:bg-yellow-500 hover:text-black"
     >
         Submit For Review
-    </Button>
+    </button>
 )}
 
 {creatorStatus === "pending_review" && (
-    <Button
+    <button
         disabled
-        className="mt-3"
+        className="mt-3 flex items-center gap-2 rounded-2xl border border-yellow-500/30 bg-yellow-500/10 px-5 py-3 text-yellow-400 transition hover:bg-yellow-500 hover:text-black disabled:opacity-60 disabled:cursor-not-allowed"
     >
         Awaiting Review
-    </Button>
+    </button>
 )}
       {/* <p className="mt-2 text-xs text-zinc-500 sm:text-sm">
         Creator Verification
       </p> */}
 
-    </div>
+    </motion.div>
 <div className="mt-6 flex flex-wrap gap-4">
 
   <button
@@ -306,7 +335,7 @@ const recentActivity = [
     href={profileLink}
     target="_blank"
     rel="noreferrer"
-    className="flex items-center gap-2 rounded-2xl border border-white/10 bg-zinc-900 px-5 py-3 transition hover:border-yellow-500/30"
+    className="flex items-center gap-2 rounded-2xl border border-white/10 bg-zinc-900 px-5 py-3 transition hover:bg-yellow-500 hover:text-black hover:border-yellow-500"
   >
     <Share2 size={18} />
     View Public Profile
@@ -359,10 +388,15 @@ const recentActivity = [
 
     return (
 
-      <button
+      <motion.button
         key={item.title}
         onClick={item.onClick}
-        className="group rounded-3xl border border-white/5 bg-zinc-900/80 p-7 text-left transition-all duration-300 hover:-translate-y-2 hover:border-yellow-500/40 hover:bg-zinc-800"
+        whileHover={{
+          borderColor: "rgb(234,179,8)",
+          boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+        }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        className="group rounded-3xl border border-white/5 bg-zinc-900/80 p-7 text-left"
       >
 
         <div className="flex justify-between">
@@ -390,7 +424,7 @@ const recentActivity = [
 
         </div>
 
-      </button>
+      </motion.button>
 
     );
 
@@ -410,9 +444,14 @@ const recentActivity = [
 
     return (
 
-      <div
+      <motion.div
         key={stat.title}
-        className="relative overflow-hidden rounded-[32px] border border-white/5 bg-gradient-to-br from-zinc-900 via-[#111111] to-black p-8 hover:border-yellow-500/30 transition-all duration-300"
+        whileHover={{
+          borderColor: "rgb(234,179,8)",
+          boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+        }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        className="relative overflow-hidden rounded-[32px] border border-white/5 bg-gradient-to-br from-zinc-900 via-[#111111] to-black p-8"
       >
 
         <div className="absolute top-0 right-0 h-48 w-48 rounded-full bg-yellow-500/10 blur-[110px]" />
@@ -423,11 +462,11 @@ const recentActivity = [
 
             <div>
 
-              <p className="text-[11px] uppercase tracking-[.35em] text-zinc-500 font-bold">
+              <p className={`text-[11px] uppercase tracking-[.35em] font-bold ${stat.color}`}>
                 {stat.title}
               </p>
 
-              <h2 className="mt-5 text-5xl font-black">
+              <h2 className="mt-5 text-5xl font-black text-white">
                 {stat.value}
               </h2>
 
@@ -448,22 +487,22 @@ const recentActivity = [
 
             <TrendingUp
               size={16}
-              className="text-emerald-400"
+              className="text-zinc-500"
             />
 
-            <span className="font-bold text-emerald-400">
+            <span className="font-bold text-zinc-500">
               {stat.change}
             </span>
 
           </div>
 
-          <p className="mt-2 text-sm text-zinc-500">
+          <p className="mt-2 text-sm text-white">
             {stat.subtitle}
           </p>
 
         </div>
 
-      </div>
+      </motion.div>
 
     );
 
@@ -504,11 +543,11 @@ const recentActivity = [
 
     <div className="rounded-3xl bg-black/30 border border-white/5 p-6">
 
-      <p className="text-xs uppercase tracking-[.3em] text-zinc-500">
+      <p className="text-xs uppercase tracking-[.3em] text-yellow-400">
         Total Revenue
       </p>
 
-      <h2 className="mt-4 text-5xl font-black text-yellow-400">
+      <h2 className="mt-4 text-5xl font-black text-white">
         ${totalRevenue.toLocaleString()}
       </h2>
 
@@ -516,11 +555,11 @@ const recentActivity = [
 
     <div className="rounded-3xl bg-black/30 border border-white/5 p-6">
 
-      <p className="text-xs uppercase tracking-[.3em] text-zinc-500">
+      <p className="text-xs uppercase tracking-[.3em] text-white">
         Active Subscribers
       </p>
 
-      <h2 className="mt-4 text-5xl font-black">
+      <h2 className="mt-4 text-5xl font-black text-white">
         {activeSubscribers.length}
       </h2>
 
@@ -528,11 +567,11 @@ const recentActivity = [
 
     <div className="rounded-3xl bg-black/30 border border-white/5 p-6">
 
-      <p className="text-xs uppercase tracking-[.3em] text-zinc-500">
+      <p className="text-xs uppercase tracking-[.3em] text-emerald-400">
         Average Revenue / Fan
       </p>
 
-      <h2 className="mt-4 text-5xl font-black text-emerald-400">
+      <h2 className="mt-4 text-5xl font-black text-white">
         $
         {activeSubscribers.length
           ? (
@@ -782,7 +821,7 @@ const recentActivity = [
 
     {/* ACCOUNT */}
 
-    <section className="rounded-[32px] border border-yellow-500/20 bg-gradient-to-br from-yellow-500/10 to-transparent p-8">
+    <section className="rounded-[32px] border border-white/5 bg-zinc-900 p-8 transition-colors hover:border-yellow-500/20 hover:bg-gradient-to-br hover:from-yellow-500/10 hover:to-transparent">
 
       <div className="flex items-center gap-3">
 
@@ -856,7 +895,7 @@ const recentActivity = [
 
     {/* GROWTH */}
 
-   <section className="rounded-[32px] border border-white/5 bg-zinc-900 p-8">
+   <section className="rounded-[32px] border border-white/5 bg-zinc-900 p-8 transition-colors hover:border-yellow-500/20 hover:bg-gradient-to-br hover:from-yellow-500/10 hover:to-transparent">
 
   <h2 className="font-black text-xl mb-8">
     Audience Summary
@@ -912,7 +951,7 @@ const recentActivity = [
 
     {/* QUICK INSIGHT */}
 
-    <section className="rounded-[32px] bg-gradient-to-br from-zinc-900 to-black border border-white/5 p-8">
+    <section className="rounded-[32px] bg-zinc-900 border border-white/5 p-8 transition-colors hover:border-yellow-500/20 hover:bg-gradient-to-br hover:from-yellow-500/10 hover:to-transparent">
 
       <h2 className="font-black text-xl mb-4">
 
