@@ -9,6 +9,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { toast } from "react-toastify";
 import { useCreatorCollaborations } from "@/hooks/useCreator";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -24,7 +26,7 @@ const [search, setSearch] = useState("");
 const [showModal, setShowModal] = useState(false);
 const user = useAuthStore((state) => state.user);
   const { data, isLoading } = useCreatorCollaborations();
-const { data: creatorsData } = useDiscoverCreators();
+const { data: creatorsData, isLoading: creatorsLoading } = useDiscoverCreators();
 const {
   mutate: sendRequest,
   isPending,
@@ -108,29 +110,33 @@ const filtered = useMemo(() => {
         <Stat
           title="Total"
           value={collaborations.length}
-          icon={<Users />}
+          icon={<Users size={22} />}
           color="text-yellow-400"
+          bg="bg-yellow-500/10"
         />
 
         <Stat
           title="Pending"
           value={pending}
-          icon={<Clock3 />}
+          icon={<Clock3 size={22} />}
           color="text-orange-400"
+          bg="bg-orange-500/10"
         />
 
         <Stat
           title="Accepted"
           value={accepted}
-          icon={<CheckCircle2 />}
+          icon={<CheckCircle2 size={22} />}
           color="text-green-400"
+          bg="bg-green-500/10"
         />
 
         <Stat
           title="Rejected"
           value={rejected}
-          icon={<XCircle />}
+          icon={<XCircle size={22} />}
           color="text-red-400"
+          bg="bg-red-500/10"
         />
 
       </div>
@@ -165,9 +171,14 @@ const creator =
 
           return (
 
-            <div
+            <motion.div
               key={item._id}
-              className="rounded-[30px] bg-zinc-900 border border-white/5 p-7 hover:border-yellow-500/30 transition"
+              whileHover={{
+                borderColor: "rgb(234,179,8)",
+                boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+              }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="rounded-[30px] bg-zinc-900 border border-white/5 p-7"
             >
 
               <div className="flex justify-between items-start">
@@ -281,7 +292,7 @@ const creator =
 
               </div>
 
-            </div>
+            </motion.div>
 
           );
         })}
@@ -315,7 +326,19 @@ className="text-zinc-400 hover:text-white"
 
 <div className="space-y-4 max-h-[500px] overflow-y-auto">
 
-{creators
+{creatorsLoading ? (
+  <p className="text-zinc-500 text-center py-10">
+    Loading creators...
+  </p>
+) : creators.filter(c => c._id !== user._id).length === 0 ? (
+  <div className="text-center py-10 space-y-2">
+    <p className="font-bold">No other creators yet.</p>
+    <p className="text-zinc-500 text-sm">
+      When more creators join the platform, you'll be able to send collaboration requests from here.
+    </p>
+  </div>
+) : (
+creators
 .filter(c => c._id !== user._id)
 .map((creator) => (
 
@@ -364,11 +387,11 @@ className="flex justify-between items-center rounded-2xl bg-black/40 p-5"
       },
       {
         onSuccess: () => {
-          alert("Collaboration request sent!");
+          toast.success("Collaboration request sent!");
           setShowModal(false);
         },
         onError: (err) => {
-          alert(err.message);
+          toast.error(err?.message || "Unable to send request.");
         },
       }
     )
@@ -380,7 +403,8 @@ className="flex justify-between items-center rounded-2xl bg-black/40 p-5"
 
 </div>
 
-))}
+))
+)}
 
 </div>
 
@@ -398,30 +422,38 @@ function Stat({
   value,
   icon,
   color,
+  bg,
 }) {
   return (
-    <div className="rounded-3xl bg-zinc-900 border border-white/5 p-7">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl bg-zinc-900 border border-white/5 p-7"
+    >
 
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-start gap-3">
 
-        <div>
+        <div className="min-w-0">
 
-          <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
+          <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
             {title}
           </p>
 
-          <h2 className="text-4xl font-black mt-4">
+          <h2 className="text-4xl font-black mt-4 text-white">
             {value}
           </h2>
 
         </div>
 
-        <div className={color}>
+        <div className={`shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center ${bg} ${color}`}>
           {icon}
         </div>
 
       </div>
 
-    </div>
+    </motion.div>
   );
 }

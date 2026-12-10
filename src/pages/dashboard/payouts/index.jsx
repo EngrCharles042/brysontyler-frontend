@@ -9,12 +9,52 @@ import {
   Receipt,
 } from "lucide-react";
 import { useMemo } from "react";
+import { motion } from "framer-motion";
+import { toast } from "react-toastify";
 import { useCreatorPayments } from "@/hooks/useCreator";
 
 export default function CreatorPayoutsPage() {
   const { data, isLoading } = useCreatorPayments();
 
   const payouts = data?.payments || [];
+
+  const handleWithdraw = () => {
+    toast.info("Withdrawals are coming soon.");
+  };
+
+  const handleExport = () => {
+    if (!payouts.length) {
+      toast.info("No payout history to export yet.");
+      return;
+    }
+
+    const header = ["Date", "Amount", "Status", "Reference"];
+    const rows = payouts.map((p) => [
+      new Date(p.createdAt).toISOString(),
+      p.amount,
+      p.paymentStatus,
+      p._id,
+    ]);
+
+    const csv = [header, ...rows]
+      .map((row) =>
+        row
+          .map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`)
+          .join(",")
+      )
+      .join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `payouts-${new Date().toISOString().split("T")[0]}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
 
   const availableBalance = useMemo(() => {
     return payouts
@@ -66,7 +106,10 @@ export default function CreatorPayoutsPage() {
 
         </div>
 
-        <button className="px-6 py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center gap-2">
+        <button
+          onClick={handleWithdraw}
+          className="px-6 py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center gap-2"
+        >
 
           <Wallet size={18} />
 
@@ -83,22 +126,25 @@ export default function CreatorPayoutsPage() {
         <Card
           title="Available"
           value={`$${availableBalance.toFixed(2)}`}
-          icon={<Wallet />}
+          icon={<Wallet size={22} />}
           color="text-green-400"
+          bg="bg-green-500/10"
         />
 
         <Card
           title="Pending"
           value={`$${pendingBalance.toFixed(2)}`}
-          icon={<Clock3 />}
+          icon={<Clock3 size={22} />}
           color="text-yellow-400"
+          bg="bg-yellow-500/10"
         />
 
         <Card
           title="Lifetime Earnings"
           value={`$${totalEarned.toFixed(2)}`}
-          icon={<DollarSign />}
+          icon={<DollarSign size={22} />}
           color="text-sky-400"
+          bg="bg-sky-500/10"
         />
 
         <Card
@@ -109,8 +155,9 @@ export default function CreatorPayoutsPage() {
                 p.paymentStatus === "withdrawn"
             ).length
           }
-          icon={<ArrowUpRight />}
+          icon={<ArrowUpRight size={22} />}
           color="text-purple-400"
+          bg="bg-purple-500/10"
         />
 
       </div>
@@ -145,7 +192,10 @@ export default function CreatorPayoutsPage() {
 
           <div className="flex items-end">
 
-            <button className="rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black px-8 py-5 font-black">
+            <button
+              onClick={handleWithdraw}
+              className="rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black px-8 py-5 font-black"
+            >
 
               Request Withdrawal
 
@@ -175,7 +225,10 @@ export default function CreatorPayoutsPage() {
 
           </div>
 
-          <button className="flex items-center gap-2 text-zinc-400 hover:text-white">
+          <button
+            onClick={handleExport}
+            className="flex items-center gap-2 text-zinc-400 hover:text-white"
+          >
 
             <Download size={18} />
 
@@ -277,30 +330,38 @@ function Card({
   value,
   icon,
   color,
+  bg,
 }) {
   return (
-    <div className="rounded-3xl bg-zinc-900 border border-white/5 p-7">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl bg-zinc-900 border border-white/5 p-7"
+    >
 
-      <div className="flex justify-between">
+      <div className="flex justify-between items-start gap-3">
 
-        <div>
+        <div className="min-w-0">
 
-          <p className="uppercase tracking-widest text-xs text-zinc-500 font-bold">
+          <p className="uppercase tracking-widest text-xs text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
             {title}
           </p>
 
-          <h2 className="text-4xl font-black mt-4">
+          <h2 className="text-4xl font-black mt-4 text-white">
             {value}
           </h2>
 
         </div>
 
-        <div className={color}>
+        <div className={`shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center ${bg} ${color}`}>
           {icon}
         </div>
 
       </div>
 
-    </div>
+    </motion.div>
   );
 }
