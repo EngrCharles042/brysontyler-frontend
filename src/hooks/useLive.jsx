@@ -13,6 +13,7 @@ import {
   joinLiveSession,
   leaveLiveSession,
   endLiveSession,
+  deleteLiveSession,
 } from "@/services/live.service";
 
 import { toast } from "react-toastify";
@@ -66,8 +67,7 @@ export const useCreateLive = () => {
 
     onError: (err) => {
       toast.error(
-        err?.response?.data?.error ||
-          "Unable to create live stream."
+        err?.message || "Unable to create live stream."
       );
     },
   });
@@ -93,8 +93,7 @@ export const useScheduleLive = () => {
 
     onError: (err) => {
       toast.error(
-        err?.response?.data?.error ||
-          "Unable to schedule stream."
+        err?.message || "Unable to schedule stream."
       );
     },
   });
@@ -118,8 +117,7 @@ export const useJoinLive = () => {
 
     onError: (err) => {
       toast.error(
-        err?.response?.data?.error ||
-          "Unable to join stream."
+        err?.message || "Unable to join stream."
       );
     },
   });
@@ -167,9 +165,26 @@ export const useEndLive = () => {
 
     onError: (err) => {
       toast.error(
-        err?.response?.data?.error ||
-          "Unable to end stream."
+        err?.message || "Unable to end stream."
       );
+    },
+  });
+};
+
+export const useDeleteLive = () => {
+  const qc = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteLiveSession,
+
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["my-live-sessions"] });
+      qc.invalidateQueries({ queryKey: ["live-sessions"] });
+      toast.success("Stream deleted.");
+    },
+
+    onError: (err) => {
+      toast.error(err?.message || "Unable to delete stream.");
     },
   });
 };

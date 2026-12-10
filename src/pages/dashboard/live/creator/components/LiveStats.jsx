@@ -4,6 +4,7 @@ import {
   Eye,
   Gift,
 } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function LiveStats({ stats }) {
   const cards = [
@@ -41,9 +42,14 @@ export default function LiveStats({ stats }) {
     <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
 
       {cards.map((card) => (
-        <div
+        <motion.div
           key={card.title}
-          className="rounded-[30px] border border-white/5 bg-zinc-900 p-7 hover:border-yellow-500/30 transition-all"
+          whileHover={{
+            borderColor: "rgb(234,179,8)",
+            boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+          }}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="rounded-[30px] border border-white/5 bg-zinc-900 p-7"
         >
 
           <div className="flex items-center justify-between">
@@ -54,7 +60,7 @@ export default function LiveStats({ stats }) {
                 {card.title}
               </p>
 
-              <h2 className="text-4xl font-black mt-5">
+              <h2 className="text-4xl font-black mt-5 text-white">
                 {card.value}
               </h2>
 
@@ -68,7 +74,7 @@ export default function LiveStats({ stats }) {
 
           </div>
 
-        </div>
+        </motion.div>
       ))}
 
     </div>

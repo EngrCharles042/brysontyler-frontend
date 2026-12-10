@@ -15,7 +15,7 @@ export default function StatsCards({ cards = [] }) {
         >
           <div className="flex items-start justify-between">
             <div>
-              <p className={`text-xs uppercase tracking-[0.25em] font-bold ${card.color}`}>
+              <p className="text-xs uppercase tracking-[0.25em] font-bold text-zinc-500">
                 {card.title}
               </p>
 

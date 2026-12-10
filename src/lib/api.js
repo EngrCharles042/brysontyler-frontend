@@ -47,7 +47,7 @@ body: payload
 
    if (!res.ok) {
   console.log("BACKEND ERROR:", data);
-  throw new Error(data.message || "Request failed");
+  throw new Error(data.message || data.error || "Request failed");
 }
 
     return data;

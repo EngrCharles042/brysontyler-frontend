@@ -2,6 +2,7 @@ import {
   httpGet,
   httpPost,
   httpPatch,
+  httpDelete,
 } from "@/lib/http";
 
 export const getLiveSessions = () =>
@@ -40,3 +41,8 @@ export const leaveLiveSession = (id) =>
 
 export const endLiveSession = (id) =>
   httpPatch(`/live/end/${id}`);
+
+/* DELETE */
+
+export const deleteLiveSession = (id) =>
+  httpDelete(`/live/delete/${id}`);

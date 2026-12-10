@@ -202,7 +202,7 @@ setTimeout(() => {
     } catch (error) {
       console.error(error);
       toast.error("Unable to join live room.");
-      navigate("/creator/live");
+      navigate("/dashboard/live");
     }
   };
 
@@ -383,7 +383,7 @@ if (enabled) {
 
       toast.success("Live stream ended.");
 
-      navigate("/creator/live");
+      navigate("/dashboard/live");
     } catch (err) {
       console.error(err);
       toast.error("Unable to end stream.");
