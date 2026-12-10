@@ -8,6 +8,7 @@ import {
   Calendar,
   ArrowUpRight,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { useCreatorAnalytics } from "@/hooks/useCreator";
 
 export default function CreatorAnalyticsPage() {
@@ -29,36 +30,42 @@ export default function CreatorAnalyticsPage() {
     value: `$${analytics.totalEarnings || 0}`,
     icon: DollarSign,
     color: "text-green-400",
+    bg: "bg-green-500/10",
   },
   {
     title: "Subscribers",
     value: analytics.totalSubscribers || 0,
     icon: Users,
     color: "text-yellow-400",
+    bg: "bg-yellow-500/10",
   },
   {
     title: "Content",
     value: analytics.totalContent || 0,
     icon: Video,
     color: "text-sky-400",
+    bg: "bg-sky-500/10",
   },
   {
     title: "Wallet Balance",
     value: analytics.coinBalance || 0,
     icon: Coins,
     color: "text-orange-400",
+    bg: "bg-orange-500/10",
   },
   {
     title: "Live Sessions",
     value: analytics.liveSessions || 0,
     icon: Calendar,
     color: "text-red-400",
+    bg: "bg-red-500/10",
   },
   {
     title: "Profile Views",
     value: analytics.profileViews || 0,
     icon: Eye,
     color: "text-purple-400",
+    bg: "bg-purple-500/10",
   },
 ];
 
@@ -94,36 +101,41 @@ export default function CreatorAnalyticsPage() {
           const Icon = card.icon;
 
           return (
-            <div
+            <motion.div
               key={card.title}
-              className="rounded-3xl bg-zinc-900 border border-white/5 p-7"
+              whileHover={{
+                borderColor: "rgb(234,179,8)",
+                boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+              }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="group rounded-3xl bg-zinc-900 border border-white/5 p-7"
             >
-              <div className="flex justify-between">
+              <div className="flex justify-between items-start gap-3">
 
-                <div>
+                <div className="min-w-0">
 
-                  <p className="uppercase tracking-widest text-xs text-zinc-500 font-bold">
+                  <p className="uppercase tracking-widest text-xs text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
                     {card.title}
                   </p>
 
-                  <h2 className="text-4xl font-black mt-4">
+                  <h2 className="text-4xl font-black mt-4 text-white">
                     {card.value}
                   </h2>
 
                 </div>
 
-                <div className="w-14 h-14 rounded-2xl bg-black flex items-center justify-center">
+                <div className={`shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center ${card.bg}`}>
 
                   <Icon
                     className={card.color}
-                    size={24}
+                    size={22}
                   />
 
                 </div>
 
               </div>
 
-            </div>
+            </motion.div>
           );
         })}
 
@@ -282,16 +294,23 @@ function Row({
 
 function Highlight({ title, value }) {
   return (
-    <div className="rounded-3xl bg-zinc-900 border border-white/5 p-7 hover:border-yellow-500/20 transition">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl bg-zinc-900 border border-white/5 p-7"
+    >
 
-      <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
+      <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
         {title}
       </p>
 
-      <h3 className="mt-6 text-3xl font-black">
+      <h3 className="mt-6 text-3xl font-black text-white">
         {value}
       </h3>
 
-    </div>
+    </motion.div>
   );
 }
