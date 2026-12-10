@@ -10,8 +10,10 @@ import {
   Phone,
   User,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { toast } from "react-toastify";
 import { updateProfile, useUploadCoverImage, useUploadProfileImage } from "../../../../hooks/useAuth";
+import { COUNTRIES, getStatesOf, getCitiesOf } from "@/lib/countries";
 
 
 
@@ -37,12 +39,31 @@ const [form, setForm] = useState({
 });
 const approvalStatus =
   user?.creatorApproval?.status ?? "not_submitted";
+const [saving, setSaving] = useState(false);
+
+const stateOptions = useMemo(
+  () => (form.country ? getStatesOf(form.country) : []),
+  [form.country]
+);
+
+const cityOptions = useMemo(
+  () =>
+    form.country && form.state
+      ? getCitiesOf(form.country, form.state)
+      : [],
+  [form.country, form.state]
+);
 const handleSave = async () => {
-
-    const res = await updateProfile(form);
-
-    setUser(res.user);
-
+    try {
+        setSaving(true);
+        const res = await updateProfile(form);
+        setUser(res.user);
+        toast.success("Profile updated.");
+    } catch (err) {
+        toast.error(err?.message || "Unable to update profile.");
+    } finally {
+        setSaving(false);
+    }
 };
   return (
     <div className="space-y-8">
@@ -132,9 +153,10 @@ className="absolute top-3 right-3 sm:top-6 sm:right-6 bg-black/70 backdrop-blur 
         </div>
 
 <Button
-className="w-full sm:w-auto bg-yellow-500 text-black px-8"
+    disabled={saving}
+    className="w-full sm:w-auto bg-yellow-500 text-black px-8 disabled:opacity-60"
     onClick={handleSave}>
-    Save Changes
+    {saving ? "Saving..." : "Save Changes"}
 </Button>
 
       </div>
@@ -215,39 +237,81 @@ className="w-full min-h-[140px] rounded-2xl bg-zinc-900 border border-white/10 p
 
       {/* LOCATION */}
 
-      <div className="grid lg:grid-cols-3 gap-6">
+      <div className="space-y-3">
 
-       <Input
-    value={form.country}
-    onChange={(e) =>
-        setForm({
-            ...form,
-            country: e.target.value,
-        })
-    }
-/>
-<Input
-    value={form.state}
-    onChange={(e) =>
-        setForm({
-            ...form,
-            state: e.target.value,
-        })
-    }
-    
-/>
-       <Input
-    value={form.city}
-    onChange={(e) =>
-        setForm({
-            ...form,
-            city: e.target.value,
-        })
-    }
-    
-/> 
+        <label className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
+          Location
+        </label>
 
-        
+        <div className="grid lg:grid-cols-3 gap-6">
+
+          <Input
+            list="country-options"
+            value={form.country}
+            onChange={(e) =>
+                setForm({
+                    ...form,
+                    country: e.target.value,
+                    state: "",
+                    city: "",
+                })
+            }
+            placeholder="Country"
+            icon={<Globe size={18} />}
+          />
+
+          <datalist id="country-options">
+            {COUNTRIES.map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
+
+          <Input
+            list="state-options"
+            value={form.state}
+            onChange={(e) =>
+                setForm({
+                    ...form,
+                    state: e.target.value,
+                    city: "",
+                })
+            }
+            placeholder={
+              form.country ? "State" : "Select a country first"
+            }
+            disabled={!form.country}
+            icon={<MapPin size={18} />}
+          />
+
+          <datalist id="state-options">
+            {stateOptions.map((s) => (
+              <option key={s} value={s} />
+            ))}
+          </datalist>
+
+          <Input
+            list="city-options"
+            value={form.city}
+            onChange={(e) =>
+                setForm({
+                    ...form,
+                    city: e.target.value,
+                })
+            }
+            placeholder={
+              form.state ? "City" : "Select a state first"
+            }
+            disabled={!form.state}
+            icon={<MapPin size={18} />}
+          />
+
+          <datalist id="city-options">
+            {cityOptions.map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
+
+        </div>
 
       </div>
 
@@ -263,15 +327,18 @@ className="w-full min-h-[140px] rounded-2xl bg-zinc-900 border border-white/10 p
           Social Links
         </h2>
 
-        {(user?.creatorApplication?.socialLinks || ["", "", ""]).map(
-          (link, index) => (
-            <Input
-              key={index}
-              defaultValue={link}
-              placeholder={`Social Link ${index + 1}`}
-            />
-          )
-        )}
+        {form.socialLinks.map((link, index) => (
+          <Input
+            key={index}
+            value={link}
+            onChange={(e) => {
+              const next = [...form.socialLinks];
+              next[index] = e.target.value;
+              setForm({ ...form, socialLinks: next });
+            }}
+            placeholder={`Social Link ${index + 1}`}
+          />
+        ))}
 
       </div>
  </>

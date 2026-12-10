@@ -17,7 +17,7 @@ import Button from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
 import { useNotifications } from "@/hooks/useNotifications";
 // import Modal from "@/components/ui/Modal";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   useSubmitCreatorReview,
   useGetAuthUser,
@@ -50,6 +50,20 @@ const username =
 
 const profileLink =
   `${window.location.origin}/profile/${username}`;
+
+const profileCompletion = useMemo(() => {
+  const checks = [
+    user?.profileImage,
+    user?.bio,
+    user?.phoneNumber,
+    user?.country,
+    user?.creatorApplication?.stageName,
+    user?.creatorApplication?.socialLinks?.length > 0,
+  ];
+
+  const filled = checks.filter(Boolean).length;
+  return Math.round((filled / checks.length) * 100);
+}, [user]);
 const {
   data: notificationData,
 } = useNotifications();
@@ -863,7 +877,7 @@ const recentActivity = [
             Profile
           </span>
 
-          <span>{user?.profileCompleted ? "100%" : "70%"}</span>
+          <span>{profileCompletion}%</span>
 
         </div>
 
