@@ -25,6 +25,7 @@ import {
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -33,13 +34,19 @@ import {
   AnimatePresence,
 } from "framer-motion";
 
+import { io } from "socket.io-client";
+
 import {
   useLeaveLive,
   useLiveSession,
 } from "@/hooks/useLive";
 
-
+import { useAuthStore } from "@/store/useAuthStore";
 import { useLikeLive, useTipLive } from "@/hooks/useLive";
+
+const SOCKET_URL =
+  import.meta.env.VITE_SOCKET_URL ||
+  import.meta.env.VITE_API_URL;
 function Viewer() {
   const cameraTracks = useTracks([
     {
@@ -107,7 +114,7 @@ function Viewer() {
 
         <Users size={15} />
 
-        {activeTrack.participant.identity}
+        {activeTrack.participant.name || activeTrack.participant.identity}
 
       </div>
 
@@ -139,11 +146,73 @@ const [showTipModal, setShowTipModal] = useState(false);
   const serverUrl =
     import.meta.env.VITE_LIVEKIT_URL;
 
+  const currentUser = useAuthStore((state) => state.user);
+
+  const socketRef = useRef(null);
+
+  const [messages, setMessages] = useState([]);
+  const [viewerCount, setViewerCount] = useState(0);
+  const [chatText, setChatText] = useState("");
+
+  useEffect(() => {
+    if (!id) return;
+
+    const authToken = localStorage.getItem("token");
+
+    const socket = io(SOCKET_URL, {
+      transports: ["websocket"],
+      auth: { token: authToken },
+    });
+
+    socketRef.current = socket;
+
+    socket.on("connect", () => {
+      socket.emit("live:join", {
+        sessionId: id,
+        user: {
+          name: currentUser?.name,
+          avatar: currentUser?.avatar,
+          role: "fan",
+        },
+      });
+    });
+
+    socket.on("chat:new", (payload) => {
+      setMessages((prev) => [...prev, payload]);
+    });
+
+    socket.on("viewers:count", (count) => {
+      setViewerCount(count);
+    });
+
+    return () => {
+      socket.emit("live:leave", { sessionId: id });
+      socket.disconnect();
+    };
+  }, [id, currentUser?.name, currentUser?.avatar]);
+
   useEffect(() => {
     return () => {
       leaveLive(id);
     };
   }, []);
+
+  const sendMessage = () => {
+    const text = chatText.trim();
+    if (!text) return;
+
+    socketRef.current?.emit("live:chat", {
+      sessionId: id,
+      message: text,
+      user: {
+        name: currentUser?.name,
+        avatar: currentUser?.avatar,
+        role: "fan",
+      },
+    });
+
+    setChatText("");
+  };
 
   if (isLoading) {
     return (
@@ -226,7 +295,7 @@ const [showTipModal, setShowTipModal] = useState(false);
 
             <Users size={16} />
 
-            {(session?.viewers || 0).toLocaleString()}
+            {viewerCount.toLocaleString()}
 
           </div>
 
@@ -298,7 +367,7 @@ const [showTipModal, setShowTipModal] = useState(false);
 
               <h2 className="text-3xl font-black mt-2">
 
-                {(session?.viewers || 0).toLocaleString()}
+                {viewerCount.toLocaleString()}
 
               </h2>
 
@@ -334,8 +403,8 @@ const [showTipModal, setShowTipModal] = useState(false);
     token={token}
     serverUrl={serverUrl}
     connect
-    audio="viewer"
-    video="viewer"
+    audio={false}
+    video={false}
     className="w-full h-full"
 >
     <Viewer />
@@ -390,7 +459,7 @@ const [showTipModal, setShowTipModal] = useState(false);
 
             <span className="text-zinc-500 text-sm">
 
-              {session?.viewers || 0} viewers
+              {viewerCount} viewers
 
             </span>
 
@@ -398,17 +467,18 @@ const [showTipModal, setShowTipModal] = useState(false);
 
           {/* Chat Messages */}
 
-          <div className="flex-1 overflow-y-auto px-7 py-6 space-y-6">
+          <div className="flex-1 overflow-y-auto px-7 py-6 space-y-6 max-h-[420px]">
 
-            {[
-              {
-                user: "Bryson Tyler",
-                text: "🔥🔥 This stream is amazing!,Come Watch",
-              },
-            ].map((message, index) => (
+            {messages.length === 0 && (
+              <p className="text-zinc-500 text-sm text-center py-6">
+                Be the first to say something.
+              </p>
+            )}
+
+            {messages.map((message, index) => (
 
               <motion.div
-                key={index}
+                key={message.id || index}
                 initial={{
                   opacity: 0,
                   y: 20,
@@ -417,29 +487,36 @@ const [showTipModal, setShowTipModal] = useState(false);
                   opacity: 1,
                   y: 0,
                 }}
-                transition={{
-                  delay: index * 0.08,
-                }}
                 className="flex gap-4"
               >
 
                 <img
-                  src={`https://i.pravatar.cc/100?img=${index + 8}`}
+                  src={
+                    message.user?.avatar ||
+                    `https://i.pravatar.cc/100?u=${message.userId || index}`
+                  }
                   className="w-10 h-10 rounded-full"
+                  alt=""
                 />
 
                 <div>
 
-                  <h4 className="font-bold">
+                  <div className="flex items-center gap-2">
 
-                    {message.user}
+                    <h4 className="font-bold">
+                      {message.user?.name || "Anonymous"}
+                    </h4>
 
-                  </h4>
+                    {message.user?.role === "creator" && (
+                      <span className="rounded-full bg-red-500/10 text-red-400 px-2 py-0.5 text-[10px] font-black">
+                        CREATOR
+                      </span>
+                    )}
+
+                  </div>
 
                   <p className="text-zinc-400 mt-1">
-
                     {message.text}
-
                   </p>
 
                 </div>
@@ -457,14 +534,20 @@ const [showTipModal, setShowTipModal] = useState(false);
 
               <input
                 type="text"
+                value={chatText}
+                onChange={(e) => setChatText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") sendMessage();
+                }}
                 placeholder="Say something nice..."
                 className="flex-1 rounded-2xl bg-zinc-900 border border-white/5 px-5 py-4 outline-none focus:border-yellow-500 transition"
               />
 
-              <button className="px-7 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black transition">
-
+              <button
+                onClick={sendMessage}
+                className="px-7 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black transition"
+              >
                 Send
-
               </button>
 
             </div>

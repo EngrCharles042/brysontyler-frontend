@@ -18,7 +18,7 @@ import {
 
 import { toast } from "react-toastify";
 
-import api from "@/lib/api";
+import { httpPost } from "@/lib/http";
 
 /* ===========================
    QUERIES
@@ -193,13 +193,14 @@ export const useLikeLive = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (sessionId) => {
-      const { data } = await api.post(`/live/${sessionId}/like`);
-      return data;
-    },
+    mutationFn: (sessionId) => httpPost(`/live/${sessionId}/like`),
 
     onSuccess: (_, sessionId) => {
       queryClient.invalidateQueries(["live-session", sessionId]);
+    },
+
+    onError: (err) => {
+      toast.error(err?.message || "Unable to like stream.");
     },
   });
 };
@@ -208,22 +209,8 @@ export const useTipLive = () => {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: async ({
-            sessionId,
-            coinType,
-            quantity,
-        }) => {
-
-            const { data } = await api.post(
-                `/live/${sessionId}/tip`,
-                {
-                    coinType,
-                    quantity,
-                }
-            );
-
-            return data;
-        },
+        mutationFn: ({ sessionId, coinType, quantity }) =>
+            httpPost(`/live/${sessionId}/tip`, { coinType, quantity }),
 
         onSuccess: (_, variables) => {
             queryClient.invalidateQueries([
@@ -234,6 +221,10 @@ export const useTipLive = () => {
             queryClient.invalidateQueries([
                 "auth-user",
             ]);
+        },
+
+        onError: (err) => {
+            toast.error(err?.message || "Unable to send tip.");
         },
     });
 };

@@ -12,23 +12,23 @@ export default function TipsFeed({ tips = [] }) {
 
       {/* Header */}
 
-      <div className="p-8 border-b border-white/5 flex items-center justify-between">
+      <div className="px-6 py-6 border-b border-white/5 flex items-center justify-between gap-3">
 
-        <div>
+        <div className="min-w-0">
 
           <p className="uppercase tracking-[.3em] text-xs font-black text-pink-400">
             Live Revenue
           </p>
 
-          <h2 className="text-3xl font-black mt-2">
+          <h2 className="text-xl font-black mt-2 truncate">
             Tips Feed
           </h2>
 
         </div>
 
-        <div className="rounded-full bg-pink-500/10 text-pink-400 px-5 py-2 text-sm font-black">
+        <div className="shrink-0 rounded-full bg-pink-500/10 text-pink-400 px-3 py-1.5 text-xs font-black">
 
-          {tips.length} Tips
+          {tips.length}
 
         </div>
 

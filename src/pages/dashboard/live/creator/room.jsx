@@ -164,19 +164,39 @@ attachCamera();
           toast.info("Disconnected from live room.");
         });
 
+      const authToken = localStorage.getItem("token");
+
       const socket = io(SOCKET_URL, {
         transports: ["websocket"],
+        auth: { token: authToken },
       });
 
       socketRef.current = socket;
 
-      socket.emit("creator:join", {
+      socket.emit("live:join", {
         sessionId: id,
-        roomName,
+        user: {
+          name: currentUser?.name,
+          avatar: currentUser?.avatar,
+          role: "creator",
+        },
       });
 
-      socket.on("chat:new", (message) => {
-        setMessages((prev) => [...prev, message]);
+      socket.on("chat:new", (payload) => {
+        setMessages((prev) => [
+          ...prev,
+          {
+            _id: payload.id,
+            message: payload.text,
+            createdAt: payload.createdAt,
+            pinned: false,
+            user: {
+              name: payload.user?.name,
+              profilePicture: payload.user?.avatar,
+              role: payload.user?.role,
+            },
+          },
+        ]);
       });
 
       socket.on("tips:new", (tip) => {
@@ -185,6 +205,10 @@ attachCamera();
 
       socket.on("viewers:update", (list) => {
         setViewers(list);
+      });
+
+      socket.on("viewers:count", (count) => {
+        setStream((prev) => (prev ? { ...prev, viewers: count } : prev));
       });
 
       socket.on("stream:update", (payload) => {
@@ -209,7 +233,7 @@ setTimeout(() => {
   const cleanupRoom = async () => {
     try {
       if (socketRef.current) {
-        socketRef.current.emit("creator:leave", {
+        socketRef.current.emit("live:leave", {
           sessionId: id,
         });
 
@@ -298,19 +322,14 @@ if (enabled) {
   };
 
   const sendMessage = (message) => {
-    const payload = {
-      _id: Date.now().toString(),
-      message,
-      createdAt: new Date(),
-      pinned: false,
-      user: currentUser,
-    };
-
-    setMessages((prev) => [...prev, payload]);
-
-    socketRef.current?.emit("chat:send", {
+    socketRef.current?.emit("live:chat", {
       sessionId: id,
       message,
+      user: {
+        name: currentUser?.name,
+        avatar: currentUser?.avatar,
+        role: "creator",
+      },
     });
   };
 
