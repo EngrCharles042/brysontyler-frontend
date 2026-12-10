@@ -110,15 +110,21 @@ export default function ContentPage() {
   // ==============================
 
   const filteredContent = useMemo(() => {
-    return content.filter((item) => {
-      const matchesSearch =
-        item.title
-          ?.toLowerCase()
-          .includes(
-            search.toLowerCase()
-          );
+    const query = search.trim().toLowerCase();
 
-      if (!matchesSearch) return false;
+    return content.filter((item) => {
+      if (query) {
+        const haystack = [
+          item.title,
+          item.description,
+          ...(Array.isArray(item.tags) ? item.tags : []),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+
+        if (!haystack.includes(query)) return false;
+      }
 
       const mediaType =
         item.mediaType?.toLowerCase();
@@ -296,7 +302,10 @@ export default function ContentPage() {
 
         {filteredContent.length === 0 ? (
 
-          <EmptyState />
+          <EmptyState
+            onUpload={() => setUploadChoiceOpen(true)}
+            hasContent={content.length > 0}
+          />
 
         ) : (
 

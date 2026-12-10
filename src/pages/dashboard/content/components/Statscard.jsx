@@ -1,18 +1,25 @@
+import { motion } from "framer-motion";
+
 export default function StatsCards({ cards = [] }) {
   return (
     <div className="grid md:grid-cols-2 grid-cols-2 lg:grid-cols-4 gap-6">
       {cards.map((card) => (
-        <div
+        <motion.div
           key={card.title}
-          className="rounded-[28px] bg-zinc-900 border border-white/5 p-5 sm:p-6 lg:p-8 hover:border-yellow-500/20 transition-all"
+          whileHover={{
+            borderColor: "rgb(234,179,8)",
+            boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+          }}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="rounded-[28px] bg-zinc-900 border border-white/5 p-5 sm:p-6 lg:p-8"
         >
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-zinc-500 font-bold">
+              <p className={`text-xs uppercase tracking-[0.25em] font-bold ${card.color}`}>
                 {card.title}
               </p>
 
-              <h2 className="text-4xl font-black mt-5">
+              <h2 className="text-4xl font-black mt-5 text-white">
                 {card.value}
               </h2>
             </div>
@@ -29,7 +36,7 @@ export default function StatsCards({ cards = [] }) {
               {card.subtitle}
             </p>
           )}
-        </div>
+        </motion.div>
       ))}
     </div>
   );
