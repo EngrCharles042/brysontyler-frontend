@@ -4,7 +4,10 @@ import {
   Search,
   Mail,
   Shield,
+  UserCheck,
+  DollarSign,
 } from "lucide-react";
+import { motion } from "framer-motion";
 
 import { useCreatorSubscribers, useUpdateSubscriptionPrice } from "../../../hooks/useSubscribers";
 import { useAuthStore } from "../../../store/useAuthStore";
@@ -16,12 +19,10 @@ const [showPricingModal, setShowPricingModal] = useState(false);
   data,
   isLoading,
 } = useCreatorSubscribers();
-console.log(data);
 
 const subscribers = data?.subscribers || [];
 const user = useAuthStore(state => state.user);
 
-console.log(subscribers, "SUBSCRIBERS DATA");
 const subscriptionPrice =
   data?.subscriptionPrice ?? 0;
 
@@ -49,8 +50,6 @@ const {
   mutate: updatePrice,
   isPending,
 } = useUpdateSubscriptionPrice();
-console.log("subscriptionPrice:", subscriptionPrice);
-console.log("typeof:", typeof subscriptionPrice);
 useEffect(() => {
     if (!data) return;
 
@@ -95,43 +94,62 @@ useEffect(() => {
       </header>
 
 <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-  <div className="rounded-3xl border border-white/5 bg-zinc-900 p-5 sm:p-8">
-    <p className="text-zinc-500 text-xs uppercase tracking-widest">
-      Total Subscribers
-    </p>
-
-    <h3 className="mt-3 break-words text-2xl font-black sm:text-3xl">
-      {subscribers.length}
-    </h3>
-  </div>
-
-  <div className="rounded-3xl border border-white/5 bg-zinc-900 p-5 sm:p-8">
-    <p className="text-zinc-500 text-xs uppercase tracking-widest">
-      Active
-    </p>
-
-    <h3 className="mt-3 break-words text-2xl font-black sm:text-3xl">
-      {
-        subscribers.filter(
-          (sub) => sub.status === "active"
-        ).length
-      }
-    </h3>
-  </div>
-
-  <div className="rounded-3xl border border-white/5 bg-zinc-900 p-5 sm:p-8">
-    <p className="text-zinc-500 text-xs uppercase tracking-widest">
-      Monthly Revenue
-    </p>
-
-    <h3 className="mt-3 break-words text-2xl font-black sm:text-3xl">
-      $
-      {subscribers.reduce(
+  {[
+    {
+      label: "Total Subscribers",
+      value: subscribers.length.toLocaleString(),
+      icon: <Users size={22} />,
+      color: "text-yellow-400",
+      bg: "bg-yellow-500/10",
+    },
+    {
+      label: "Active",
+      value: subscribers
+        .filter((sub) => sub.status === "active")
+        .length.toLocaleString(),
+      icon: <UserCheck size={22} />,
+      color: "text-emerald-400",
+      bg: "bg-emerald-500/10",
+    },
+    {
+      label: "Monthly Revenue",
+      value: `$${subscribers.reduce(
         (sum, sub) => sum + (sub.amount || 0),
         0
-      )}
-    </h3>
-  </div>
+      ).toLocaleString()}`,
+      icon: <DollarSign size={22} />,
+      color: "text-sky-400",
+      bg: "bg-sky-500/10",
+    },
+  ].map((card) => (
+    <motion.div
+      key={card.label}
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl border border-white/5 bg-zinc-900 p-5 sm:p-8"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-zinc-500 text-xs uppercase tracking-widest transition-colors group-hover:text-yellow-400">
+            {card.label}
+          </p>
+
+          <h3 className="mt-3 break-words text-2xl font-black text-white sm:text-3xl">
+            {card.value}
+          </h3>
+        </div>
+
+        <div
+          className={`shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center ${card.bg} ${card.color}`}
+        >
+          {card.icon}
+        </div>
+      </div>
+    </motion.div>
+  ))}
 
 </div>
 

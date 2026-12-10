@@ -11,11 +11,11 @@ export default function StatsCards({ cards = [] }) {
             boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
           }}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="rounded-[28px] bg-zinc-900 border border-white/5 p-5 sm:p-6 lg:p-8"
+          className="group rounded-[28px] bg-zinc-900 border border-white/5 p-5 sm:p-6 lg:p-8"
         >
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.25em] font-bold text-zinc-500">
+              <p className="text-xs uppercase tracking-[0.25em] font-bold text-zinc-500 transition-colors group-hover:text-yellow-400">
                 {card.title}
               </p>
 

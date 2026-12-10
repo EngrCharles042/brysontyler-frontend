@@ -49,14 +49,14 @@ export default function LiveStats({ stats }) {
             boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
           }}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="rounded-[30px] border border-white/5 bg-zinc-900 p-7"
+          className="group rounded-[30px] border border-white/5 bg-zinc-900 p-7"
         >
 
           <div className="flex items-center justify-between">
 
             <div>
 
-              <p className="text-xs uppercase tracking-[.25em] text-zinc-500 font-bold">
+              <p className="text-xs uppercase tracking-[.25em] text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
                 {card.title}
               </p>
 
