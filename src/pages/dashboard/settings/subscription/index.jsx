@@ -4,11 +4,14 @@ import {
   Gift,
   Lock,
   CheckCircle2,
+  Loader2,
 } from "lucide-react";
+import { toast } from "react-toastify";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Toggle from "@/components/ui/Toggle";
 import { useAuthStore } from "../../../../store/useAuthStore";
+import { useUpdateSubscriptionPrice } from "@/hooks/useSubscribers";
 
 export default function SubscriptionSettingsPage() {
   
@@ -42,6 +45,35 @@ useEffect(() => {
       ...prev,
       [key]: !prev[key],
     }));
+  };
+
+  const { mutate: saveSettings, isPending: savingPrice } =
+    useUpdateSubscriptionPrice();
+
+  const handleSave = () => {
+    const price = Number(settings.monthlyPrice);
+
+    if (!Number.isFinite(price) || price < 0) {
+      toast.error("Enter a valid price.");
+      return;
+    }
+
+    saveSettings(
+      {
+        price,
+        freeTrial: settings.freeTrial,
+        trialDays: Number(settings.trialDays) || 0,
+        acceptTips: settings.acceptTips,
+        privateMessages: settings.privateMessages,
+        livestreamAccess: settings.livestreamAccess,
+        downloadableContent: settings.downloadableContent,
+      },
+      {
+        onSuccess: () => toast.success("Subscription settings saved."),
+        onError: (err) =>
+          toast.error(err?.message || "Unable to save subscription settings."),
+      }
+    );
   };
 
   const features = [
@@ -145,7 +177,7 @@ useEffect(() => {
 
         </div>
 
-{settings?.freeTrial && (
+        {settings?.freeTrial && (
           <div className="mt-6 max-w-xs">
 
             <label className="text-xs uppercase tracking-widest text-zinc-500 font-bold">
@@ -153,18 +185,17 @@ useEffect(() => {
             </label>
 
             <Input
-  type="number"
-  value={settings?.trialDays ?? ""}
-  onChange={(e) =>
-    setSettings((prev) => ({
-      ...prev,
-      trialDays: Number(e.target.value),
-    }))
-  }
-/>
+              type="number"
+              value={settings?.trialDays ?? ""}
+              onChange={(e) =>
+                setSettings((prev) => ({
+                  ...prev,
+                  trialDays: Number(e.target.value),
+                }))
+              }
+            />
 
           </div>
-
         )}
 
       </div>
@@ -224,8 +255,9 @@ useEffect(() => {
     {" "}${settings?.monthlyPrice ?? 0}/month
   </span>
 
-  {settings?.freeTrial &&
-    ` after a ${settings?.trialDays}-day free trial.`}
+  {settings?.freeTrial
+    ? ` after a ${settings?.trialDays || 0}-day free trial.`
+    : "."}
 </p>
 
           </div>
@@ -234,11 +266,23 @@ useEffect(() => {
 
       </div>
 
-      <Button className="bg-yellow-500 text-black w-full py-4 font-black rounded-2xl">
+      <Button
+        onClick={handleSave}
+        disabled={savingPrice}
+        className="bg-yellow-500 text-black w-full py-4 font-black rounded-2xl disabled:opacity-60 flex items-center justify-center"
+      >
 
-        <CheckCircle2 className="mr-2"/>
-
-        SAVE SUBSCRIPTION SETTINGS
+        {savingPrice ? (
+          <>
+            <Loader2 size={18} className="mr-2 animate-spin" />
+            Saving...
+          </>
+        ) : (
+          <>
+            <CheckCircle2 className="mr-2" />
+            SAVE SUBSCRIPTION SETTINGS
+          </>
+        )}
 
       </Button>
 

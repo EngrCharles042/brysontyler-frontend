@@ -35,19 +35,17 @@ export const useUpdateSubscriptionPrice = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationFn: (input) => {
+      const payload =
+        typeof input === "number" ? { price: input } : input;
 
-mutationFn: (price) =>
-  httpPut(
-    "/subscriptions/creator/subscription-price",
-    {
-      price,
-    }
-  ),
+      return httpPut(
+        "/subscriptions/creator/subscription-price",
+        payload
+      );
+    },
 
     onSuccess: (data) => {
-      console.log("SUCCESS");
-      console.log(data);
-
       queryClient.invalidateQueries({
         queryKey: ["creator-subscribers"],
       });
@@ -56,13 +54,14 @@ mutationFn: (price) =>
         user: {
           ...state.user,
           subscriptionPrice: data.subscriptionPrice,
+          freeTrial: data.freeTrial,
+          trialDays: data.trialDays,
+          acceptTips: data.acceptTips,
+          privateMessages: data.privateMessages,
+          livestreamAccess: data.livestreamAccess,
+          downloadableContent: data.downloadableContent,
         },
       }));
-    },
-
-    onError: (err) => {
-      console.error("MUTATION FAILED");
-      console.error(err);
     },
   });
 };
