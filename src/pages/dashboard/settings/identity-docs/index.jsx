@@ -16,6 +16,7 @@ import { motion } from "framer-motion";
 import { useKYCStatus, useRestartKYC } from "@/hooks/useKYC";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const BADGES = {
   approved: {
@@ -118,7 +119,12 @@ export default function IdentityDocsPage() {
         onSuccess: ({ verificationUrl }) => {
           window.location.href = verificationUrl;
         },
-        onError: console.error,
+        onError: (err) => {
+          console.error(err);
+          toast.error(
+            err?.message || "Unable to start verification. Check your DIDIT workflow."
+          );
+        },
       }
     );
   };
