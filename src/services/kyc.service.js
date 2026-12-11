@@ -1,9 +1,10 @@
-import { httpPost } from "@/lib/http";
+import { httpGet, httpPatch, httpPost } from "@/lib/http";
 
 export const restartKYC = (payload) =>
     httpPost("/kyc/restart", payload);
 
-import { httpPatch } from "@/lib/http";
+export const getKYCStatus = () =>
+  httpGet("/kyc/status");
 
 export const updateCreatorProfile = (payload) =>
   httpPatch("/kyc/creator-profile", payload);
