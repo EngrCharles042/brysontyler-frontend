@@ -50,15 +50,17 @@ const {
   mutate: updatePrice,
   isPending,
 } = useUpdateSubscriptionPrice();
+const [autoPrompted, setAutoPrompted] = useState(false);
+
 useEffect(() => {
-    if (!data) return;
+    if (!data || autoPrompted) return;
 
     if (subscriptionPrice <= 0) {
         setShowPricingModal(true);
-    } else {
-        setShowPricingModal(false);
     }
-}, [data, subscriptionPrice]);
+
+    setAutoPrompted(true);
+}, [data, subscriptionPrice, autoPrompted]);
 
   if (isLoading) {
     return (
@@ -201,8 +203,8 @@ useEffect(() => {
     <p className="text-zinc-400 mt-4 max-w-xl leading-7">
         Every fan who subscribes to your page will automatically pay
         <span className="text-white font-semibold">
-            {" "}${subscriptionPrice.toFixed(2)} per month
-        </span>
+            {" "}${subscriptionPrice.toFixed(2)} per month 
+        </span> &#32;
         until they cancel their subscription.
         You can change this price at any time.
     </p>
@@ -382,12 +384,17 @@ className="h-10 w-10 rounded-full object-cover sm:h-12 sm:w-12"      />
 
             <input
                 type="number"
-                min="1"
+                min="0"
                 step="0.01"
                 value={price}
                 onChange={(e)=>setPrice(e.target.value)}
                 className="mt-3 w-full rounded-2xl bg-black border border-white/10 px-5 py-4"
             />
+
+            <p className="mt-2 text-xs text-zinc-500">
+                Set to <span className="text-white font-semibold">$0</span> to
+                disable paid subscriptions.
+            </p>
 
         </div>
 

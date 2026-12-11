@@ -3,6 +3,7 @@ import api from "@/lib/api";
 import {  useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "../store/useAuthStore";
    import { httpPut } from "@/lib/http"; // wherever this file lives
+import { toast } from "react-toastify";
 
 
    
@@ -62,6 +63,24 @@ export const useUpdateSubscriptionPrice = () => {
           downloadableContent: data.downloadableContent,
         },
       }));
+
+      if (data.subscriptionPrice === 0) {
+        toast.info("Subscriptions disabled.");
+      } else if (typeof data.subscriptionPrice === "number") {
+        toast.success(
+          `Subscription price set to $${data.subscriptionPrice.toFixed(
+            2
+          )}/mo.`
+        );
+      } else {
+        toast.success("Subscription settings updated.");
+      }
+    },
+
+    onError: (err) => {
+      toast.error(
+        err?.message || "Unable to update subscription settings."
+      );
     },
   });
 };
