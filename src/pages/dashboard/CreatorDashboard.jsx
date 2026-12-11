@@ -318,7 +318,7 @@ const recentActivity = [
     </button>
 )}
 
-{creatorStatus === "pending_review" && (
+{creatorStatus === "pending" && (
     <button
         disabled
         className="mt-3 flex items-center gap-2 rounded-2xl border border-yellow-500/30 bg-yellow-500/10 px-5 py-3 text-yellow-400 transition hover:bg-yellow-500 hover:text-black disabled:opacity-60 disabled:cursor-not-allowed"

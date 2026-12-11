@@ -2,14 +2,19 @@ import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
+  Calendar,
   Camera,
   CheckCircle2,
   Globe,
   Mail,
   MapPin,
   Phone,
+  ShieldCheck,
+  Sparkles,
   User,
+  UserCheck,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { updateProfile, useUploadCoverImage, useUploadProfileImage } from "../../../../hooks/useAuth";
@@ -35,7 +40,9 @@ const [form, setForm] = useState({
   city: user?.city || "",
   stageName: user?.creatorApplication?.stageName || "",
   socialLinks:
-    user?.creatorApplication?.socialLinks || ["", "", ""],
+    user?.creatorApplication?.socialLinks?.length
+      ? user.creatorApplication.socialLinks
+      : ["", "", ""],
 });
 const approvalStatus =
   user?.creatorApproval?.status ?? "not_submitted";
@@ -53,6 +60,41 @@ const cityOptions = useMemo(
       : [],
   [form.country, form.state]
 );
+
+const profileCompletion = useMemo(() => {
+  const checks = [
+    user?.profileImage,
+    user?.bio,
+    user?.phoneNumber,
+    user?.country,
+    user?.creatorApplication?.stageName,
+    user?.creatorApplication?.socialLinks?.filter(Boolean)?.length > 0,
+  ];
+  const filled = checks.filter(Boolean).length;
+  return Math.round((filled / checks.length) * 100);
+}, [user]);
+
+const kycStatusRaw = (
+  user?.kycStatus ||
+  user?.didit?.status ||
+  ""
+).toLowerCase();
+
+const verificationMeta =
+  user?.isKYCVerified || kycStatusRaw === "approved"
+    ? { label: "Verified", tone: "text-green-400", dot: "bg-green-400" }
+    : kycStatusRaw === "pending" || kycStatusRaw === "in_review"
+    ? { label: "Pending", tone: "text-yellow-400", dot: "bg-yellow-400" }
+    : kycStatusRaw === "rejected" || kycStatusRaw === "declined"
+    ? { label: "Rejected", tone: "text-red-400", dot: "bg-red-400" }
+    : { label: "Not Submitted", tone: "text-zinc-400", dot: "bg-zinc-500" };
+
+const completionMeta =
+  profileCompletion >= 100
+    ? { bar: "bg-green-400" }
+    : profileCompletion >= 60
+    ? { bar: "bg-yellow-400" }
+    : { bar: "bg-red-400" };
 const handleSave = async () => {
     try {
         setSaving(true);
@@ -134,7 +176,7 @@ className="absolute top-3 right-3 sm:top-6 sm:right-6 bg-black/70 backdrop-blur 
       ? "bg-yellow-500/10 text-yellow-400"
       : approvalStatus === "rejected"
       ? "bg-red-500/10 text-red-400"
-      : "bg-zinc-700/20 text-zinc-400"
+      : "bg-yellow-500/10 text-yellow-400"
   }`}
 >
   <CheckCircle2 size={14} />
@@ -347,61 +389,107 @@ className="w-full min-h-[140px] rounded-2xl bg-zinc-900 border border-white/10 p
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
 
-        <div className="rounded-3xl bg-zinc-900 border border-white/5 p-6">
-
-          <p className="text-xs uppercase text-zinc-500">
-            Member Since
-          </p>
-
-          <h3 className="text-xl font-black mt-3">
-            {new Date(user?.createdAt).toLocaleDateString()}
+        <motion.div
+          whileHover={{
+            borderColor: "rgb(234,179,8)",
+            boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+          }}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="group rounded-3xl bg-zinc-900 border border-white/5 p-6"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 rounded-2xl bg-yellow-500/10 flex items-center justify-center text-yellow-400">
+              <Calendar size={18} />
+            </div>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
+              Member Since
+            </p>
+          </div>
+          <h3 className="text-xl font-black">
+            {user?.createdAt
+              ? new Date(user.createdAt).toLocaleDateString()
+              : "—"}
           </h3>
+        </motion.div>
 
-        </div>
-
-        <div className="rounded-3xl bg-zinc-900 border border-white/5 p-6">
-
-          <p className="text-xs uppercase text-zinc-500">
-            Role
-          </p>
-
-          <h3 className="text-xl font-black mt-3 capitalize">
-            {user?.role}
+        <motion.div
+          whileHover={{
+            borderColor: "rgb(234,179,8)",
+            boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+          }}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="group rounded-3xl bg-zinc-900 border border-white/5 p-6"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 rounded-2xl bg-yellow-500/10 flex items-center justify-center text-yellow-400">
+              <UserCheck size={18} />
+            </div>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
+              Role
+            </p>
+          </div>
+          <h3 className="text-xl font-black capitalize">
+            {user?.role || "—"}
           </h3>
+        </motion.div>
 
-        </div>
+        <motion.div
+          whileHover={{
+            borderColor: "rgb(234,179,8)",
+            boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+          }}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="group rounded-3xl bg-zinc-900 border border-white/5 p-6"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 rounded-2xl bg-yellow-500/10 flex items-center justify-center text-yellow-400">
+              <ShieldCheck size={18} />
+            </div>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
+              Verification
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <span
+              className={`w-2 h-2 rounded-full ${verificationMeta.dot}`}
+            />
+            <h3 className={`text-xl font-black ${verificationMeta.tone}`}>
+              {verificationMeta.label}
+            </h3>
+          </div>
+        </motion.div>
 
-        <div className="rounded-3xl bg-zinc-900 border border-white/5 p-6">
-
-          <p className="text-xs uppercase text-zinc-500">
-            Verification
-          </p>
-
-          <h3 className="text-xl font-black mt-3">
-           {approvalStatus === "approved"
-  ? "Verified"
-  : approvalStatus === "pending"
-  ? "Pending"
-  : approvalStatus === "rejected"
-  ? "Rejected"
-  : "Not Submitted"}
+        <motion.div
+          whileHover={{
+            borderColor: "rgb(234,179,8)",
+            boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+          }}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="group rounded-3xl bg-zinc-900 border border-white/5 p-6"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 rounded-2xl bg-yellow-500/10 flex items-center justify-center text-yellow-400">
+              <Sparkles size={18} />
+            </div>
+            <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold transition-colors group-hover:text-yellow-400">
+              Profile Status
+            </p>
+          </div>
+          <h3 className="text-xl font-black">
+            {profileCompletion}%{" "}
+            <span className="text-xs font-bold uppercase tracking-widest text-zinc-500">
+              {profileCompletion >= 100 ? "Complete" : "Filled"}
+            </span>
           </h3>
-
-        </div>
-
-        <div className="rounded-3xl bg-zinc-900 border border-white/5 p-6">
-
-          <p className="text-xs uppercase text-zinc-500">
-            Profile Status
-          </p>
-
-          <h3 className="text-xl font-black mt-3">
-            {user?.profileCompleted
-              ? "Completed"
-              : "Incomplete"}
-          </h3>
-
-        </div>
+          <div className="mt-3 h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${profileCompletion}%` }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className={`h-full ${completionMeta.bar}`}
+            />
+          </div>
+        </motion.div>
 
       </div>
 <input
