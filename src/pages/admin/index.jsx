@@ -19,6 +19,7 @@ import { motion } from "framer-motion";
 import {
   useAdminStats,
   useApproveCreator,
+  useMarkAdminNotificationRead,
   useRejectCreator,
 } from "@/hooks/useAdmin";
 import { useNavigate } from "react-router-dom";
@@ -34,6 +35,8 @@ const { mutate: approveCreator, isPending: approving } =
     useApproveCreator();
 const { mutate: rejectCreator, isPending: rejecting } =
     useRejectCreator();
+const { mutate: markNotificationRead } =
+    useMarkAdminNotificationRead();
 console.log("ADMIN DATA:", data);
 console.log("STATS:", data?.stats);
 const statsData = data?.stats;
@@ -103,6 +106,40 @@ const statsData = data?.stats;
 
   const pendingCreators =
     data?.pendingCreators || [];
+
+  const notificationRouteFor = (type) => {
+    switch (type) {
+      case "creator":
+        return "/admin/pending-creators";
+      case "content":
+        return "/admin/content-review";
+      case "payment":
+        return "/admin/payments";
+      case "membership":
+        return "/admin/memberships";
+      case "subscription":
+        return "/admin/creators";
+      case "signup":
+      default:
+        return "/admin/notifications";
+    }
+  };
+
+  const timeAgo = (iso) => {
+    if (!iso) return "";
+    const diff = Date.now() - new Date(iso).getTime();
+    const sec = Math.max(1, Math.floor(diff / 1000));
+    if (sec < 60) return `${sec}s ago`;
+    const min = Math.floor(sec / 60);
+    if (min < 60) return `${min}m ago`;
+    const hr = Math.floor(min / 60);
+    if (hr < 24) return `${hr}h ago`;
+    const day = Math.floor(hr / 24);
+    if (day < 7) return `${day}d ago`;
+    const wk = Math.floor(day / 7);
+    if (wk < 4) return `${wk}w ago`;
+    return new Date(iso).toLocaleDateString();
+  };
 if (isLoading) {
     return (
         <div className="py-40 text-center">
@@ -258,9 +295,17 @@ if (isLoading) {
 
         return (
 
-          <div
+          <button
             key={item.id || i}
+            onClick={() => {
+              if (item.id && item.unread) {
+                markNotificationRead(item.id);
+              }
+              navigate(notificationRouteFor(item.type));
+            }}
             className="
+              w-full
+              text-left
               flex
               items-center
               gap-4
@@ -270,7 +315,7 @@ if (isLoading) {
               bg-black/30
               px-5
               py-4
-              hover:border-amber-500/20
+              hover:border-amber-500/40
               transition
             "
           >
@@ -308,13 +353,21 @@ if (isLoading) {
             </div>
 
 
-            {/* UNREAD INDICATOR */}
+            {/* TIMESTAMP + UNREAD */}
 
-            {item.unread && (
-              <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" />
-            )}
+            <div className="flex items-center gap-3 shrink-0">
+              {item.createdAt && (
+                <span className="text-xs text-zinc-500 whitespace-nowrap">
+                  {timeAgo(item.createdAt)}
+                </span>
+              )}
 
-          </div>
+              {item.unread && (
+                <span className="h-2 w-2 rounded-full bg-amber-500" />
+              )}
+            </div>
+
+          </button>
 
         );
 
@@ -357,8 +410,8 @@ if (isLoading) {
         text-sm
         font-bold
         text-zinc-400
-        hover:bg-zinc-800
-        hover:text-white
+        hover:bg-amber-500
+        hover:text-black
         transition
       "
     >
@@ -381,7 +434,7 @@ if (isLoading) {
 
       <button
         onClick={() => navigate("/admin/gallery")}
-        className="rounded-2xl bg-amber-500 py-5 text-black font-black hover:bg-amber-400 transition flex flex-col items-center gap-2"
+        className="rounded-2xl bg-zinc-900 py-5 font-bold transition flex flex-col items-center gap-2 hover:bg-amber-500 hover:text-black"
       >
         <Upload size={20} />
         Upload Brand Video
@@ -389,7 +442,7 @@ if (isLoading) {
 
       <button
         onClick={() => navigate("/admin/pending-creators")}
-        className="rounded-2xl bg-zinc-900 py-5 hover:bg-zinc-800 transition flex flex-col items-center gap-2"
+        className="rounded-2xl bg-zinc-900 py-5 font-bold transition flex flex-col items-center gap-2 hover:bg-amber-500 hover:text-black"
       >
         <UserCheck size={20} />
         Review Creators
@@ -397,7 +450,7 @@ if (isLoading) {
 
       <button
         onClick={() => navigate("/admin/memberships")}
-        className="rounded-2xl bg-zinc-900 py-5 hover:bg-zinc-800 transition flex flex-col items-center gap-2"
+        className="rounded-2xl bg-zinc-900 py-5 font-bold transition flex flex-col items-center gap-2 hover:bg-amber-500 hover:text-black"
       >
         <Wallet size={20} />
         Memberships
@@ -405,7 +458,7 @@ if (isLoading) {
 
       <button
         onClick={() => navigate("/admin/reports")}
-        className="rounded-2xl bg-zinc-900 py-5 hover:bg-zinc-800 transition flex flex-col items-center gap-2"
+        className="rounded-2xl bg-zinc-900 py-5 font-bold transition flex flex-col items-center gap-2 hover:bg-amber-500 hover:text-black"
       >
         <FileText size={20} />
         Reports

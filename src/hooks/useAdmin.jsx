@@ -38,6 +38,43 @@ export function useAdminStats() {
     });
 }
 
+export function useMarkAdminNotificationRead() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: adminService.markAdminNotificationRead,
+
+        onMutate: async (id) => {
+            await queryClient.cancelQueries({
+                queryKey: ["admin-stats"],
+            });
+
+            const previous = queryClient.getQueryData(["admin-stats"]);
+
+            queryClient.setQueryData(["admin-stats"], (old) => {
+                if (!old?.notifications) return old;
+                return {
+                    ...old,
+                    notifications: old.notifications.map((n) =>
+                        n.id === id ? { ...n, unread: false } : n
+                    ),
+                };
+            });
+
+            return { previous };
+        },
+
+        onError: (_err, _id, context) => {
+            if (context?.previous) {
+                queryClient.setQueryData(
+                    ["admin-stats"],
+                    context.previous
+                );
+            }
+        },
+    });
+}
+
 export function usePendingCreators() {
     return useQuery({
         queryKey: ["pending-creators"],

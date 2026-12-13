@@ -7,6 +7,9 @@ import {
 export const getAdminStats = () =>
   httpGet("/admin/stats");
 
+export const markAdminNotificationRead = (id) =>
+  httpPost(`/admin/notifications/${encodeURIComponent(id)}/read`);
+
 export const getAllUsers = () =>
   httpGet("/admin/users");
 
