@@ -13,9 +13,13 @@ import { useAuthStore } from "../../store/useAuthStore";
 import { useMyContent } from "../../hooks/useContent";
 import { useCreatorSubscribers } from "../../hooks/useSubscribers";
 import { useRouter } from "@/compat/navigation";
+import { useNavigate } from "react-router-dom";
 import Button from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
-import { useNotifications } from "@/hooks/useNotifications";
+import {
+  useNotifications,
+  useMarkNotificationAsRead,
+} from "@/hooks/useNotifications";
 // import Modal from "@/components/ui/Modal";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -26,6 +30,7 @@ import { Share2, Copy, Check } from "lucide-react";
 import { motion } from "framer-motion";
 export default function CreatorDashboardPage() {
 const { push } = useRouter();
+const navigate = useNavigate();
 
 const { data: subscriberData } = useCreatorSubscribers();
 const { data: content = [] } = useMyContent();
@@ -67,6 +72,9 @@ const profileCompletion = useMemo(() => {
 const {
   data: notificationData,
 } = useNotifications();
+
+const { mutate: markNotificationAsRead } =
+  useMarkNotificationAsRead();
 
 const recentNotifications =
   notificationData?.notifications
@@ -651,9 +659,7 @@ const recentActivity = [
     </div>
 
     <button
-      onClick={() =>
-        navigate("/dashboard/notifications")
-      }
+      onClick={() => navigate("/dashboard/notifications")}
       className="text-sm text-amber-500 hover:text-amber-400 font-bold"
     >
       View All
@@ -686,6 +692,10 @@ const recentActivity = [
         <button
           key={item._id}
           onClick={() => {
+
+            if (!item.isRead) {
+              markNotificationAsRead(item._id);
+            }
 
             if (item.link) {
               navigate(item.link);
