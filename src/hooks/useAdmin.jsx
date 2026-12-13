@@ -155,6 +155,71 @@ export function useAllFans() {
   });
 }
 
+export function useSuspendUser() {
+  const qc = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, reason }) => adminService.suspendUser(id, reason),
+
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["fans"] });
+      qc.invalidateQueries({ queryKey: ["all-creators"] });
+      qc.invalidateQueries({ queryKey: ["admin-stats"] });
+      toast.success("User suspended.");
+    },
+
+    onError: (err) => {
+      toast.error(
+        err?.response?.data?.error ||
+          err?.message ||
+          "Failed to suspend user."
+      );
+    },
+  });
+}
+
+export function useUnsuspendUser() {
+  const qc = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id) => adminService.unsuspendUser(id),
+
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["fans"] });
+      qc.invalidateQueries({ queryKey: ["all-creators"] });
+      qc.invalidateQueries({ queryKey: ["admin-stats"] });
+      toast.success("User unsuspended.");
+    },
+
+    onError: (err) => {
+      toast.error(
+        err?.response?.data?.error ||
+          err?.message ||
+          "Failed to unsuspend user."
+      );
+    },
+  });
+}
+
+export function useSendUserEmail() {
+  return useMutation({
+    mutationFn: ({ id, subject, body }) =>
+      adminService.sendUserEmail(id, { subject, body }),
+
+    onSuccess: () => {
+      toast.success("Email sent.");
+    },
+
+    onError: (err) => {
+      toast.error(
+        err?.response?.data?.error ||
+          err?.message ||
+          "Failed to send email."
+      );
+    },
+  });
+}
+
 
 export function useDeleteUser() {
 

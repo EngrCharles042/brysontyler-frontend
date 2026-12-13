@@ -69,6 +69,15 @@ export const rejectCreator = (id, reason) =>
   export const deleteUser = (id) =>
   httpDelete(`/admin/users/${id}`);
 
+export const suspendUser = (id, reason) =>
+  httpPatch(`/admin/users/${id}/suspend`, { reason });
+
+export const unsuspendUser = (id) =>
+  httpPatch(`/admin/users/${id}/unsuspend`);
+
+export const sendUserEmail = (id, { subject, body }) =>
+  httpPost(`/admin/users/${id}/email`, { subject, body });
+
 
   export const requestChanges = ({
     id,
