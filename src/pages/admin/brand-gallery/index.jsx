@@ -106,6 +106,14 @@ const [editVideo, setEditVideo] = useState(null);
     categoryFilter,
   ]);
 
+  const availableCategories = useMemo(() => {
+    const set = new Set();
+    for (const item of galleryItems) {
+      if (item.category) set.add(item.category);
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [galleryItems]);
+
   /*
   ==========================================
   LOADING
@@ -330,6 +338,7 @@ const [editVideo, setEditVideo] = useState(null);
                   e.target.value
                 )
               }
+              disabled={availableCategories.length === 0}
               className="
                 w-full
                 sm:w-auto
@@ -339,24 +348,22 @@ const [editVideo, setEditVideo] = useState(null);
                 bg-[#090909]
                 px-4
                 py-3
+                disabled:opacity-50
+                disabled:cursor-not-allowed
               "
             >
 
               <option value="all">
-                All Categories
+                {availableCategories.length === 0
+                  ? "No Categories"
+                  : "All Categories"}
               </option>
 
-              <option value="Lifestyle">
-                Lifestyle
-              </option>
-
-              <option value="Travel">
-                Travel
-              </option>
-
-              <option value="Fitness">
-                Fitness
-              </option>
+              {availableCategories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
 
             </select>
 
