@@ -8,7 +8,9 @@ import {
   ShieldCheck,
   Clock3,
   Globe,
+  AlertCircle,
 } from "lucide-react";
+import { motion } from "framer-motion";
 
 import {
   usePendingCreators,
@@ -22,6 +24,8 @@ export default function PendingCreatorsPage() {
     useState(null);
     const [loadingAction, setLoadingAction] = useState(null);
 const [loadingId, setLoadingId] = useState(null);
+const [kycFilter, setKycFilter] = useState("all");
+const [showFilterMenu, setShowFilterMenu] = useState(false);
   const {
     data,
     isLoading,
@@ -42,7 +46,7 @@ const [loadingId, setLoadingId] = useState(null);
       const term =
         search.toLowerCase();
 
-      return (
+      const matchesSearch =
         creator.name
           ?.toLowerCase()
           .includes(term) ||
@@ -57,10 +61,18 @@ const [loadingId, setLoadingId] = useState(null);
 
         creator.creatorApplication?.category
           ?.toLowerCase()
-          .includes(term)
-      );
+          .includes(term);
+
+      const matchesKyc =
+        kycFilter === "all"
+          ? true
+          : kycFilter === "verified"
+          ? creator.isKYCVerified
+          : !creator.isKYCVerified;
+
+      return matchesSearch && matchesKyc;
     });
-  }, [creators, search]);
+  }, [creators, search, kycFilter]);
 
  const handleApprove = (id) => {
   setLoadingAction({
@@ -100,9 +112,9 @@ const handleReject = (id) => {
   const pendingCount =
     creators.length;
 
-  const approvedToday = 0;
+  const approvedToday = data?.approvedToday ?? 0;
 
-  const rejectedCount = 0;
+  const rejectedCount = data?.rejectedTotal ?? 0;
 
   const awaitingKYC =
     creators.filter(
@@ -165,13 +177,49 @@ lg:w-96">
 
       </div>
 
-      <button className="rounded-2xl border border-white/10 bg-[#090909] px-5 py-3 flex items-center gap-2">
+      <div className="relative">
 
-        <Filter size={18} />
+        <button
+          onClick={() => setShowFilterMenu((o) => !o)}
+          className="rounded-2xl border border-white/10 bg-[#090909] px-5 py-3 flex items-center gap-2 hover:border-amber-500/40 transition"
+        >
 
-        Filters
+          <Filter size={18} />
 
-      </button>
+          {kycFilter === "all"
+            ? "Filters"
+            : kycFilter === "verified"
+            ? "KYC Verified"
+            : "KYC Pending"}
+
+        </button>
+
+        {showFilterMenu && (
+          <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-white/10 bg-[#090909] p-2 shadow-xl z-20">
+            {[
+              { value: "all", label: "All applications" },
+              { value: "verified", label: "KYC Verified" },
+              { value: "pending", label: "KYC Pending" },
+            ].map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => {
+                  setKycFilter(opt.value);
+                  setShowFilterMenu(false);
+                }}
+                className={`w-full text-left px-4 py-3 rounded-xl text-sm transition ${
+                  kycFilter === opt.value
+                    ? "bg-amber-500/10 text-amber-400 font-bold"
+                    : "hover:bg-white/5"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+      </div>
 
     </div>
 
@@ -210,13 +258,15 @@ lg:w-96">
 
       {filtered.map((creator) => (
 
-        <div
+        <motion.div
           key={creator._id}
- className="
-        rounded-2xl
-        bg-black/30
-        p-5
-      "        >
+          whileHover={{
+            borderColor: "rgb(234,179,8)",
+            boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+          }}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          className="rounded-2xl border border-white/5 bg-black/30 p-5"
+        >
 
 <div  className="
           flex
@@ -439,7 +489,7 @@ xl:w-auto
 
           </div>
 
-        </div>
+        </motion.div>
 
       ))}
 
@@ -452,42 +502,6 @@ xl:w-auto
         </div>
 
       )}
-
-    </div>
-
-    {/* Bottom */}
-
-    <div className="rounded-3xl border border-white/5 bg-[#080808] p-8">
-
-      <h2 className="text-2xl font-black">
-
-        Approval Checklist
-
-      </h2>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
-
-        <Checklist
-          title="Identity Verification"
-          text="Government ID verified through Didit."
-        />
-
-        <Checklist
-          title="Creator Profile"
-          text="Stage name, category and creator information completed."
-        />
-
-        <Checklist
-          title="Content Quality"
-          text="Creator profile meets Bryson Tyler standards."
-        />
-
-        <Checklist
-          title="Community Guidelines"
-          text="Creator agrees to all platform rules."
-        />
-
-      </div>
 
     </div>
 
@@ -505,7 +519,14 @@ xl:w-auto
 }
 function StatCard({ title, value, icon: Icon }) {
   return (
-    <div className="rounded-3xl bg-[#080808] border border-white/5 p-6">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl bg-[#080808] border border-white/5 p-6"
+    >
       <div className="flex justify-between items-center">
         <Icon className="text-amber-500" />
 
@@ -514,25 +535,29 @@ function StatCard({ title, value, icon: Icon }) {
         </span>
       </div>
 
-      <p className="mt-6 text-zinc-500 uppercase tracking-[.25em] text-xs font-bold">
+      <p className="mt-6 text-zinc-500 uppercase tracking-[.25em] text-xs font-bold transition-colors group-hover:text-amber-400">
         {title}
       </p>
-    </div>
+    </motion.div>
   );
 }
 
-function Checklist({ title, text }) {
+function ChecklistItem({ title, passed, detail }) {
+  const Icon = passed ? CheckCircle2 : AlertCircle;
+  const tone = passed ? "text-green-400" : "text-yellow-400";
+  const bg = passed ? "bg-green-500/5" : "bg-yellow-500/5";
+  const border = passed ? "border-green-500/20" : "border-yellow-500/20";
+
   return (
-    <div className="rounded-2xl bg-black/30 p-6">
-      <Globe className="text-amber-500" />
+    <div
+      className={`rounded-2xl ${bg} border ${border} p-4 flex gap-3`}
+    >
+      <Icon className={`${tone} shrink-0 mt-0.5`} size={18} />
 
-      <h3 className="font-black mt-5">
-        {title}
-      </h3>
-
-      <p className="text-zinc-500 mt-3 leading-7">
-        {text}
-      </p>
+      <div className="min-w-0">
+        <h3 className="font-bold text-sm">{title}</h3>
+        <p className="text-xs text-zinc-500 mt-1">{detail}</p>
+      </div>
     </div>
   );
 }
@@ -657,6 +682,73 @@ lg:p-8
                 : "-"
             }
           />
+
+        </div>
+
+        <div className="mt-8">
+
+          <p className="text-xs uppercase tracking-[.25em] text-zinc-500 mb-3">
+            Approval Checklist
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+            <ChecklistItem
+              title="Identity Verified"
+              passed={creator.isKYCVerified}
+              detail={
+                creator.isKYCVerified
+                  ? "Government ID verified through DIDIT."
+                  : `KYC status: ${creator.kycStatus || "not started"}`
+              }
+            />
+
+            <ChecklistItem
+              title="Creator Profile"
+              passed={
+                !!(
+                  creator.creatorApplication?.stageName &&
+                  creator.creatorApplication?.category
+                )
+              }
+              detail={
+                creator.creatorApplication?.stageName &&
+                creator.creatorApplication?.category
+                  ? "Stage name and category submitted."
+                  : "Missing stage name or category."
+              }
+            />
+
+            <ChecklistItem
+              title="Bio Provided"
+              passed={!!creator.bio}
+              detail={
+                creator.bio
+                  ? `${creator.bio.length} characters.`
+                  : "No bio submitted."
+              }
+            />
+
+            <ChecklistItem
+              title="Social Links"
+              passed={
+                (creator.creatorApplication?.socialLinks || []).filter(
+                  Boolean
+                ).length > 0
+              }
+              detail={
+                (creator.creatorApplication?.socialLinks || []).filter(
+                  Boolean
+                ).length > 0
+                  ? `${
+                      (creator.creatorApplication?.socialLinks || [])
+                        .filter(Boolean).length
+                    } link(s) submitted.`
+                  : "No social links submitted."
+              }
+            />
+
+          </div>
 
         </div>
 
