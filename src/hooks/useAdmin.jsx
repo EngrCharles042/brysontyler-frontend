@@ -19,6 +19,7 @@ import {
   rejectContent,
   requestChanges,
   getReviewedContent,
+  deleteContent,
   deleteUser,
   getAdminPayouts,
   getAdminPayoutStats,
@@ -273,6 +274,29 @@ export function useReviewedContent() {
   return useQuery({
     queryKey: ["reviewed-content"],
     queryFn: getReviewedContent,
+  });
+}
+
+export function useDeleteContent() {
+  const qc = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteContent,
+
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["pending-content"] });
+      qc.invalidateQueries({ queryKey: ["reviewed-content"] });
+      qc.invalidateQueries({ queryKey: ["admin-stats"] });
+      toast.success("Content deleted.");
+    },
+
+    onError: (err) => {
+      toast.error(
+        err?.response?.data?.error ||
+          err?.message ||
+          "Failed to delete content."
+      );
+    },
   });
 }
 

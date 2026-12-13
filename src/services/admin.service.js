@@ -38,6 +38,9 @@ export const rejectContent = ({
 export const publishScheduledContent = () =>
   httpPost("/admin/content/publish");
 
+export const deleteContent = (id) =>
+  httpDelete(`/admin/content/${id}`);
+
 
 // ======================
 // CREATOR APPLICATIONS
