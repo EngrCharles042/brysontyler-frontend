@@ -15,7 +15,12 @@ import {
   CheckCircle2,
   XCircle,
 } from "lucide-react";
-import { useAdminStats } from "@/hooks/useAdmin";
+import { motion } from "framer-motion";
+import {
+  useAdminStats,
+  useApproveCreator,
+  useRejectCreator,
+} from "@/hooks/useAdmin";
 import { useNavigate } from "react-router-dom";
 
 
@@ -25,6 +30,10 @@ const {
     data,
     isLoading,
 } = useAdminStats();
+const { mutate: approveCreator, isPending: approving } =
+    useApproveCreator();
+const { mutate: rejectCreator, isPending: rejecting } =
+    useRejectCreator();
 console.log("ADMIN DATA:", data);
 console.log("STATS:", data?.stats);
 const statsData = data?.stats;
@@ -129,38 +138,45 @@ if (isLoading) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         {stats.map((s) => (
-          <div
+          <motion.div
             key={s.label}
-            className="rounded-3xl border border-white/5 bg-[#080808] p-6 hover:border-amber-500/30 transition"
+            whileHover={{
+              borderColor: "rgb(234,179,8)",
+              boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+            }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="group rounded-3xl border border-white/5 bg-[#080808] p-6"
           >
             <div className="flex justify-between items-start">
               <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-amber-500">
                 <s.icon size={22} />
               </div>
 
-              <div
-                className={`flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-black ${
-                  s.trend === "up"
-                    ? "bg-emerald-500/10 text-emerald-400"
-                    : s.trend === "down"
-                    ? "bg-red-500/10 text-red-400"
-                    : "bg-zinc-800 text-zinc-400"
-                }`}
-              >
-                {s.trend === "up" && <ArrowUpRight size={12} />}
-                {s.trend === "down" && <ArrowDownRight size={12} />}
-                {s.change}
-              </div>
+              {s.change ? (
+                <div
+                  className={`flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-black ${
+                    s.trend === "up"
+                      ? "bg-emerald-500/10 text-emerald-400"
+                      : s.trend === "down"
+                      ? "bg-red-500/10 text-red-400"
+                      : "bg-zinc-800 text-zinc-400"
+                  }`}
+                >
+                  {s.trend === "up" && <ArrowUpRight size={12} />}
+                  {s.trend === "down" && <ArrowDownRight size={12} />}
+                  {s.change}
+                </div>
+              ) : null}
             </div>
 
-            <p className="mt-6 text-xs uppercase tracking-[.25em] text-zinc-500 font-bold">
+            <p className="mt-6 text-xs uppercase tracking-[.25em] text-zinc-500 font-bold transition-colors group-hover:text-amber-400">
               {s.label}
             </p>
 
             <h2 className="mt-2 text-3xl font-black">
               {s.value}
             </h2>
-          </div>
+          </motion.div>
         ))}
       </div>
 
@@ -409,49 +425,98 @@ if (isLoading) {
             Pending Creator Applications
           </h2>
 
-          <button className="text-amber-500 font-bold text-sm">
+          <button
+            onClick={() => navigate("/admin/pending-creators")}
+            className="text-amber-500 font-bold text-sm hover:text-amber-400 transition"
+          >
             View All
           </button>
         </div>
 
         <div className="space-y-5">
-  {pendingCreators.map((creator) => (
-    <div
-      key={creator.name}
-      className="
-        rounded-2xl
-        bg-black/30
-        p-5
-      "
-    >
-      <div
-        className="
-          flex
-          flex-col
-          lg:flex-row
-          lg:items-center
-          lg:justify-between
-          gap-5
-        "
-      >
-        {/* Creator Info */}
-        <div>
-          <h3 className="font-black text-lg">
-            {creator.name}
-          </h3>
+          {pendingCreators.length > 0 ? (
+            pendingCreators.map((creator) => {
+              const stageName =
+                creator.creatorApplication?.stageName;
+              const busy = approving || rejecting;
 
-          <p className="mt-1 text-sm text-zinc-500">
-            Applied{" "}
-            {new Date(creator.createdAt).toLocaleDateString()}
-          </p>
+              return (
+                <div
+                  key={creator._id}
+                  className="rounded-2xl bg-black/30 p-5"
+                >
+                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                    <div className="flex items-center gap-4 min-w-0">
+                      <img
+                        src={
+                          creator.profileImage ||
+                          `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                            creator.name || "C"
+                          )}`
+                        }
+                        alt={creator.name}
+                        className="h-12 w-12 rounded-full object-cover shrink-0"
+                      />
+
+                      <div className="min-w-0">
+                        <h3 className="font-black text-lg truncate">
+                          {creator.name}
+                        </h3>
+
+                        <p className="mt-1 text-sm text-zinc-500 truncate">
+                          {stageName ? `${stageName} · ` : ""}
+                          Applied{" "}
+                          {new Date(
+                            creator.createdAt
+                          ).toLocaleDateString()}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3 shrink-0">
+                      <button
+                        disabled={busy}
+                        onClick={() => approveCreator(creator._id)}
+                        className="flex items-center gap-2 rounded-xl bg-emerald-500/10 text-emerald-400 px-4 py-2 font-bold hover:bg-emerald-500/20 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        <CheckCircle2 size={16} />
+                        Approve
+                      </button>
+
+                      <button
+                        disabled={busy}
+                        onClick={() => {
+                          const reason = window.prompt(
+                            "Reason for rejection (optional):"
+                          );
+                          if (reason === null) return;
+                          rejectCreator({
+                            id: creator._id,
+                            reason,
+                          });
+                        }}
+                        className="flex items-center gap-2 rounded-xl bg-red-500/10 text-red-400 px-4 py-2 font-bold hover:bg-red-500/20 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        <XCircle size={16} />
+                        Reject
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            <div className="py-12 text-center">
+              <UserCheck
+                size={30}
+                className="mx-auto text-zinc-700 mb-3"
+              />
+              <p className="text-zinc-500 text-sm">
+                No pending applications.
+              </p>
+            </div>
+          )}
         </div>
-
-        {/* Actions */}
-       
-      </div>
-    </div>
-  ))}
-</div>
       </div>
 
       {/* Bottom Summary */}
@@ -475,7 +540,6 @@ value={statsData?.featuredVideos ?? 0}
 title="Draft Videos"
 value={statsData?.draftVideos ?? 0}
 />
-            <Summary title="Scheduled Uploads" value="2" />
           </div>
         </div>
 
