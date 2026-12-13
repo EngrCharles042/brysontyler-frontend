@@ -24,6 +24,7 @@ import {
   BarChart,
   Bar,
 } from "recharts";
+import { motion } from "framer-motion";
 
 import { useAdminReports } from "@/hooks/useAdmin";
 import { toast } from "react-toastify";
@@ -60,11 +61,19 @@ const buildPlatformReport = ({ range, stats, topCreators, revenueChart, membersh
   lines.push("");
 
   lines.push("[Top Creators]");
-  lines.push(csvRow(["Rank", "Creator", "Videos", "Views"]));
+  lines.push(csvRow(["Rank", "Creator", "Videos", "Images", "Views"]));
   topCreators.forEach((c, i) => {
-    lines.push(csvRow([i + 1, c.name, c.videos ?? 0, c.views ?? 0]));
+    lines.push(
+      csvRow([
+        i + 1,
+        c.name,
+        c.videos ?? 0,
+        c.images ?? 0,
+        c.views ?? 0,
+      ])
+    );
   });
-  if (!topCreators.length) lines.push("No data,,,");
+  if (!topCreators.length) lines.push("No data,,,,");
   lines.push("");
 
   lines.push("[Revenue Timeline]");
@@ -234,9 +243,19 @@ export default function AdminReportsPage() {
         lines.push(csvRow(["Metric", "Value"]));
         lines.push(csvRow(["Total Creators", stats.totalCreators ?? 0]));
         lines.push("");
-        lines.push(csvRow(["Rank", "Creator", "Videos", "Views"]));
+        lines.push(
+          csvRow(["Rank", "Creator", "Videos", "Images", "Views"])
+        );
         topCreators.forEach((c, i) =>
-          lines.push(csvRow([i + 1, c.name, c.videos ?? 0, c.views ?? 0]))
+          lines.push(
+            csvRow([
+              i + 1,
+              c.name,
+              c.videos ?? 0,
+              c.images ?? 0,
+              c.views ?? 0,
+            ])
+          )
         );
         return lines.join("\n");
       },
@@ -481,14 +500,34 @@ export default function AdminReportsPage() {
 
         {statCards.map((stat) => {
 
-          const Icon =
-            stat.icon;
+          const Icon = stat.icon;
+
+          const numericPart = Number(
+            String(stat.change).replace(/[^\d.-]/g, "")
+          );
+          const isPositive =
+            Number.isFinite(numericPart) && numericPart > 0;
+          const isNegative =
+            Number.isFinite(numericPart) && numericPart < 0;
+          const showChange =
+            stat.change &&
+            !/^[+-]?0%?$/.test(String(stat.change).trim());
+          const changeTone = isPositive
+            ? "text-green-400"
+            : isNegative
+            ? "text-red-400"
+            : "text-zinc-400";
 
           return (
 
-            <div
+            <motion.div
               key={stat.title}
-              className="rounded-[28px] border border-white/5 bg-[#090909] p-6"
+              whileHover={{
+                borderColor: "rgb(234,179,8)",
+                boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+              }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="group rounded-[28px] border border-white/5 bg-[#090909] p-6"
             >
 
               <div className="flex items-center justify-between">
@@ -504,9 +543,11 @@ export default function AdminReportsPage() {
 
                 </div>
 
-                <span className="text-green-400 text-sm font-bold">
-                  {stat.change}
-                </span>
+                {showChange && (
+                  <span className={`${changeTone} text-sm font-bold`}>
+                    {stat.change}
+                  </span>
+                )}
 
               </div>
 
@@ -514,11 +555,11 @@ export default function AdminReportsPage() {
                 {stat.value}
               </h2>
 
-              <p className="mt-2 text-xs uppercase tracking-[.25em] text-zinc-500">
+              <p className="mt-2 text-xs uppercase tracking-[.25em] text-zinc-500 transition-colors group-hover:text-amber-400">
                 {stat.title}
               </p>
 
-            </div>
+            </motion.div>
 
           );
 
@@ -556,7 +597,7 @@ export default function AdminReportsPage() {
 
         {/* REVENUE */}
 
-        <div className="rounded-[30px] border border-white/5 bg-[#090909] p-8">
+        <div className="rounded-[30px] border border-white/5 bg-[#090909] p-8 transition-colors hover:border-yellow-500/20 hover:bg-gradient-to-br hover:from-yellow-500/10 hover:to-transparent">
 
           <div className="flex items-center justify-between">
 
@@ -635,7 +676,7 @@ export default function AdminReportsPage() {
 
         {/* MEMBERSHIPS */}
 
-        <div className="rounded-[30px] border border-white/5 bg-[#090909] p-8">
+        <div className="rounded-[30px] border border-white/5 bg-[#090909] p-8 transition-colors hover:border-yellow-500/20 hover:bg-gradient-to-br hover:from-yellow-500/10 hover:to-transparent">
 
           <div className="flex items-center justify-between">
 
@@ -720,7 +761,7 @@ export default function AdminReportsPage() {
 
       {/* TOP CREATORS */}
 
-      <div className="rounded-[30px] border border-white/5 bg-[#090909] overflow-hidden">
+      <div className="rounded-[30px] border border-white/5 bg-[#090909] overflow-hidden transition-colors hover:border-yellow-500/20 hover:bg-gradient-to-br hover:from-yellow-500/10 hover:to-transparent">
 
         <div className="border-b border-white/5 p-6">
 
@@ -751,6 +792,10 @@ export default function AdminReportsPage() {
                 </th>
 
                 <th>
+                  Images
+                </th>
+
+                <th>
                   Views
                 </th>
 
@@ -775,6 +820,12 @@ export default function AdminReportsPage() {
                     <td>
                       {Number(
                         creator.videos || 0
+                      ).toLocaleString()}
+                    </td>
+
+                    <td>
+                      {Number(
+                        creator.images || 0
                       ).toLocaleString()}
                     </td>
 
@@ -882,9 +933,16 @@ function MiniStat({
 
   return (
 
-    <div className="rounded-[24px] border border-white/5 bg-[#090909] p-6">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-[24px] border border-white/5 bg-[#090909] p-6"
+    >
 
-      <p className="text-xs uppercase tracking-[.25em] text-zinc-500 font-black">
+      <p className="text-xs uppercase tracking-[.25em] text-zinc-500 font-black transition-colors group-hover:text-amber-400">
         {title}
       </p>
 
@@ -894,7 +952,7 @@ function MiniStat({
         ).toLocaleString()}
       </p>
 
-    </div>
+    </motion.div>
 
   );
 
