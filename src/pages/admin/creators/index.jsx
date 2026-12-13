@@ -10,14 +10,23 @@ import {
   Video,
   Ban,
   XCircle,
+  Clock3,
+  Download,
 } from "lucide-react";
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 import { useAllCreators,  useDeleteUser, } from "@/hooks/useAdmin";
 
 export default function AdminCreatorsPage() {
   const [search, setSearch] = useState("");
   const [selectedCreator, setSelectedCreator] = useState(null);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [showFilterMenu, setShowFilterMenu] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const deleteMutation = useDeleteUser();
+  const navigate = useNavigate();
 
   const { data, isLoading } = useAllCreators();
 
@@ -32,12 +41,91 @@ const creators = data?.creators || [];
       creator.creatorApplication?.stageName?.toLowerCase() ||
       "";
 
-    return (
+    const matchesSearch =
       name.includes(search.toLowerCase()) ||
-      stageName.includes(search.toLowerCase())
-    );
+      stageName.includes(search.toLowerCase());
+
+    const matchesStatus =
+      statusFilter === "all"
+        ? true
+        : statusFilter === "kyc"
+        ? creator.isKYCVerified
+        : creator.creatorApproval?.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
   });
-}, [creators, search]);
+}, [creators, search, statusFilter]);
+
+const handleExport = () => {
+  if (!filtered.length) {
+    toast.info("No creators to export.");
+    return;
+  }
+
+  const csvEscape = (val) => {
+    if (val === null || val === undefined) return "";
+    const s = String(val);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+
+  const rows = [
+    [
+      "Name",
+      "Stage Name",
+      "Email",
+      "Status",
+      "KYC Verified",
+      "Subscribers",
+      "Videos",
+      "Images",
+      "Country",
+      "Joined",
+    ],
+    ...filtered.map((c) => [
+      c.name,
+      c.creatorApplication?.stageName || "",
+      c.email,
+      c.creatorApproval?.status || "",
+      c.isKYCVerified ? "yes" : "no",
+      c.subscribersCount ?? 0,
+      c.videosCount ?? 0,
+      c.imagesCount ?? 0,
+      c.country || "",
+      c.createdAt
+        ? new Date(c.createdAt).toISOString().slice(0, 10)
+        : "",
+    ]),
+  ]
+    .map((r) => r.map(csvEscape).join(","))
+    .join("\n");
+
+  const blob = new Blob([rows], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `brysontyler-creators-${new Date()
+    .toISOString()
+    .slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+  toast.success("Creators exported.");
+};
+
+const handleDelete = () => {
+  if (!selectedCreator) return;
+  deleteMutation.mutate(selectedCreator._id, {
+    onSuccess: () => {
+      toast.success("Creator deleted.");
+      setConfirmDelete(false);
+      setSelectedCreator(null);
+    },
+    onError: (err) => {
+      toast.error(err?.message || "Failed to delete creator.");
+    },
+  });
+};
 if (isLoading) {
   return (
     <div className="py-40 text-center">
@@ -65,7 +153,11 @@ if (isLoading) {
             </p>
           </div>
 
-          <button className="rounded-2xl bg-amber-500 px-6 py-3 font-bold text-black hover:bg-amber-400 transition">
+          <button
+            onClick={handleExport}
+            className="rounded-2xl bg-amber-500 px-6 py-3 font-bold text-black hover:bg-amber-400 transition flex items-center gap-2"
+          >
+            <Download size={16} />
             Export Creators
           </button>
         </div>
@@ -101,14 +193,14 @@ if (isLoading) {
 />
 
 <Stat
-  title="Active"
+  title="Pending"
   value={
     creators.filter(
       (c) =>
-        c.creatorApproval?.status === "approved"
+        c.creatorApproval?.status === "pending"
     ).length
   }
-  icon={DollarSign}
+  icon={Clock3}
 />
 
 <Stat
@@ -142,10 +234,47 @@ if (isLoading) {
             />
           </div>
 
-          <button className="rounded-2xl border border-white/10 bg-[#090909] px-6 hover:border-amber-500 flex items-center gap-2">
-            <Filter size={18} />
-            Filters
-          </button>
+          <div className="relative">
+            <button
+              onClick={() => setShowFilterMenu((o) => !o)}
+              className="h-full rounded-2xl border border-white/10 bg-[#090909] px-6 hover:border-amber-500 flex items-center gap-2 transition"
+            >
+              <Filter size={18} />
+              {statusFilter === "all"
+                ? "Filters"
+                : statusFilter === "kyc"
+                ? "KYC Verified"
+                : statusFilter.charAt(0).toUpperCase() +
+                  statusFilter.slice(1)}
+            </button>
+
+            {showFilterMenu && (
+              <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-white/10 bg-[#090909] p-2 shadow-xl z-20">
+                {[
+                  { value: "all", label: "All creators" },
+                  { value: "approved", label: "Approved" },
+                  { value: "pending", label: "Pending" },
+                  { value: "rejected", label: "Rejected" },
+                  { value: "kyc", label: "KYC Verified" },
+                ].map((opt) => (
+                  <button
+                    key={opt.value}
+                    onClick={() => {
+                      setStatusFilter(opt.value);
+                      setShowFilterMenu(false);
+                    }}
+                    className={`w-full text-left px-4 py-3 rounded-xl text-sm transition ${
+                      statusFilter === opt.value
+                        ? "bg-amber-500/10 text-amber-400 font-bold"
+                        : "hover:bg-white/5"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Table */}
@@ -157,7 +286,7 @@ if (isLoading) {
                 <th className="p-5">Creator</th>
                 <th>Subscribers</th>
                 <th>Videos</th>
-                <th>Revenue</th>
+                <th>Images</th>
                 <th>Status</th>
                 <th></th>
               </tr>
@@ -205,11 +334,17 @@ if (isLoading) {
         </div>
       </td>
 
-      <td>-</td>
+      <td className="font-bold">
+        {Number(creator.subscribersCount ?? 0).toLocaleString()}
+      </td>
 
-      <td>-</td>
+      <td className="font-bold">
+        {Number(creator.videosCount ?? 0).toLocaleString()}
+      </td>
 
-      <td>-</td>
+      <td className="font-bold">
+        {Number(creator.imagesCount ?? 0).toLocaleString()}
+      </td>
 
       <td>
         <span
@@ -245,6 +380,38 @@ if (isLoading) {
         </div>
       </div>
 
+      {/* Delete Confirmation */}
+
+      {confirmDelete && selectedCreator && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-6">
+          <div className="w-full max-w-md rounded-3xl border border-red-500/20 bg-zinc-900 p-8">
+            <h2 className="text-xl font-black">Delete this creator?</h2>
+            <p className="text-sm text-zinc-400 mt-3 leading-6">
+              This permanently removes{" "}
+              <span className="text-white font-bold">
+                {selectedCreator.name}
+              </span>{" "}
+              and their account data. This cannot be undone.
+            </p>
+            <div className="flex gap-4 mt-8">
+              <button
+                onClick={() => setConfirmDelete(false)}
+                className="flex-1 rounded-xl bg-zinc-800 py-3 font-bold hover:bg-zinc-700 transition"
+              >
+                CANCEL
+              </button>
+              <button
+                onClick={handleDelete}
+                disabled={deleteMutation.isPending}
+                className="flex-1 rounded-xl bg-red-500 py-3 font-black text-white hover:bg-red-400 disabled:opacity-50 disabled:cursor-not-allowed transition"
+              >
+                {deleteMutation.isPending ? "DELETING..." : "DELETE"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Profile Modal */}
 
       {selectedCreator && (
@@ -274,7 +441,8 @@ if (isLoading) {
                     </h2>
 
                     <p className="mt-2 text-zinc-500">
-                      {selectedCreator.username}
+                      {selectedCreator.creatorApplication?.stageName ||
+                        selectedCreator.email}
                     </p>
 
                   </div>
@@ -294,16 +462,52 @@ if (isLoading) {
               <div className="grid md:grid-cols-4 gap-5 mt-10">
 
                 <Info title="Email" value={selectedCreator.email} />
-                <Info title="Country" value={selectedCreator.country} />
-                <Info title="Joined" value={selectedCreator.createdAt} />
-<Info
-  title="Membership"
-  value={selectedCreator.membership?.plan || "-"}
-/>
-                <Info title="Subscribers" value={selectedCreator.subscribers} />
-                <Info title="Videos" value={selectedCreator.videos} />
-                <Info title="Revenue" value={selectedCreator.revenue} />
-                <Info title="Status" value={selectedCreator.status} />
+                <Info
+                  title="Country"
+                  value={selectedCreator.country || "-"}
+                />
+                <Info
+                  title="Joined"
+                  value={
+                    selectedCreator.createdAt
+                      ? new Date(
+                          selectedCreator.createdAt
+                        ).toLocaleDateString()
+                      : "-"
+                  }
+                />
+                <Info
+                  title="KYC"
+                  value={
+                    selectedCreator.isKYCVerified
+                      ? "Verified"
+                      : selectedCreator.kycStatus || "Not started"
+                  }
+                />
+                <Info
+                  title="Subscribers"
+                  value={Number(
+                    selectedCreator.subscribersCount ?? 0
+                  ).toLocaleString()}
+                />
+                <Info
+                  title="Videos"
+                  value={Number(
+                    selectedCreator.videosCount ?? 0
+                  ).toLocaleString()}
+                />
+                <Info
+                  title="Images"
+                  value={Number(
+                    selectedCreator.imagesCount ?? 0
+                  ).toLocaleString()}
+                />
+                <Info
+                  title="Status"
+                  value={
+                    selectedCreator.creatorApproval?.status || "-"
+                  }
+                />
 
               </div>
 
@@ -317,9 +521,16 @@ if (isLoading) {
                 </p>
               </div>
 
-              <div className="flex gap-4 mt-10">
+              <div className="flex gap-4 mt-10 flex-wrap">
 
-                <button className="rounded-2xl bg-amber-500 px-6 py-4 text-black font-black flex items-center gap-2">
+                <button
+                  onClick={() =>
+                    navigate(
+                      `/admin/content-approval?creator=${selectedCreator._id}`
+                    )
+                  }
+                  className="rounded-2xl bg-amber-500 px-6 py-4 text-black font-black flex items-center gap-2 hover:bg-amber-400 transition"
+                >
 
                   <Eye size={18} />
 
@@ -327,25 +538,13 @@ if (isLoading) {
 
                 </button>
 
-                <button className="rounded-2xl bg-green-500 px-6 py-4 text-black font-black flex items-center gap-2">
+                <button
+                  onClick={() => setConfirmDelete(true)}
+                  className="rounded-2xl bg-red-500 px-6 py-4 font-black flex items-center gap-2 hover:bg-red-400 transition"
+                >
+                  <Ban size={18} />
 
-                  <CheckCircle2 size={18} />
-
-                  Verify
-
-                </button>
-
-
-
-            
-
-                <button className="rounded-2xl bg-red-500 px-6 py-4 font-black flex items-center gap-2"
-    variant="destructive"
-    onClick={() => deleteMutation.mutate(selectedCreator._id)}
->
-                    <Ban size={18} />
-
-    Delete User
+                  Delete User
                 </button>
 
               </div>
@@ -361,16 +560,23 @@ if (isLoading) {
 
 function Stat({ title, value, icon: Icon }) {
   return (
-    <div className="rounded-3xl bg-[#080808] border border-white/5 p-6">
+    <motion.div
+      whileHover={{
+        borderColor: "rgb(234,179,8)",
+        boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group rounded-3xl bg-[#080808] border border-white/5 p-6"
+    >
       <div className="flex justify-between">
         <Icon className="text-amber-500" />
         <span className="text-3xl font-black">{value}</span>
       </div>
 
-      <p className="mt-6 uppercase tracking-[.25em] text-xs text-zinc-500 font-bold">
+      <p className="mt-6 uppercase tracking-[.25em] text-xs text-zinc-500 font-bold transition-colors group-hover:text-amber-400">
         {title}
       </p>
-    </div>
+    </motion.div>
   );
 }
 
