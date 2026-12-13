@@ -166,7 +166,10 @@ if (isLoading) {
           </p>
         </div>
 
-        <button className="rounded-2xl bg-amber-500 px-6 py-3 text-black font-black hover:bg-amber-400 transition">
+        <button
+          onClick={() => navigate("/admin/reports")}
+          className="rounded-2xl bg-amber-500 px-6 py-3 text-black font-black hover:bg-amber-400 transition"
+        >
           Generate Report
         </button>
       </div>

@@ -26,6 +26,76 @@ import {
 } from "recharts";
 
 import { useAdminReports } from "@/hooks/useAdmin";
+import { toast } from "react-toastify";
+
+const csvEscape = (val) => {
+  if (val === null || val === undefined) return "";
+  const s = String(val);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+const csvRow = (cells) => cells.map(csvEscape).join(",");
+
+const buildPlatformReport = ({ range, stats, topCreators, revenueChart, membershipGrowth }) => {
+  const now = new Date();
+  const lines = [];
+
+  lines.push(`Bryson Tyler Platform Report`);
+  lines.push(`Range,Last ${range} days`);
+  lines.push(`Generated,${now.toISOString()}`);
+  lines.push("");
+
+  lines.push("[Platform Stats]");
+  lines.push(csvRow(["Metric", "Value"]));
+  lines.push(csvRow(["Platform Revenue (USD)", stats.platformRevenue ?? 0]));
+  lines.push(csvRow(["Revenue Change (%)", stats.revenueChange ?? 0]));
+  lines.push(csvRow(["Total Users", stats.totalUsers ?? 0]));
+  lines.push(csvRow(["New Users", stats.newUsers ?? 0]));
+  lines.push(csvRow(["Total Creators", stats.totalCreators ?? 0]));
+  lines.push(csvRow(["Total Fans", stats.totalFans ?? 0]));
+  lines.push(csvRow(["Active Memberships", stats.activeMemberships ?? 0]));
+  lines.push(csvRow(["Video Views", stats.videoViews ?? 0]));
+  lines.push(csvRow(["Published Videos", stats.publishedVideos ?? 0]));
+  lines.push(csvRow(["New Published Videos", stats.newPublishedVideos ?? 0]));
+  lines.push("");
+
+  lines.push("[Top Creators]");
+  lines.push(csvRow(["Rank", "Creator", "Videos", "Views"]));
+  topCreators.forEach((c, i) => {
+    lines.push(csvRow([i + 1, c.name, c.videos ?? 0, c.views ?? 0]));
+  });
+  if (!topCreators.length) lines.push("No data,,,");
+  lines.push("");
+
+  lines.push("[Revenue Timeline]");
+  lines.push(csvRow(["Date", "Revenue (USD)"]));
+  revenueChart.forEach((r) => {
+    lines.push(csvRow([r._id, r.revenue ?? 0]));
+  });
+  if (!revenueChart.length) lines.push("No data,");
+  lines.push("");
+
+  lines.push("[Membership Growth]");
+  lines.push(csvRow(["Date", "New Memberships"]));
+  membershipGrowth.forEach((m) => {
+    lines.push(csvRow([m._id, m.memberships ?? 0]));
+  });
+  if (!membershipGrowth.length) lines.push("No data,");
+
+  return lines.join("\n");
+};
+
+const downloadCSV = (filename, content) => {
+  const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+};
 
 export default function AdminReportsPage() {
 
@@ -88,6 +158,175 @@ export default function AdminReportsPage() {
 
   const membershipGrowth =
     data?.membershipGrowth || [];
+
+  const handleGenerateReport = () => {
+    try {
+      const csv = buildPlatformReport({
+        range,
+        stats,
+        topCreators,
+        revenueChart,
+        membershipGrowth,
+      });
+      const date = new Date().toISOString().slice(0, 10);
+      downloadCSV(`brysontyler-platform-report-${date}.csv`, csv);
+      toast.success("Report downloaded.");
+    } catch (err) {
+      toast.error(err?.message || "Failed to generate report.");
+    }
+  };
+
+  const quickReports = [
+    {
+      key: "revenue",
+      title: "Monthly Revenue Report",
+      desc: "Daily revenue timeline and totals for the selected period.",
+      available: revenueChart.length > 0 || stats.platformRevenue > 0,
+      build: () => {
+        const lines = [];
+        lines.push(`Monthly Revenue Report`);
+        lines.push(`Range,Last ${range} days`);
+        lines.push("");
+        lines.push(csvRow(["Metric", "Value"]));
+        lines.push(csvRow(["Platform Revenue (USD)", stats.platformRevenue ?? 0]));
+        lines.push(csvRow(["Revenue Change (%)", stats.revenueChange ?? 0]));
+        lines.push("");
+        lines.push(csvRow(["Date", "Revenue (USD)"]));
+        revenueChart.forEach((r) =>
+          lines.push(csvRow([r._id, r.revenue ?? 0]))
+        );
+        return lines.join("\n");
+      },
+    },
+    {
+      key: "memberships",
+      title: "Membership Analytics",
+      desc: "New memberships per day plus active-membership total.",
+      available:
+        membershipGrowth.length > 0 || stats.activeMemberships > 0,
+      build: () => {
+        const lines = [];
+        lines.push(`Membership Analytics`);
+        lines.push(`Range,Last ${range} days`);
+        lines.push("");
+        lines.push(csvRow(["Metric", "Value"]));
+        lines.push(
+          csvRow(["Active Memberships", stats.activeMemberships ?? 0])
+        );
+        lines.push("");
+        lines.push(csvRow(["Date", "New Memberships"]));
+        membershipGrowth.forEach((m) =>
+          lines.push(csvRow([m._id, m.memberships ?? 0]))
+        );
+        return lines.join("\n");
+      },
+    },
+    {
+      key: "creators",
+      title: "Creator Performance",
+      desc: "Top creators ranked by content views.",
+      available: topCreators.length > 0,
+      build: () => {
+        const lines = [];
+        lines.push(`Creator Performance`);
+        lines.push(`Range,Last ${range} days`);
+        lines.push("");
+        lines.push(csvRow(["Metric", "Value"]));
+        lines.push(csvRow(["Total Creators", stats.totalCreators ?? 0]));
+        lines.push("");
+        lines.push(csvRow(["Rank", "Creator", "Videos", "Views"]));
+        topCreators.forEach((c, i) =>
+          lines.push(csvRow([i + 1, c.name, c.videos ?? 0, c.views ?? 0]))
+        );
+        return lines.join("\n");
+      },
+    },
+    {
+      key: "growth",
+      title: "Platform Growth",
+      desc: "User totals, new signups and role breakdown.",
+      available: (stats.totalUsers ?? 0) > 0,
+      build: () => {
+        const lines = [];
+        lines.push(`Platform Growth`);
+        lines.push(`Range,Last ${range} days`);
+        lines.push("");
+        lines.push(csvRow(["Metric", "Value"]));
+        lines.push(csvRow(["Total Users", stats.totalUsers ?? 0]));
+        lines.push(csvRow(["New Users", stats.newUsers ?? 0]));
+        lines.push(csvRow(["Total Creators", stats.totalCreators ?? 0]));
+        lines.push(csvRow(["Total Fans", stats.totalFans ?? 0]));
+        return lines.join("\n");
+      },
+    },
+    {
+      key: "subscriptions",
+      title: "Subscription Report",
+      desc: "Memberships and subscription revenue breakdown.",
+      available:
+        (stats.activeMemberships ?? 0) > 0 ||
+        (stats.platformRevenue ?? 0) > 0,
+      build: () => {
+        const lines = [];
+        lines.push(`Subscription Report`);
+        lines.push(`Range,Last ${range} days`);
+        lines.push("");
+        lines.push(csvRow(["Metric", "Value"]));
+        lines.push(
+          csvRow(["Active Memberships", stats.activeMemberships ?? 0])
+        );
+        lines.push(
+          csvRow(["Platform Revenue (USD)", stats.platformRevenue ?? 0])
+        );
+        lines.push("");
+        lines.push(csvRow(["Date", "New Memberships"]));
+        membershipGrowth.forEach((m) =>
+          lines.push(csvRow([m._id, m.memberships ?? 0]))
+        );
+        return lines.join("\n");
+      },
+    },
+    {
+      key: "gallery",
+      title: "Gallery Performance",
+      desc: "Published videos, new uploads and total views.",
+      available:
+        (stats.publishedVideos ?? 0) > 0 || (stats.videoViews ?? 0) > 0,
+      build: () => {
+        const lines = [];
+        lines.push(`Gallery Performance`);
+        lines.push(`Range,Last ${range} days`);
+        lines.push("");
+        lines.push(csvRow(["Metric", "Value"]));
+        lines.push(
+          csvRow(["Published Videos", stats.publishedVideos ?? 0])
+        );
+        lines.push(
+          csvRow(["New Published Videos", stats.newPublishedVideos ?? 0])
+        );
+        lines.push(csvRow(["Total Video Views", stats.videoViews ?? 0]));
+        return lines.join("\n");
+      },
+    },
+  ];
+
+  const handleDownloadQuickReport = (report) => {
+    if (!report.available) {
+      toast.info(`No data for ${report.title} in this range.`);
+      return;
+    }
+    try {
+      const csv = report.build();
+      const date = new Date().toISOString().slice(0, 10);
+      downloadCSV(
+        `brysontyler-${report.key}-${date}.csv`,
+        csv
+      );
+      toast.success(`${report.title} downloaded.`);
+    } catch (err) {
+      toast.error(err?.message || "Failed to generate report.");
+    }
+  };
 
   const statCards = [
 
@@ -221,6 +460,7 @@ export default function AdminReportsPage() {
           </select>
 
           <button
+            onClick={handleGenerateReport}
             className="flex items-center gap-2 rounded-xl bg-amber-500 px-6 py-3 font-bold text-black hover:bg-amber-400"
           >
 
@@ -562,18 +802,11 @@ export default function AdminReportsPage() {
 
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
 
-        {[
-          "Monthly Revenue Report",
-          "Membership Analytics",
-          "Creator Performance",
-          "Platform Growth",
-          "Subscription Report",
-          "Gallery Performance",
-        ].map((report) => (
+        {quickReports.map((report) => (
 
           <div
-            key={report}
-            className="rounded-[26px] border border-white/5 bg-[#090909] p-6 hover:border-amber-500/30 transition"
+            key={report.key}
+            className="rounded-[26px] border border-white/5 bg-[#090909] p-6 hover:border-amber-500/30 transition flex flex-col"
           >
 
             <Calendar
@@ -581,20 +814,22 @@ export default function AdminReportsPage() {
             />
 
             <h3 className="mt-5 text-xl font-black">
-              {report}
+              {report.title}
             </h3>
 
-            <p className="mt-3 text-sm text-zinc-500">
-              Download the latest generated report.
+            <p className="mt-3 text-sm text-zinc-500 flex-1">
+              {report.desc}
             </p>
 
             <button
-              className="mt-6 flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 font-bold text-black hover:bg-amber-400"
+              onClick={() => handleDownloadQuickReport(report)}
+              disabled={!report.available}
+              className="mt-6 flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 font-bold text-black hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed self-start"
             >
 
               <Download size={18} />
 
-              Download
+              {report.available ? "Download" : "No Data"}
 
             </button>
 
@@ -622,6 +857,7 @@ export default function AdminReportsPage() {
         </div>
 
         <button
+          onClick={handleGenerateReport}
           className="rounded-2xl bg-amber-500 px-8 py-4 font-black text-black hover:bg-amber-400 flex items-center gap-3"
         >
 
