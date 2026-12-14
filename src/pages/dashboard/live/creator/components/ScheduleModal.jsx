@@ -286,7 +286,7 @@ export default function ScheduleModal({
 
             <div className="relative mt-3">
 
-              <CalendarDays className="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-500" />
+              <CalendarDays size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
 
               <input
                 type="date"
@@ -297,7 +297,7 @@ export default function ScheduleModal({
                     date: e.target.value,
                   })
                 }
-                className="w-full rounded-2xl bg-black border border-white/10 pl-12 pr-5 py-4"
+                className="w-full min-w-0 rounded-2xl bg-black border border-white/10 pl-11 pr-4 py-4 text-sm sm:text-base"
               />
 
             </div>
@@ -314,7 +314,7 @@ export default function ScheduleModal({
 
             <div className="relative mt-3">
 
-              <Clock3 className="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-500" />
+              <Clock3 size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
 
               <input
                 type="time"
@@ -325,7 +325,7 @@ export default function ScheduleModal({
                     time: e.target.value,
                   })
                 }
-                className="w-full rounded-2xl bg-black border border-white/10 pl-12 pr-5 py-4"
+                className="w-full min-w-0 rounded-2xl bg-black border border-white/10 pl-11 pr-4 py-4 text-sm sm:text-base"
               />
 
             </div>
