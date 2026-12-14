@@ -375,7 +375,7 @@ const recentActivity = [
 
     {/* QUICK ACTIONS */}
 
-    <section className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+    <section className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
 
   {[
     {
@@ -416,27 +416,26 @@ const recentActivity = [
           boxShadow: "0 24px 60px -20px rgba(234,179,8,0.35)",
         }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
-        className="group rounded-3xl border border-white/5 bg-zinc-900/80 p-7 text-left"
+        className="group rounded-3xl border border-white/5 bg-zinc-900/80 p-5 sm:p-7 text-left"
       >
 
         <div className="flex justify-between">
 
-          <div>
+          <div className="min-w-0">
 
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-500/10 group-hover:bg-yellow-500/20 transition">
+            <div className="mb-4 sm:mb-6 flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-yellow-500/10 group-hover:bg-yellow-500/20 transition">
 
               <Icon
-                className="text-yellow-400"
-                size={28}
+                className="text-yellow-400 w-6 h-6 sm:w-7 sm:h-7"
               />
 
             </div>
 
-            <h3 className="text-xl font-black">
+            <h3 className="text-lg sm:text-xl font-black truncate">
               {item.title}
             </h3>
 
-            <p className="mt-2 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-zinc-500 truncate">
               {item.sub}
             </p>
 
@@ -534,34 +533,33 @@ const recentActivity = [
 
     {/* REVENUE */}
 
-   <section className="rounded-[34px] border border-white/5 bg-zinc-900 p-8">
+   <section className="rounded-[34px] border border-white/5 bg-zinc-900 p-5 sm:p-8">
 
-  <div className="flex items-center justify-between mb-10">
+  <div className="flex items-center justify-between mb-6 sm:mb-10 gap-3">
 
-    <div>
+    <div className="min-w-0">
 
-      <h2 className="text-2xl font-black">
+      <h2 className="text-xl sm:text-2xl font-black">
         Revenue Performance
       </h2>
 
-      <p className="text-zinc-500 mt-2">
+      <p className="text-zinc-500 mt-2 text-sm sm:text-base">
         Subscription earnings overview
       </p>
 
     </div>
 
-    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-500/10">
+    <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-yellow-500/10 shrink-0">
       <DollarSign
-        className="text-yellow-400"
-        size={28}
+        className="text-yellow-400 w-6 h-6 sm:w-7 sm:h-7"
       />
     </div>
 
   </div>
 
-  <div className="grid lg:grid-cols-3 gap-6 mb-10">
+  <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-10">
 
-    <div className="rounded-3xl bg-black/30 border border-white/5 p-6">
+    <div className="rounded-3xl bg-black/30 border border-white/5 p-5 sm:p-6">
 
       <p className="text-xs uppercase tracking-[.3em] text-yellow-400">
         Total Revenue
@@ -573,7 +571,7 @@ const recentActivity = [
 
     </div>
 
-    <div className="rounded-3xl bg-black/30 border border-white/5 p-6">
+    <div className="rounded-3xl bg-black/30 border border-white/5 p-5 sm:p-6">
 
       <p className="text-xs uppercase tracking-[.3em] text-white">
         Active Subscribers
@@ -585,7 +583,7 @@ const recentActivity = [
 
     </div>
 
-    <div className="rounded-3xl bg-black/30 border border-white/5 p-6">
+    <div className="rounded-3xl bg-black/30 border border-white/5 p-5 sm:p-6">
 
       <p className="text-xs uppercase tracking-[.3em] text-emerald-400">
         Average Revenue / Fan
@@ -605,18 +603,18 @@ const recentActivity = [
 
   </div>
 
-  <div className="rounded-3xl border border-dashed border-white/10 bg-black/20 p-12 text-center">
+  <div className="rounded-3xl border border-dashed border-white/10 bg-black/20 p-5 sm:p-10 lg:p-12 text-center">
 
     <DollarSign
       className="mx-auto mb-5 text-yellow-500"
       size={42}
     />
 
-    <h3 className="text-2xl font-black">
+    <h3 className="text-xl sm:text-2xl font-black">
       Revenue Analytics Coming Soon
     </h3>
 
-    <p className="mt-3 max-w-xl mx-auto text-zinc-500 leading-7">
+    <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-zinc-500 leading-6 sm:leading-7">
       As your platform grows, detailed revenue charts,
       daily earnings, monthly trends, payouts and financial
       analytics will appear here automatically.
