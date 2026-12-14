@@ -42,9 +42,9 @@ export default function CreateLiveModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex items-start justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto">
 
-      <div className="w-full max-w-4xl rounded-[36px] bg-zinc-900 border border-white/5 p-5 sm:p-8 lg:p-10 my-8">
+      <div className="w-full max-w-4xl rounded-[36px] bg-zinc-900 border border-white/5 p-5 sm:p-8 lg:p-10 my-4 sm:my-8">
 
         {/* Header */}
 
