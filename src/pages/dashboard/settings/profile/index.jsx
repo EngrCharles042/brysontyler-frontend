@@ -154,7 +154,7 @@ className="absolute top-3 right-3 sm:top-6 sm:right-6 bg-black/70 backdrop-blur 
 
       </div>
 
-<div className="pt-16 sm:pt-20 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+<div className="pt-6 sm:pt-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
         <div>
 
 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black break-words">
