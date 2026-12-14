@@ -359,11 +359,11 @@ export default function ScheduleModal({
 
         {/* Footer */}
 
-        <div className="flex justify-end gap-4 mt-12">
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 sm:gap-4 mt-10 sm:mt-12">
 
           <button
             onClick={onClose}
-            className="px-8 py-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 font-bold"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 font-bold"
           >
             Cancel
           </button>
@@ -371,7 +371,7 @@ export default function ScheduleModal({
           <button
             disabled={isPending}
             onClick={submit}
-            className="px-10 py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center gap-3"
+            className="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center justify-center gap-3"
           >
             <Radio />
 
