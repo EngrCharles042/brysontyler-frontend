@@ -10,6 +10,9 @@ export const getAdminStats = () =>
 export const markAdminNotificationRead = (id) =>
   httpPost(`/admin/notifications/${encodeURIComponent(id)}/read`);
 
+export const markAllAdminNotificationsRead = (ids) =>
+  httpPost("/admin/notifications/read-all", { ids });
+
 export const getAllUsers = () =>
   httpGet("/admin/users");
 

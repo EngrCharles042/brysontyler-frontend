@@ -76,6 +76,49 @@ export function useMarkAdminNotificationRead() {
     });
 }
 
+export function useMarkAllAdminNotificationsRead() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: adminService.markAllAdminNotificationsRead,
+
+        onMutate: async () => {
+            await queryClient.cancelQueries({
+                queryKey: ["admin-stats"],
+            });
+
+            const previous = queryClient.getQueryData(["admin-stats"]);
+
+            queryClient.setQueryData(["admin-stats"], (old) => {
+                if (!old?.notifications) return old;
+                return {
+                    ...old,
+                    notifications: old.notifications.map((n) => ({
+                        ...n,
+                        unread: false,
+                    })),
+                };
+            });
+
+            return { previous };
+        },
+
+        onError: (_err, _ids, context) => {
+            if (context?.previous) {
+                queryClient.setQueryData(
+                    ["admin-stats"],
+                    context.previous
+                );
+            }
+            toast.error("Failed to mark all as read.");
+        },
+
+        onSuccess: () => {
+            toast.success("All notifications marked as read.");
+        },
+    });
+}
+
 export function usePendingCreators() {
     return useQuery({
         queryKey: ["pending-creators"],

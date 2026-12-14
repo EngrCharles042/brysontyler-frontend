@@ -112,7 +112,8 @@ const statsData = data?.stats;
       case "creator":
         return "/admin/pending-creators";
       case "content":
-        return "/admin/content-review";
+      case "gallery":
+        return "/admin/content-approval";
       case "payment":
         return "/admin/payments";
       case "membership":
@@ -120,6 +121,7 @@ const statsData = data?.stats;
       case "subscription":
         return "/admin/creators";
       case "signup":
+        return "/admin/fans";
       default:
         return "/admin/notifications";
     }
