@@ -37,13 +37,12 @@ const endLive = useEndAdminLive();
   const socketRef = useRef(null);
   const videoRef = useRef(null);
   const setVideoRef = (el) => {
-  videoRef.current = el;
+    videoRef.current = el;
 
-  if (el) {
-    console.log("✅ VIDEO MOUNTED");
-    attachCamera();
-  }
-};
+    if (el) {
+      attachCamera();
+    }
+  };
 
   const [loading, setLoading] = useState(true);
   const [ending, setEnding] = useState(false);
@@ -101,117 +100,21 @@ const endLive = useEndAdminLive();
     attachCamera();
   }
 }, [loading]);
-const attachCamera = () => {
-  console.log("====================================");
-  console.log("ATTACH CAMERA");
-  console.log("====================================");
+  const attachCamera = () => {
+    const room = roomRef.current;
 
-  const room = roomRef.current;
+    if (!room || !videoRef.current) return;
 
-if (!room) {
-  console.log("❌ ROOM NOT READY");
-  return;
-}
+    const pub = room.localParticipant.getTrackPublication(
+      Track.Source.Camera
+    );
 
-const pub = room.localParticipant.getTrackPublication(
-  Track.Source.Camera
-);
+    if (!pub?.track) return;
 
-  console.log("Video Publications:");
-  console.log(room.localParticipant.videoTrackPublications);
+    pub.track.attach(videoRef.current);
 
-  console.log("Video Ref:");
-  console.log(videoRef.current);
-
-  console.log("Publication:");
-  console.log(pub);
-
-  if (!pub) {
-    console.log("❌ NO CAMERA PUBLICATION");
-    return;
-  }
-
-  console.log("Publication Track:");
-  console.log(pub.track);
-
-  if (!pub.track) {
-    console.log("❌ PUBLICATION EXISTS BUT TRACK IS NULL");
-    return;
-  }
-
-  console.log("MediaStreamTrack:");
-  console.log(pub.track.mediaStreamTrack);
-
-  if (!videoRef.current) {
-    console.log("❌ VIDEO REF IS NULL");
-    return;
-  }
-
-  console.log("✅ FOUND TRACK");
-  console.log("Attaching...");
-
-  pub.track.attach(videoRef.current);
-
-  console.log("====================================");
-  console.log("AFTER ATTACH");
-  console.log("====================================");
-
-  console.log("srcObject:");
-  console.log(videoRef.current.srcObject);
-
-  console.log("readyState:");
-  console.log(videoRef.current.readyState);
-
-  console.log("videoWidth:");
-  console.log(videoRef.current.videoWidth);
-
-  console.log("videoHeight:");
-  console.log(videoRef.current.videoHeight);
-
-  console.log("paused:");
-  console.log(videoRef.current.paused);
-
-  console.log("muted:");
-  console.log(videoRef.current.muted);
-
-  console.log("autoplay:");
-  console.log(videoRef.current.autoplay);
-
-  console.log("playsInline:");
-  console.log(videoRef.current.playsInline);
-
-  console.log("Current Time:");
-  console.log(videoRef.current.currentTime);
-
-  console.log("Network State:");
-  console.log(videoRef.current.networkState);
-
-  console.log("Ready State:");
-  console.log(videoRef.current.readyState);
-
-  videoRef.current.play()
-    .then(() => {
-      console.log("✅ VIDEO PLAYING");
-      console.log("Current Time:", videoRef.current.currentTime);
-    })
-    .catch((err) => {
-      console.error("❌ VIDEO PLAY FAILED");
-      console.error(err);
-    });
-
-  setTimeout(() => {
-    console.log("====================================");
-    console.log("1 SECOND LATER");
-    console.log("====================================");
-
-    console.log("srcObject:", videoRef.current.srcObject);
-    console.log("videoWidth:", videoRef.current.videoWidth);
-    console.log("videoHeight:", videoRef.current.videoHeight);
-    console.log("currentTime:", videoRef.current.currentTime);
-    console.log("paused:", videoRef.current.paused);
-    console.log("readyState:", videoRef.current.readyState);
-  }, 1000);
-};
+    videoRef.current.play().catch(() => {});
+  };
   const initializeRoom = async () => {
     try {
       setLoading(true);
@@ -239,26 +142,24 @@ const joinRes = await joinAdminLiveSession(id);
       roomRef.current = room;
 
       room.on(RoomEvent.LocalTrackPublished, () => {
-  console.log("🔥 LocalTrackPublished");
-  attachCamera();
-});
-      await room.connect(
-        LIVEKIT_URL,
-        token
-      );
-console.log("CONNECTED");
-console.log(room.state);
+        attachCamera();
+      });
 
-room.on(RoomEvent.Connected, () => {
-    console.log("ROOM CONNECTED");
-});
-
-room.on(RoomEvent.Disconnected, (reason) => {
-    console.log("ROOM DISCONNECTED");
-    console.log(reason);
-});
+      await room.connect(LIVEKIT_URL, token);
       await room.localParticipant.setMicrophoneEnabled(true);
       await room.localParticipant.setCameraEnabled(true);
+
+      attachCamera();
+
+      room
+        .on(RoomEvent.TrackSubscribed, (track) => {
+          if (track.kind === "video" && videoRef.current) {
+            track.attach(videoRef.current);
+          }
+        })
+        .on(RoomEvent.Disconnected, () => {
+          toast.info("Disconnected from live room.");
+        });
 
 
       const socket = io(SOCKET_URL, {
@@ -590,11 +491,11 @@ const handleEnd = () => {
               tips={tips}
             />
 
-            {/* <ViewersList
+            <ViewersList
               viewers={viewers}
               onRemove={removeViewer}
               onBan={banViewer}
-            /> */}
+            />
 
           </div>
 

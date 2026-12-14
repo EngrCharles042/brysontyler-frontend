@@ -34,11 +34,11 @@ export default function ViewersList({
 
       {/* Header */}
 
-      <div className="p-8 border-b border-white/5">
+      <div className="px-6 py-6 border-b border-white/5">
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
 
-          <div>
+          <div className="min-w-0">
 
             <p className="uppercase tracking-[.3em] text-xs font-black text-yellow-400">
 
@@ -46,7 +46,7 @@ export default function ViewersList({
 
             </p>
 
-            <h2 className="text-3xl font-black mt-2">
+            <h2 className="text-xl font-black mt-2 truncate">
 
               Viewers
 
@@ -54,7 +54,7 @@ export default function ViewersList({
 
           </div>
 
-          <div className="rounded-full bg-yellow-500/10 text-yellow-400 px-5 py-2 font-black">
+          <div className="shrink-0 rounded-full bg-yellow-500/10 text-yellow-400 px-3 py-1.5 text-xs font-black">
 
             {viewers.length}
 

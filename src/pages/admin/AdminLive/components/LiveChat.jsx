@@ -39,22 +39,22 @@ export default function LiveChat({
 
       {/* Header */}
 
-      <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between">
+      <div className="px-6 py-6 border-b border-white/5 flex items-center justify-between gap-3">
 
-        <div>
+        <div className="min-w-0">
 
           <p className="uppercase tracking-[.3em] text-xs font-black text-yellow-400">
             Live Chat
           </p>
 
-          <h2 className="text-3xl font-black mt-2">
+          <h2 className="text-xl font-black mt-2 truncate">
             Audience Messages
           </h2>
 
         </div>
 
-        <span className="rounded-full bg-yellow-500/10 text-yellow-400 px-5 py-2 text-sm font-black">
-          {messages.length} Messages
+        <span className="shrink-0 rounded-full bg-yellow-500/10 text-yellow-400 px-3 py-1.5 text-xs font-black">
+          {messages.length}
         </span>
 
       </div>
@@ -199,13 +199,13 @@ export default function LiveChat({
 
       {/* Footer */}
 
-      <div className="border-t border-white/5 p-6">
+      <div className="border-t border-white/5 p-4">
 
-        <div className="flex gap-4">
+        <div className="flex gap-2">
 
-          <button className="w-14 h-14 rounded-2xl bg-black border border-white/5 flex items-center justify-center hover:border-yellow-500 transition">
+          <button className="shrink-0 w-12 h-12 rounded-2xl bg-black border border-white/5 flex items-center justify-center hover:border-yellow-500 transition">
 
-            <Smile />
+            <Smile size={18} />
 
           </button>
 
@@ -220,15 +220,14 @@ export default function LiveChat({
               }
             }}
             placeholder="Send a message..."
-            className="flex-1 h-14 rounded-2xl bg-black border border-white/5 px-5 outline-none focus:border-yellow-500"
+            className="flex-1 min-w-0 h-12 rounded-2xl bg-black border border-white/5 px-4 outline-none focus:border-yellow-500"
           />
 
           <button
             onClick={submit}
-            className="h-14 px-7 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center gap-2 transition"
+            className="shrink-0 w-12 h-12 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center justify-center transition"
           >
             <Send size={18} />
-            Send
           </button>
 
         </div>

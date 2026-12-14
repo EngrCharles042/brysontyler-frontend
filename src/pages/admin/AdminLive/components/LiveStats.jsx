@@ -1,9 +1,13 @@
-import {
-  DollarSign,
-  Users,
-  Eye,
-  Gift,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { DollarSign, Users, Eye, Gift } from "lucide-react";
+
+const HOVER = {
+  scale: 1.02,
+  boxShadow: "0 0 24px rgba(245, 158, 11, 0.15)",
+  borderColor: "rgba(245, 158, 11, 0.4)",
+};
+
+const SPRING = { type: "spring", stiffness: 260, damping: 22 };
 
 export default function LiveStats({ stats }) {
   const cards = [
@@ -39,25 +43,19 @@ export default function LiveStats({ stats }) {
 
   return (
     <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
-
       {cards.map((card) => (
-        <div
+        <motion.div
           key={card.title}
-          className="rounded-[30px] border border-white/5 bg-zinc-900 p-7 hover:border-yellow-500/30 transition-all"
+          whileHover={HOVER}
+          transition={SPRING}
+          className="group rounded-[30px] border border-white/5 bg-zinc-900 p-7 cursor-default"
         >
-
           <div className="flex items-center justify-between">
-
             <div>
-
-              <p className="text-xs uppercase tracking-[.25em] text-zinc-500 font-bold">
+              <p className="text-xs uppercase tracking-[.25em] text-zinc-500 font-bold group-hover:text-amber-400 transition-colors">
                 {card.title}
               </p>
-
-              <h2 className="text-4xl font-black mt-5">
-                {card.value}
-              </h2>
-
+              <h2 className="text-4xl font-black mt-5">{card.value}</h2>
             </div>
 
             <div
@@ -65,12 +63,9 @@ export default function LiveStats({ stats }) {
             >
               {card.icon}
             </div>
-
           </div>
-
-        </div>
+        </motion.div>
       ))}
-
     </div>
   );
 }
