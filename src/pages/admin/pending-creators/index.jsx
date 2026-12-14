@@ -131,7 +131,7 @@ const handleReject = (id) => {
           Creator Verification
         </p>
 
-        <h1 className="text-4xl font-black mt-3">
+        <h1 className="text-3xl sm:text-4xl font-black mt-3">
           Pending Applications
         </h1>
 

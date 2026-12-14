@@ -182,7 +182,7 @@ export default function FansPage() {
             <p className="uppercase tracking-[.35em] text-xs text-amber-500 font-black">
               Community
             </p>
-            <h1 className="mt-3 text-4xl font-black">Fans</h1>
+            <h1 className="mt-3 text-3xl sm:text-4xl font-black">Fans</h1>
             <p className="mt-3 text-zinc-500">
               View and manage every fan registered on the platform.
             </p>

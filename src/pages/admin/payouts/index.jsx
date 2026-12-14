@@ -138,7 +138,7 @@ export default function AdminPayoutsPage() {
             <p className="uppercase tracking-[.35em] text-xs font-black text-amber-500">
               Finance
             </p>
-            <h1 className="mt-3 text-4xl font-black">
+            <h1 className="mt-3 text-3xl sm:text-4xl font-black">
               Creator Payout Requests
             </h1>
             <p className="mt-3 text-zinc-500">
@@ -241,8 +241,8 @@ export default function AdminPayoutsPage() {
         </div>
 
         {/* Table */}
-        <div className="overflow-hidden rounded-[30px] border border-white/5 bg-[#090909]">
-          <table className="w-full">
+        <div className="overflow-x-auto rounded-[30px] border border-white/5 bg-[#090909]">
+          <table className="w-full min-w-[800px]">
             <thead className="border-b border-white/5 bg-black/30">
               <tr className="text-left text-sm text-zinc-400">
                 <th className="px-8 py-5">Creator</th>

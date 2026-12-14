@@ -170,7 +170,7 @@ const recentActivity = [
 
     {/* HERO */}
 
-<section className="relative overflow-hidden rounded-[34px] border border-yellow-500/15 bg-gradient-to-br from-[#141414] via-[#0d0d0d] to-black p-10">
+<section className="relative overflow-hidden rounded-[34px] border border-yellow-500/15 bg-gradient-to-br from-[#141414] via-[#0d0d0d] to-black p-5 sm:p-8 lg:p-10">
 
   <div className="absolute -top-40 -right-32 h-96 w-96 rounded-full bg-yellow-500/10 blur-[150px]" />
 
@@ -488,7 +488,7 @@ const recentActivity = [
                 {stat.title}
               </p>
 
-              <h2 className="mt-5 text-5xl font-black text-white">
+              <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black text-white">
                 {stat.value}
               </h2>
 
@@ -569,7 +569,7 @@ const recentActivity = [
         Total Revenue
       </p>
 
-      <h2 className="mt-4 text-5xl font-black text-white">
+      <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black text-white">
         ${totalRevenue.toLocaleString()}
       </h2>
 
@@ -581,7 +581,7 @@ const recentActivity = [
         Active Subscribers
       </p>
 
-      <h2 className="mt-4 text-5xl font-black text-white">
+      <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black text-white">
         {activeSubscribers.length}
       </h2>
 
@@ -593,7 +593,7 @@ const recentActivity = [
         Average Revenue / Fan
       </p>
 
-      <h2 className="mt-4 text-5xl font-black text-white">
+      <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black text-white">
         $
         {activeSubscribers.length
           ? (

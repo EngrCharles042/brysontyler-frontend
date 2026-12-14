@@ -61,13 +61,13 @@ export default function AdminSecurityPage() {
     <div className="space-y-8">
       {/* Header */}
 
-      <div className="flex justify-between items-end">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
         <div>
           <p className="uppercase tracking-[.35em] text-xs text-amber-500 font-black">
             Security Center
           </p>
 
-          <h1 className="mt-3 text-4xl font-black">
+          <h1 className="mt-3 text-3xl sm:text-4xl font-black">
             Platform Security
           </h1>
 
@@ -78,7 +78,7 @@ export default function AdminSecurityPage() {
           </p>
         </div>
 
-        <button className="rounded-2xl bg-amber-500 px-6 py-3 font-black text-black hover:bg-amber-400">
+        <button className="rounded-2xl bg-amber-500 px-6 py-3 font-black text-black hover:bg-amber-400 shrink-0 w-full sm:w-auto">
           Run Security Scan
         </button>
       </div>
@@ -189,13 +189,14 @@ export default function AdminSecurityPage() {
       {/* Logs */}
 
       <div className="rounded-[30px] border border-white/5 bg-[#090909] overflow-hidden">
-        <div className="border-b border-white/5 px-8 py-6">
-          <h2 className="text-2xl font-black">
+        <div className="border-b border-white/5 px-5 sm:px-8 py-5 sm:py-6">
+          <h2 className="text-xl sm:text-2xl font-black">
             Security Activity
           </h2>
         </div>
 
-        <table className="w-full">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[700px]">
           <thead className="bg-black/20 text-zinc-500">
             <tr>
               <th className="px-8 py-5 text-left">
@@ -245,13 +246,14 @@ export default function AdminSecurityPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Footer */}
 
-      <div className="rounded-[30px] border border-red-500/20 bg-gradient-to-r from-red-500/10 to-transparent p-8 flex items-center justify-between">
+      <div className="rounded-[30px] border border-red-500/20 bg-gradient-to-r from-red-500/10 to-transparent p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-black">
+          <h2 className="text-xl sm:text-2xl font-black">
             Emergency Lockdown
           </h2>
 
@@ -262,7 +264,7 @@ export default function AdminSecurityPage() {
           </p>
         </div>
 
-        <button className="rounded-2xl bg-red-600 px-8 py-4 font-black hover:bg-red-500">
+        <button className="rounded-2xl bg-red-600 px-6 sm:px-8 py-3 sm:py-4 font-black hover:bg-red-500 shrink-0 w-full sm:w-auto">
           Activate Lockdown
         </button>
       </div>

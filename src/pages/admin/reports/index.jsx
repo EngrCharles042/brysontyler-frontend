@@ -440,7 +440,7 @@ export default function AdminReportsPage() {
             Analytics
           </p>
 
-          <h1 className="mt-3 text-4xl font-black">
+          <h1 className="mt-3 text-3xl sm:text-4xl font-black">
             Reports Dashboard
           </h1>
 
@@ -777,7 +777,7 @@ export default function AdminReportsPage() {
 
         <div className="overflow-x-auto">
 
-          <table className="w-full">
+          <table className="w-full min-w-[640px]">
 
             <thead className="bg-black/20">
 

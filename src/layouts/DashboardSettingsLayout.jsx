@@ -59,9 +59,9 @@ export default function SettingsLayout() {
       : fanTabs;
 
   return (
-    <div className="flex gap-12">
+    <div className="flex flex-col lg:flex-row gap-6 lg:gap-12">
 
-      <aside className="w-64 space-y-2">
+      <aside className="w-full lg:w-64 shrink-0 flex lg:block overflow-x-auto scrollbar-hide gap-1 lg:gap-0 lg:space-y-2 border-b lg:border-b-0 border-white/5 pb-2 lg:pb-0">
 
         {tabs.map((tab) => {
 
@@ -71,7 +71,7 @@ export default function SettingsLayout() {
             <Link
               key={tab.name}
               href={tab.href}
-              className={`block w-full rounded-xl px-4 py-3 font-bold transition ${
+              className={`block whitespace-nowrap rounded-xl px-4 py-3 font-bold transition lg:w-full ${
                 isActive
                   ? "text-yellow-400"
                   : "text-zinc-500 hover:bg-yellow-500 hover:text-black"
@@ -84,7 +84,7 @@ export default function SettingsLayout() {
 
       </aside>
 
-      <main className="flex-1 rounded-3xl border border-white/5 bg-zinc-900 p-10 min-h-[500px]">
+      <main className="flex-1 min-w-0 rounded-3xl border border-white/5 bg-zinc-900 p-5 sm:p-8 lg:p-10 min-h-[500px]">
         <AnimatedOutlet />
       </main>
 

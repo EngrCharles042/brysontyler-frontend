@@ -81,7 +81,7 @@ export default function AdminSettingsPage() {
           <p className="uppercase tracking-[.35em] text-xs font-black text-amber-500">
             Administration
           </p>
-          <h1 className="text-4xl font-black mt-3">Platform Settings</h1>
+          <h1 className="text-3xl sm:text-4xl font-black mt-3">Platform Settings</h1>
           <p className="text-zinc-500 mt-3">
             Configure platform-wide behavior. Changes take effect immediately.
           </p>

@@ -146,7 +146,7 @@ const handleSubmit = async (e) => {
           <X size={20} />
         </button>
 
-        <div className="p-10">
+        <div className="p-5 sm:p-8 lg:p-10">
 
           <p className="uppercase tracking-[.3em] text-xs font-black text-amber-500">
 
@@ -154,7 +154,7 @@ const handleSubmit = async (e) => {
 
           </p>
 
-          <h2 className="text-4xl font-black mt-3">
+          <h2 className="text-3xl sm:text-4xl font-black mt-3">
 
             Upload New Video
 

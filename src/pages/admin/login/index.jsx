@@ -33,11 +33,11 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] flex items-center justify-center px-6">
+    <div className="min-h-screen bg-[#050505] flex items-center justify-center px-4 sm:px-6 py-8">
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#d4af3720,transparent_55%)]" />
 
-      <div className="relative w-full max-w-md rounded-[32px] border border-white/10 bg-[#090909]/95 backdrop-blur-xl p-10">
+      <div className="relative w-full max-w-md rounded-[32px] border border-white/10 bg-[#090909]/95 backdrop-blur-xl p-6 sm:p-10">
 
         {/* Logo */}
 
@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
 
           </p>
 
-          <h1 className="mt-3 text-4xl font-black">
+          <h1 className="mt-3 text-3xl sm:text-4xl font-black">
 
             Admin Portal
 

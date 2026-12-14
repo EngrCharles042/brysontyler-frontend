@@ -106,7 +106,7 @@ if (isLoading) {
             Memberships
           </p>
 
-          <h1 className="text-5xl font-black mt-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mt-3">
             My Subscriptions
           </h1>
 
@@ -408,7 +408,7 @@ setSelectedCreator(creator)        }
 
   <div className="col-span-full mt-6">
 
-    <div className="rounded-3xl border border-yellow-500/30 bg-gradient-to-r from-yellow-500/10 to-black p-10 text-center">
+    <div className="rounded-3xl border border-yellow-500/30 bg-gradient-to-r from-yellow-500/10 to-black p-6 sm:p-10 text-center">
 
       <h2 className="text-4xl font-black">
         Unlock {creators.length - 5} More Creators

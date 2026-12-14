@@ -407,11 +407,11 @@ const handleEnd = () => {
     <>
       <div className="min-h-screen bg-black text-white">
 
-        <div className="max-w-[1800px] mx-auto px-6 py-8">
+        <div className="max-w-[1800px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
           <div className="mb-8">
 
-            <h1 className="text-5xl font-black">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black">
               Admin Live Studio
             </h1>
 

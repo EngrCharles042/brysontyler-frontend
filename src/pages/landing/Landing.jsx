@@ -37,86 +37,73 @@ export default function Landing() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] bg-[#020202] flex items-center justify-center p-6">
-
+    <div className="fixed inset-0 z-[100] bg-[#020202] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
 
-      <div className="absolute top-8 left-8 d-flex align-items-center gap-4">
-        <div className="w-11 h-11 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-2xl d-flex align-items-center justify-content-center text-black fw-bold fs-4">
+      <div className="absolute top-4 left-4 sm:top-8 sm:left-8 flex items-center gap-3">
+        <div className="w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-2xl flex items-center justify-center text-black font-black text-base sm:text-xl shrink-0">
           BT
         </div>
 
         <div>
-          <h1 className="text-xl fw-bold text-white">
+          <h1 className="text-base sm:text-xl font-bold text-white leading-tight">
             Bryson Tyler
           </h1>
 
-          <p className="text-warning small fw-bold">
+          <p className="text-yellow-400 text-[10px] sm:text-xs font-bold tracking-[0.2em]">
             PRODUCTIONS
           </p>
         </div>
       </div>
 
-      <div className="max-w-xl w-full bg-[#0a0a0a] border border-white/10 rounded-5 p-5 text-center">
-
+      <div className="relative max-w-xl w-full bg-[#0a0a0a] border border-white/10 rounded-3xl p-6 sm:p-10 text-center mt-20 sm:mt-0">
         <ShieldAlert
-          size={64}
-          className="text-warning mb-4"
+          size={56}
+          className="text-yellow-400 mb-4 mx-auto"
         />
 
-        <h2 className="text-white fw-bold mb-4">
+        <h2 className="text-white text-2xl sm:text-3xl font-black mb-4">
           AGE RESTRICTED
         </h2>
 
-        <p className="text-secondary mb-5">
+        <p className="text-zinc-400 text-sm sm:text-base mb-8">
           The content on this platform is intended for mature audiences only.
           Please confirm you are 18+ and accept our terms of service.
         </p>
 
-        <div className="row g-3 mb-5">
-
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-8">
           {features.map(({ icon: Icon, label }) => (
-
             <div
-              className="col-4"
               key={label}
+              className="bg-zinc-900 rounded-2xl p-3 sm:p-4"
             >
-              <div className="bg-dark rounded-4 p-3 h-100">
+              <Icon
+                size={18}
+                className="text-zinc-400 mb-2 mx-auto"
+              />
 
-                <Icon
-                  size={18}
-                  className="text-secondary mb-2"
-                />
-
-                <small className="text-secondary fw-bold">
-                  {label}
-                </small>
-
-              </div>
+              <p className="text-zinc-400 text-[9px] sm:text-xs font-bold leading-tight">
+                {label}
+              </p>
             </div>
-
           ))}
-
         </div>
 
-        <div className="d-flex gap-3">
-
+        <div className="flex flex-col sm:flex-row gap-3">
           <button
-            className="btn btn-warning flex-grow-1 fw-bold"
+            className="flex-1 rounded-2xl bg-yellow-400 hover:bg-yellow-300 text-black font-black py-3 px-6 transition"
             onClick={handleVerify}
           >
             I AM 18+
           </button>
 
           <button
-            className="btn btn-dark"
+            className="rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-3 px-6 transition"
             onClick={handleBounce}
           >
             EXIT
           </button>
-
         </div>
-
       </div>
     </div>
   );

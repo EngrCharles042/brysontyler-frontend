@@ -194,6 +194,12 @@ const navItems =
 className="
 w-20
 lg:w-64
+h-screen
+sticky
+top-0
+shrink-0
+overflow-y-auto
+scrollbar-hide
 border-r
 border-white/10
 px-2
@@ -323,6 +329,7 @@ SIGN OUT
 <main
 className="
 flex-1
+min-w-0
 overflow-y-auto
 p-4
 sm:p-6

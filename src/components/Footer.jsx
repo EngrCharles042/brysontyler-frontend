@@ -44,8 +44,8 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-[#050505] border-t border-yellow-500/10">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,204,21,.08),transparent_60%)]" />
 
-      <div className="relative max-w-7xl mx-auto px-6 py-24">
-        <div className="grid lg:grid-cols-5 gap-16">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 py-14 sm:py-20 lg:py-24">
+        <div className="grid lg:grid-cols-5 gap-10 lg:gap-16">
           {/* Brand */}
 
           <div className="lg:col-span-2">
@@ -129,8 +129,8 @@ export default function Footer() {
 
         {/* Trust Bar */}
 
-        <div className="mt-20 rounded-[30px] border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8">
-          <div className="grid md:grid-cols-4 gap-8 text-center">
+        <div className="mt-14 sm:mt-20 rounded-[30px] border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6 sm:p-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
             <div>
               <div className="text-4xl font-black text-yellow-400">
                 12K+
@@ -178,7 +178,7 @@ export default function Footer() {
 
         {/* Bottom */}
 
-        <div className="border-t border-white/10 mt-16 pt-8 flex flex-col lg:flex-row justify-between items-center gap-8">
+        <div className="border-t border-white/10 mt-12 sm:mt-16 pt-8 flex flex-col lg:flex-row justify-between items-center gap-6 lg:gap-8">
           <p className="text-zinc-500 text-sm text-center lg:text-left">
             © 2026{" "}
             <span className="text-yellow-400">

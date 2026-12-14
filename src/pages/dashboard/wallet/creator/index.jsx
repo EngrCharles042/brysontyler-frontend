@@ -104,7 +104,7 @@ export default function CreatorWalletPage() {
             Creator Wallet
           </p>
 
-          <h1 className="text-5xl font-black mt-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mt-3">
             Earnings Wallet
           </h1>
 
@@ -167,7 +167,7 @@ export default function CreatorWalletPage() {
 
       {/* BALANCE */}
 
-      <div className="rounded-[36px] overflow-hidden bg-gradient-to-br from-yellow-500/10 via-black to-black border border-yellow-500/20 p-10">
+      <div className="rounded-[36px] overflow-hidden bg-gradient-to-br from-yellow-500/10 via-black to-black border border-yellow-500/20 p-5 sm:p-8 lg:p-10">
 
         <div className="flex flex-col lg:flex-row justify-between gap-10">
 
@@ -254,13 +254,13 @@ export default function CreatorWalletPage() {
 
       <div className="rounded-3xl bg-zinc-900 border border-white/5 overflow-hidden">
 
-        <div className="flex justify-between items-center px-8 py-6 border-b border-white/5">
+        <div className="flex justify-between items-center gap-3 px-5 sm:px-8 py-5 sm:py-6 border-b border-white/5">
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0">
 
-            <TrendingUp className="text-yellow-400" />
+            <TrendingUp className="text-yellow-400 shrink-0" />
 
-            <h2 className="text-2xl font-black">
+            <h2 className="text-xl sm:text-2xl font-black truncate">
 
               Recent Earnings
 
@@ -290,12 +290,12 @@ export default function CreatorWalletPage() {
 
             <div
               key={payment._id}
-              className="flex justify-between items-center px-8 py-6 border-b border-white/5 last:border-none hover:bg-white/[0.02] transition"
+              className="flex justify-between items-center gap-3 px-5 sm:px-8 py-5 sm:py-6 border-b border-white/5 last:border-none hover:bg-white/[0.02] transition"
             >
 
-              <div className="flex items-center gap-5">
+              <div className="flex items-center gap-4 sm:gap-5 min-w-0">
 
-                <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center shrink-0">
 
                   {payment.paymentStatus === "finished" ? (
 

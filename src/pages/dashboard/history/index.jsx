@@ -94,7 +94,7 @@ export default function FanHistoryPage() {
             History
           </p>
 
-          <h1 className="text-5xl font-black mt-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mt-3">
             Activity History
           </h1>
 
@@ -163,12 +163,12 @@ export default function FanHistoryPage() {
 
   <div
     key={item._id}
-    className="flex justify-between items-center p-7 border-b border-white/5 last:border-none hover:bg-white/[0.02] transition"
+    className="flex justify-between items-center gap-3 p-5 sm:p-7 border-b border-white/5 last:border-none hover:bg-white/[0.02] transition"
   >
 
-    <div className="flex items-center gap-5">
+    <div className="flex items-center gap-4 sm:gap-5 min-w-0">
 
-      <div className="w-14 h-14 rounded-2xl bg-black flex items-center justify-center">
+      <div className="w-14 h-14 rounded-2xl bg-black flex items-center justify-center shrink-0">
         {getIcon(item.type)}
       </div>
 

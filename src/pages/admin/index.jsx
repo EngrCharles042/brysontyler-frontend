@@ -153,13 +153,13 @@ if (isLoading) {
     <div className="space-y-10">
       {/* Header */}
 
-      <div className="flex justify-between items-end">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
         <div>
           <p className="uppercase tracking-[.3em] text-xs font-black text-amber-500">
             Admin Dashboard
           </p>
 
-          <h1 className="text-4xl font-black mt-3">
+          <h1 className="text-3xl sm:text-4xl font-black mt-3">
             System Overview
           </h1>
 
@@ -170,7 +170,7 @@ if (isLoading) {
 
         <button
           onClick={() => navigate("/admin/reports")}
-          className="rounded-2xl bg-amber-500 px-6 py-3 text-black font-black hover:bg-amber-400 transition"
+          className="rounded-2xl bg-amber-500 px-6 py-3 text-black font-black hover:bg-amber-400 transition shrink-0 w-full sm:w-auto"
         >
           Generate Report
         </button>
@@ -228,13 +228,13 @@ if (isLoading) {
 
   {/* RECENT NOTIFICATIONS */}
 
-<div className="rounded-3xl border border-white/5 bg-[#080808] p-8">
+<div className="rounded-3xl border border-white/5 bg-[#080808] p-5 sm:p-8">
 
-  <div className="flex items-center justify-between mb-8">
+  <div className="flex items-center justify-between mb-8 gap-3">
 
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3 min-w-0">
 
-      <Bell className="text-amber-500" />
+      <Bell className="text-amber-500 shrink-0" />
 
       <div>
         <h2 className="text-xl font-black">
@@ -429,7 +429,7 @@ if (isLoading) {
 
 
   {/* QUICK ACTIONS */}
-  <div className="rounded-3xl border border-white/5 bg-[#080808] p-8">
+  <div className="rounded-3xl border border-white/5 bg-[#080808] p-5 sm:p-8">
 
     <h2 className="text-xl font-black mb-8">
       Quick Actions
@@ -477,7 +477,7 @@ if (isLoading) {
 
       {/* Pending Creators */}
 
-      <div className="rounded-3xl border border-white/5 bg-[#080808] p-8">
+      <div className="rounded-3xl border border-white/5 bg-[#080808] p-5 sm:p-8">
         <div className="flex justify-between items-center mb-8">
           <h2 className="text-xl font-black">
             Pending Creator Applications
@@ -580,7 +580,7 @@ if (isLoading) {
       {/* Bottom Summary */}
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-3xl border border-white/5 bg-[#080808] p-8">
+        <div className="rounded-3xl border border-white/5 bg-[#080808] p-5 sm:p-8">
           <h2 className="text-xl font-black mb-6">
             Brand Gallery
           </h2>
@@ -601,7 +601,7 @@ value={statsData?.draftVideos ?? 0}
           </div>
         </div>
 
-        <div className="rounded-3xl border border-white/5 bg-[#080808] p-8">
+        <div className="rounded-3xl border border-white/5 bg-[#080808] p-5 sm:p-8">
           <h2 className="text-xl font-black mb-6">
             Membership Breakdown
           </h2>

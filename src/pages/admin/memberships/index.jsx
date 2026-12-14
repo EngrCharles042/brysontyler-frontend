@@ -64,7 +64,7 @@ export default function MembershipPage() {
           <p className="uppercase tracking-[.35em] text-xs font-black text-amber-500">
             Membership
           </p>
-          <h1 className="text-4xl font-black mt-3">Membership Overview</h1>
+          <h1 className="text-3xl sm:text-4xl font-black mt-3">Membership Overview</h1>
           <p className="text-zinc-500 mt-3">
             View all subscribers grouped by membership plan. Click a row to
             manage the member in Fans.
@@ -148,17 +148,18 @@ function MembershipSection({ title, members, color, onRowClick }) {
 
   return (
     <div className="rounded-[30px] overflow-hidden border border-white/5 bg-[#090909]">
-      <div className="border-b border-white/5 px-8 py-6 flex justify-between items-center">
-        <h2 className="text-2xl font-black">{title}</h2>
+      <div className="border-b border-white/5 px-5 sm:px-8 py-5 sm:py-6 flex justify-between items-center gap-3">
+        <h2 className="text-xl sm:text-2xl font-black truncate">{title}</h2>
 
         <span
-          className={`px-4 py-2 rounded-full text-xs font-black ${pillClass}`}
+          className={`px-4 py-2 rounded-full text-xs font-black whitespace-nowrap shrink-0 ${pillClass}`}
         >
           {members.length} Members
         </span>
       </div>
 
-      <table className="w-full">
+      <div className="overflow-x-auto">
+      <table className="w-full min-w-[700px]">
         <thead className="bg-black/20">
           <tr className="text-zinc-500 text-sm">
             <th className="text-left px-8 py-5">Name</th>
@@ -227,6 +228,7 @@ function MembershipSection({ title, members, color, onRowClick }) {
           )}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

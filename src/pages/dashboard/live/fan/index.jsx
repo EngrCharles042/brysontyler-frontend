@@ -72,7 +72,7 @@ if (isLoading) {
 
           </p>
 
-          <h1 className="text-5xl font-black mt-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mt-3">
             Live Streams
           </h1>
 

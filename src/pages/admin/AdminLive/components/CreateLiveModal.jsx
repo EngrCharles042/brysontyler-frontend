@@ -42,15 +42,15 @@ export default function CreateLiveModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex items-center justify-center p-8 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto">
 
-      <div className="w-full max-w-4xl rounded-[36px] bg-zinc-900 border border-white/5 p-10">
+      <div className="w-full max-w-4xl rounded-[36px] bg-zinc-900 border border-white/5 p-5 sm:p-8 lg:p-10 my-8">
 
         {/* Header */}
 
-        <div className="flex justify-between items-start mb-10">
+        <div className="flex justify-between items-start mb-8 sm:mb-10 gap-3">
 
-          <div>
+          <div className="min-w-0">
 
             <p className="uppercase tracking-[.3em] text-xs text-red-500 font-black">
 
@@ -58,7 +58,7 @@ export default function CreateLiveModal({
 
             </p>
 
-            <h2 className="text-5xl font-black mt-3">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black mt-3">
 
               Create Live Stream
 

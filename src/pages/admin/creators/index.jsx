@@ -138,13 +138,13 @@ if (isLoading) {
       <div className="space-y-8">
         {/* Header */}
 
-        <div className="flex justify-between items-end">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
           <div>
             <p className="uppercase tracking-[.3em] text-xs text-amber-500 font-black">
               Creators
             </p>
 
-            <h1 className="text-4xl font-black mt-3">
+            <h1 className="text-3xl sm:text-4xl font-black mt-3">
               Creator Management
             </h1>
 
@@ -155,7 +155,7 @@ if (isLoading) {
 
           <button
             onClick={handleExport}
-            className="rounded-2xl bg-amber-500 px-6 py-3 font-bold text-black hover:bg-amber-400 transition flex items-center gap-2"
+            className="rounded-2xl bg-amber-500 px-6 py-3 font-bold text-black hover:bg-amber-400 transition flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto"
           >
             <Download size={16} />
             Export Creators
@@ -217,8 +217,8 @@ if (isLoading) {
 
         {/* Search */}
 
-        <div className="flex justify-between gap-5">
-          <div className="relative w-[420px]">
+        <div className="flex flex-col sm:flex-row sm:justify-between gap-3 sm:gap-5">
+          <div className="relative w-full sm:max-w-md lg:w-[420px]">
             <Search
               size={18}
               className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"

@@ -56,7 +56,7 @@ export default function AdminPaymentsPage() {
             ADMIN
           </p>
 
-          <h1 className="text-4xl font-black mt-2">
+          <h1 className="text-3xl sm:text-4xl font-black mt-2">
             Bank Transfer Payments
           </h1>
 

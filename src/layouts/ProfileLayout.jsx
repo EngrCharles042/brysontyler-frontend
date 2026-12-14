@@ -39,7 +39,7 @@ export default function ProfileLayout() {
       </header>
 
       <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row gap-8 pb-12">
-        <nav className="md:w-50 shrink-0">
+        <nav className="md:w-56 shrink-0">
           <div className="md:sticky md:top-28 flex flex-row md:flex-col overflow-x-auto gap-1 border-b md:border-b-0 border-zinc-800 pb-2 md:pb-0 scrollbar-hide">
             <ProfileSidebarLink
               href="/profile"

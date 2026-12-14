@@ -185,7 +185,7 @@ const handleContinuePayment = async (provider) => {
             Wallet
           </p>
 
-          <h1 className="text-5xl font-black mt-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mt-3">
             My Wallet
           </h1>
 
@@ -524,12 +524,12 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
             return (
             <div
               key={tx._id}
-              className="flex justify-between items-center px-8 py-6 border-b border-white/5 last:border-none hover:bg-white/[0.02] transition"
+              className="flex justify-between items-center gap-3 px-5 sm:px-8 py-5 sm:py-6 border-b border-white/5 last:border-none hover:bg-white/[0.02] transition"
             >
 
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 min-w-0">
 
-                <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center shrink-0">
 
                   {isCredit ? (
                     <Download className="text-green-400" size={20} />

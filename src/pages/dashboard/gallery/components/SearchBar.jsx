@@ -31,7 +31,7 @@ export default function SearchBar({
 
         </p>
 
-        <h2 className="text-4xl font-black mt-3">
+        <h2 className="text-3xl sm:text-4xl font-black mt-3">
 
           Browse the Gallery
 

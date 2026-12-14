@@ -149,7 +149,7 @@ export default function ContentReviewPage() {
             <p className="uppercase tracking-[.3em] text-xs text-amber-500 font-black">
               Moderation
             </p>
-            <h1 className="text-4xl font-black mt-3">Content Review</h1>
+            <h1 className="text-3xl sm:text-4xl font-black mt-3">Content Review</h1>
             <p className="text-zinc-500 mt-3">
               {creatorLabel
                 ? `Showing uploads from ${creatorLabel}.`
