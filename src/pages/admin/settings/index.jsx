@@ -323,10 +323,10 @@ function StatusCard({ icon: Icon, title, status }) {
       >
         <Icon size={22} />
       </div>
-      <h3 className="mt-6 text-xl font-black">{title}</h3>
-      <p className="mt-2 text-zinc-500 group-hover:text-amber-400 transition-colors">
-        {meta.label}
-      </p>
+      <h3 className="mt-6 text-xl font-black group-hover:text-amber-400 transition-colors">
+        {title}
+      </h3>
+      <p className="mt-2 text-zinc-500">{meta.label}</p>
     </motion.div>
   );
 }
