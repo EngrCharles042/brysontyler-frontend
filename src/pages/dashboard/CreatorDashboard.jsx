@@ -195,7 +195,7 @@ const recentActivity = [
 }
       </div>
 
-     <div className="flex flex-col gap-10 xl:flex-row xl:items-center xl:justify-between">
+     <div className="flex flex-col gap-5 sm:gap-8 xl:flex-row xl:items-center xl:justify-between xl:gap-10">
 
   {/* Left Side */}
   <div className="flex-1">
@@ -204,7 +204,7 @@ const recentActivity = [
       Creator Dashboard
     </p> */}
 
-    <h1 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+    <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
       Welcome Back,
       <br />
 
@@ -214,7 +214,7 @@ const recentActivity = [
       </span>
     </h1>
 
-    <p className="mt-5 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base md:text-lg">
+    <p className="mt-3 sm:mt-5 max-w-2xl text-sm leading-6 text-zinc-400 sm:text-base sm:leading-7 md:text-lg">
       Welcome to your creator dashboard. Manage your premium
       content, subscribers, livestreams and earnings from one place.
     </p>
@@ -339,25 +339,23 @@ const recentActivity = [
       </p> */}
 
     </motion.div>
-<div className="mt-6 flex flex-wrap gap-4">
+<div className="flex items-center justify-center">
 
   <button
     onClick={copyProfileLink}
-    className="flex items-center gap-2 rounded-2xl border border-yellow-500/30 bg-yellow-500/10 px-5 py-3 text-yellow-400 transition hover:bg-yellow-500 hover:text-black"
+    className="w-full flex items-center justify-center gap-2 rounded-2xl border border-yellow-500/30 bg-yellow-500/10 px-5 py-3 text-yellow-400 transition hover:bg-yellow-500 hover:text-black"
   >
     {copied ? <Check size={18} /> : <Copy size={18} />}
     {copied ? "Copied!" : "Copy Profile Link"}
   </button>
 
-  
-
 </div>
-<div  className="mt-6 flex flex-wrap gap-4">
+<div  className="flex items-center justify-center">
     <a
     href={profileLink}
     target="_blank"
     rel="noreferrer"
-    className="flex items-center gap-2 rounded-2xl border border-white/10 bg-zinc-900 px-5 py-3 transition hover:bg-yellow-500 hover:text-black hover:border-yellow-500"
+    className="w-full flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-zinc-900 px-5 py-3 transition hover:bg-yellow-500 hover:text-black hover:border-yellow-500"
   >
     <Share2 size={18} />
     View Public Profile
