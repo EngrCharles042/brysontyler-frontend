@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   Users,
@@ -44,7 +45,8 @@ const PLAN_FILTERS = [
 const formatMoney = (n) => `$${Number(n || 0).toFixed(2)}`;
 
 export default function FansPage() {
-  const [search, setSearch] = useState("");
+  const [searchParams] = useSearchParams();
+  const [search, setSearch] = useState(searchParams.get("search") || "");
   const [selectedFan, setSelectedFan] = useState(null);
   const [planFilter, setPlanFilter] = useState("all");
   const [showFilterMenu, setShowFilterMenu] = useState(false);
