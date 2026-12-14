@@ -1,10 +1,20 @@
 import { getToken, clearToken } from "./token";
+import { useAuthStore } from "@/store/useAuthStore";
 
 // Base URL of the Express/Render backend
 const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
 // Prevent multiple redirect-on-expiry calls
 let isLoggingOut = false;
+let isRedirectingToMaintenance = false;
+
+function currentUserRole() {
+  try {
+    return useAuthStore.getState().user?.role || null;
+  } catch {
+    return null;
+  }
+}
 
 async function request(url, method, payload, config = {}) {
   const controller = new AbortController();
@@ -43,6 +53,18 @@ body: payload
       clearToken();
       window.location.href = "/login";
       throw new Error("Session expired");
+    }
+
+    if (
+      res.status === 503 &&
+      data?.maintenance === true &&
+      currentUserRole() !== "admin" &&
+      !isRedirectingToMaintenance &&
+      window.location.pathname !== "/maintenance"
+    ) {
+      isRedirectingToMaintenance = true;
+      window.location.href = "/maintenance";
+      throw new Error("Platform under maintenance");
     }
 
    if (!res.ok) {

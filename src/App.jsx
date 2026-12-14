@@ -22,6 +22,7 @@ const LivePage = lazy(() => import("@/pages/live"));
 const OnboardingPage = lazy(() => import("@/pages/onboarding"));
 const PublicProfilePage = lazy(() => import("./pages/PublicProfilePage"));
 const NotificationsPage = lazy(() => import("./pages/notifications"));
+const MaintenancePage = lazy(() => import("@/pages/maintenance"));
 
 // Auth-group pages
 const LoginPage = lazy(() => import("@/pages/login"));
@@ -241,6 +242,9 @@ export default function App() {
         <Route path="following" element={<ProfileFollowingPage />} />
         <Route path="wallet" element={<ProfileWalletPage />} />
       </Route>
+
+      {/* ---------- Maintenance ---------- */}
+      <Route path="/maintenance" element={<MaintenancePage />} />
 
       {/* ---------- Catch-all ---------- */}
       <Route path="*" element={<NotFound />} />
