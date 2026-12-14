@@ -227,3 +227,16 @@ export const endAdminLiveSession = (id) =>
 
 export const deleteAdminLive = (id) =>
   httpDelete(`/live/delete/${id}`);
+
+// ==============================
+// PLATFORM SETTINGS
+// ==============================
+
+export const getPlatformSettings = () =>
+  httpGet("/admin/settings");
+
+export const updatePlatformSettings = (patch) =>
+  httpPatch("/admin/settings", patch);
+
+export const getSystemStatus = () =>
+  httpGet("/admin/settings/system-status");

@@ -767,3 +767,44 @@ export const useDeleteAdminLive = () => {
     },
   });
 };
+
+// ======================================
+// PLATFORM SETTINGS
+// ======================================
+
+export function usePlatformSettings() {
+  return useQuery({
+    queryKey: ["platform-settings"],
+    queryFn: adminService.getPlatformSettings,
+    staleTime: 60 * 1000,
+  });
+}
+
+export function useSystemStatus() {
+  return useQuery({
+    queryKey: ["system-status"],
+    queryFn: adminService.getSystemStatus,
+    refetchInterval: 30 * 1000,
+  });
+}
+
+export function useUpdatePlatformSettings() {
+  const qc = useQueryClient();
+
+  return useMutation({
+    mutationFn: adminService.updatePlatformSettings,
+
+    onSuccess: (data) => {
+      qc.setQueryData(["platform-settings"], data);
+      toast.success("Settings saved.");
+    },
+
+    onError: (err) => {
+      toast.error(
+        err?.response?.data?.error ||
+          err?.message ||
+          "Failed to save settings."
+      );
+    },
+  });
+}
