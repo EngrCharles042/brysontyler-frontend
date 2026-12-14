@@ -557,7 +557,7 @@ const recentActivity = [
 
   </div>
 
-  <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-10">
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-10">
 
     <div className="rounded-3xl bg-black/30 border border-white/5 p-5 sm:p-6">
 
