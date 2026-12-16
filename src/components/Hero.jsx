@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import SubscribeModal from "./modals/SubscribeModal";
 import { useRouter } from "@/compat/navigation";
 import { useAuthStore } from "@/store/useAuthStore";
+import { usePublicStats } from "@/hooks/usePublic";
 
 
 
@@ -27,11 +28,20 @@ const MEDIA_ASSETS = [
 
 ];
 
+const formatCount = (n) => {
+  if (n == null) return "—";
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1)}M+`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 10_000 ? 0 : 1)}k+`;
+  return `${n}`;
+};
+
 export default function Hero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const { push } = useRouter();
-const user = useAuthStore((state) => state.user);
+  const user = useAuthStore((state) => state.user);
+  const { data: statsRes } = usePublicStats();
+  const stats = statsRes?.stats;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -207,7 +217,7 @@ w-full
 
     <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
       <h3 className="text-3xl font-black text-yellow-400">
-        50+
+        {formatCount(stats?.totalCreators)}
       </h3>
 
       <p className="text-zinc-400 text-xs uppercase tracking-[0.2em] mt-1">
@@ -217,7 +227,7 @@ w-full
 
     <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
       <h3 className="text-3xl font-black text-yellow-400">
-        2M+
+        {formatCount(stats?.totalViews)}
       </h3>
 
       <p className="text-zinc-400 text-xs uppercase tracking-[0.2em] mt-1">
@@ -227,11 +237,11 @@ w-full
 
     <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
       <h3 className="text-3xl font-black text-yellow-400">
-        Daily
+        {stats?.uploadsToday != null ? stats.uploadsToday : "—"}
       </h3>
 
       <p className="text-zinc-400 text-xs uppercase tracking-[0.2em] mt-1">
-        Uploads
+        {stats?.uploadsToday === 1 ? "Upload Today" : "Uploads Today"}
       </p>
     </div>
 

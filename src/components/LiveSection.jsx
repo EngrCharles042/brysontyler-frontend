@@ -9,37 +9,27 @@ import {
 } from "lucide-react";
 import { useRouter } from "@/compat/navigation";
 import Image from "@/compat/Image";
+import { usePublicLive } from "@/hooks/usePublic";
+
+const fmtElapsed = (start) => {
+  if (!start) return "LIVE";
+  const diffMs = Date.now() - new Date(start).getTime();
+  const mins = Math.max(0, Math.floor(diffMs / 60000));
+  if (mins < 60) return `LIVE • ${mins} min${mins === 1 ? "" : "s"}`;
+  const hrs = Math.floor(mins / 60);
+  return `LIVE • ${hrs}h ${mins % 60}m`;
+};
 
 export default function LiveSection() {
 
   const { push } = useRouter();
-
-  const liveCreators = [
-    {
-      id: 1,
-      name: "Bryson Tyler",
-      image: "https://picsum.photos/id/1015/1200/800",
-      viewers: "2.4k",
-      duration: "LIVE • 12 mins",
-      verified: true,
-    },
-    {
-      id: 2,
-      name: "Alex River",
-      image: "https://picsum.photos/id/1025/1200/800",
-      viewers: "1.8k",
-      duration: "LIVE • 4 mins",
-      verified: true,
-    },
-    {
-      id: 3,
-      name: "Jordan Kai",
-      image: "https://picsum.photos/id/1027/1200/800",
-      viewers: "3.1k",
-      duration: "LIVE • 31 mins",
-      verified: false,
-    },
-  ];
+  const { data: liveRes } = usePublicLive();
+  const sessions = liveRes?.sessions || [];
+  const featured = sessions[0];
+  const totalViewers = sessions.reduce(
+    (sum, s) => sum + (s.viewers || s.totalViews || 0),
+    0
+  );
 
   return (
 
@@ -67,9 +57,11 @@ className="text-center mb-14"
 
 <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 font-black uppercase tracking-[0.3em] text-xs">
 
-<Radio size={14}/>
+<Radio size={14} className={sessions.length ? "animate-pulse" : ""}/>
 
-LIVE NOW
+{sessions.length
+  ? `${sessions.length} LIVE NOW`
+  : "LIVE SOON"}
 
 </div>
 
@@ -121,31 +113,42 @@ Watch All Streams
 
     <div className="rounded-[34px] overflow-hidden border border-white/10 bg-zinc-900">
 
-      {/* Fake Video */}
+      {/* Studio Preview */}
 
       <div className="relative aspect-video bg-gradient-to-br from-zinc-800 via-black to-zinc-900">
+
+        {featured?.thumbnail && (
+          <img
+            src={featured.thumbnail}
+            alt={featured.title || "Live stream"}
+            className="absolute inset-0 w-full h-full object-cover opacity-70"
+          />
+        )}
 
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,.12),transparent_60%)]" />
 
         <div className="absolute top-6 left-6 flex gap-3">
 
-          <span className="bg-red-600 px-5 py-2 rounded-full text-xs font-black tracking-widest flex items-center gap-2">
-
-            <Radio size={14} />
-
-            LIVE
-
-          </span>
-
-          <span className="bg-black/40 backdrop-blur-xl px-5 py-2 rounded-full text-sm">
-
-            2.3k Watching
-
-          </span>
+          {featured ? (
+            <>
+              <span className="bg-red-600 px-5 py-2 rounded-full text-xs font-black tracking-widest flex items-center gap-2">
+                <Radio size={14} />
+                LIVE
+              </span>
+              <span className="bg-black/40 backdrop-blur-xl px-5 py-2 rounded-full text-sm">
+                {featured.viewers || featured.totalViews || 0} Watching
+              </span>
+            </>
+          ) : (
+            <span className="bg-white/10 backdrop-blur-xl px-5 py-2 rounded-full text-xs font-black tracking-widest flex items-center gap-2">
+              <Radio size={14} />
+              NO STREAMS LIVE
+            </span>
+          )}
 
         </div>
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
 
           <div className="w-24 h-24 rounded-full bg-yellow-400 flex items-center justify-center">
 
@@ -157,15 +160,17 @@ Watch All Streams
 
           </div>
 
-          <h3 className="mt-8 text-4xl font-black">
+          <h3 className="mt-8 text-3xl md:text-4xl font-black">
 
-            Premium Live Studio
+            {featured?.title || "Premium Live Studio"}
 
           </h3>
 
           <p className="mt-4 text-zinc-400">
 
-            HD Streaming • Live Chat • Tips • PPV
+            {featured
+              ? `${featured.creatorId?.creatorApplication?.stageName || featured.creatorId?.name || "Creator"} • ${fmtElapsed(featured.startedAt || featured.createdAt)}`
+              : "HD Streaming • Live Chat • Tips • PPV"}
 
           </p>
 

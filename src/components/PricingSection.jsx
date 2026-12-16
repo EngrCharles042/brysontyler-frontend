@@ -1,5 +1,14 @@
 import { motion } from "framer-motion";
 import { Check, Crown, Sparkles } from "lucide-react";
+import { useRouter } from "@/compat/navigation";
+import { usePublicStats } from "@/hooks/usePublic";
+
+const formatCount = (n) => {
+  if (n == null) return "—";
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1)}M+`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 10_000 ? 0 : 1)}k+`;
+  return `${n}`;
+};
 
 const plans = [
   {
@@ -51,6 +60,17 @@ const plans = [
 ];
 
 export default function PricingSection() {
+  const { push } = useRouter();
+  const { data: statsRes } = usePublicStats();
+  const stats = statsRes?.stats;
+
+  const bottomStats = [
+    [formatCount(stats?.totalMembers), "Active Members"],
+    [formatCount(stats?.totalViews), "Videos Watched"],
+    [formatCount(stats?.publishedVideos), "Videos Available"],
+    ["24/7", "Fresh Content"],
+  ];
+
   return (
     <section className="relative py-32 bg-black overflow-hidden">
       {/* Background */}
@@ -181,12 +201,7 @@ export default function PricingSection() {
         {/* Bottom Statistics */}
 
         <div className="grid md:grid-cols-4 gap-8 mt-28">
-          {[
-            ["12K+", "Active Members"],
-            ["3M+", "Videos Watched"],
-            ["98%", "Member Satisfaction"],
-            ["24/7", "Fresh Content"],
-          ].map(([number, label]) => (
+          {bottomStats.map(([number, label]) => (
             <motion.div
               key={label}
               initial={{ opacity: 0, y: 40 }}
