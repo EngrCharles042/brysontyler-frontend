@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import CreatorGrid from "@/components/CreatorGrid";
+import FeaturedCreators from "@/components/FeaturedCreators";
 import LiveSection from "@/components/LiveSection";
 import TrendingSection from "@/components/TrendingSection";
 
@@ -19,6 +20,8 @@ export default function Home() {
         <Hero />
 
         <TrendingSection />
+
+        <FeaturedCreators />
 
         <CreatorGrid />
 

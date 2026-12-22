@@ -1,17 +1,32 @@
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import CreatorCard from '@/components/CreatorCard';
-import { creators } from '@/lib/data';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import { useRouter } from '@/compat/navigation';
+import { usePublicCreators, usePublicLive } from '@/hooks/usePublic';
+import { Loader2 } from 'lucide-react';
 
 export default function AllCreatorsView() {
   const [search, setSearch] = useState('');
-  const filteredCreators = creators.filter((creator) =>
-  creator.name.toLowerCase().includes(search.toLowerCase())
-);
+  const { push } = useRouter();
+  const { data: creatorsRes, isLoading } = usePublicCreators(50);
+  const { data: liveRes } = usePublicLive();
 
+  const liveCreatorIds = useMemo(() => {
+    const ids = new Set();
+    (liveRes?.sessions || []).forEach((s) => {
+      const id = s.creatorId?._id || s.creatorId;
+      if (id) ids.add(String(id));
+    });
+    return ids;
+  }, [liveRes]);
 
+  const creators = creatorsRes?.creators || [];
+  const filteredCreators = creators.filter((creator) => {
+    const name = (creator.stageName || creator.name || '').toLowerCase();
+    return name.includes(search.toLowerCase());
+  });
 
   return (
    <>
@@ -26,7 +41,7 @@ export default function AllCreatorsView() {
             All Creators
           </h2>
         </div>
-        
+
         <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
           <div className="relative flex-1 md:w-72 group">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -34,9 +49,9 @@ export default function AllCreatorsView() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
-            <input 
-              type="text" 
-              placeholder="Search creators..." 
+            <input
+              type="text"
+              placeholder="Search creators..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full bg-zinc-900/50 border border-white/10 rounded-2xl pl-11 pr-6 py-4 text-sm text-white placeholder-zinc-600 outline-none transition-all duration-300 focus:bg-zinc-900 focus:border-yellow-500/50"
@@ -44,45 +59,49 @@ export default function AllCreatorsView() {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-{filteredCreators.length > 0 ? (
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-    {filteredCreators.map((creator) => (
-      <CreatorCard
-        key={creator.id}
-        {...creator}
-        onClick={() => console.log(`Navigating to ${creator.name}`)}
-      />
-    ))}
-  </div>
-) : (
-  <div className="py-24 text-center">
-    <h3 className="text-2xl font-black text-white">
-      No creators found
-    </h3>
 
-    <p className="mt-3 text-zinc-500">
-      Try searching for another creator.
-    </p>
+      {isLoading ? (
+        <div className="flex justify-center py-24">
+          <Loader2 className="animate-spin text-yellow-400" size={32} />
+        </div>
+      ) : filteredCreators.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          {filteredCreators.map((creator) => {
+            const slug =
+              creator.stageName || creator.name || creator._id;
+            return (
+              <CreatorCard
+                key={creator._id}
+                {...creator}
+                isLive={liveCreatorIds.has(String(creator._id))}
+                onClick={() => push(`/profile/${encodeURIComponent(slug)}`)}
+                onSubscribe={() => push(`/profile/${encodeURIComponent(slug)}`)}
+              />
+            );
+          })}
+        </div>
+      ) : (
+        <div className="py-24 text-center">
+          <h3 className="text-2xl font-black text-white">
+            {search ? 'No creators found' : 'No creators yet'}
+          </h3>
 
-    <button
-      onClick={() => setSearch("")}
-      className="mt-8 px-8 py-4 rounded-2xl bg-yellow-400 text-black font-black"
-    >
-      Show All Creators
-    </button>
-  </div>
-)}
-      </div>
+          <p className="mt-3 text-zinc-500">
+            {search
+              ? 'Try searching for another creator.'
+              : 'Check back soon — we\'re onboarding new creators.'}
+          </p>
 
-      {search === "" && (
-  <div className="mt-16 flex justify-center">
-    <button className="px-10 py-4 bg-zinc-900 hover:bg-zinc-800 border border-white/5 rounded-2xl text-[10px] font-black uppercase tracking-[0.25em] text-zinc-400 hover:text-white transition-all">
-      Load More Creators
-    </button>
-  </div>
-)}
-
+          {search && (
+            <button
+              onClick={() => setSearch("")}
+              className="mt-8 px-8 py-4 rounded-2xl bg-yellow-400 text-black font-black"
+            >
+              Show All Creators
+            </button>
+          )}
+        </div>
+      )}
     </section>
     <Footer/>
    </>
