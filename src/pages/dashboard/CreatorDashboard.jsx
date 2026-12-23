@@ -12,6 +12,7 @@ import {
 import { useAuthStore } from "../../store/useAuthStore";
 import { useMyContent } from "../../hooks/useContent";
 import { useCreatorSubscribers } from "../../hooks/useSubscribers";
+import { useEarningsSummary } from "@/hooks/usePayout";
 import { useRouter } from "@/compat/navigation";
 import { useNavigate } from "react-router-dom";
 import Button from "../../components/ui/Button";
@@ -93,10 +94,10 @@ const copyProfileLink = async () => {
     console.error(err);
   }
 };
-const totalRevenue = activeSubscribers.reduce(
-  (sum, sub) => sum + (sub.amount || 0),
-  0
-);
+const { data: earningsData } = useEarningsSummary();
+const earningsSummary = earningsData?.summary || {};
+const totalRevenue = Number(earningsSummary.lifetimeEarnings || 0);
+const availableRevenue = Number(earningsSummary.availableBalance || 0);
 const isAuthenticated = useAuthStore(
   (state) => state.isAuthenticated
 );
@@ -149,8 +150,8 @@ const recentActivity = [
   },
   {
     title: "Revenue",
-    value: `$${totalRevenue.toLocaleString()}`,
-    change: "Subscription Income",
+    value: `$${totalRevenue.toFixed(2)}`,
+    change: "Net Earnings",
     subtitle: "Lifetime Earnings",
     icon: DollarSign,
     color: "text-emerald-400",
@@ -262,11 +263,11 @@ const recentActivity = [
       </p>
 
       <h2 className="mt-3 break-words text-xl font-black text-white sm:text-3xl lg:text-4xl">
-        ${totalRevenue.toLocaleString()}
+        ${totalRevenue.toFixed(2)}
       </h2>
 
       <p className="mt-2 text-xs text-zinc-500 sm:text-sm">
-        Subscription Revenue
+        Net Earnings
       </p>
 
     </motion.div>
@@ -400,7 +401,7 @@ const recentActivity = [
     {
       icon: DollarSign,
       title: "Withdraw",
-      sub: `$${totalRevenue.toLocaleString()} Available`,
+      sub: `$${availableRevenue.toFixed(2)} Available`,
       onClick: () => push("/dashboard/payouts"),
     },
   ].map((item) => {
@@ -567,7 +568,7 @@ const recentActivity = [
       </p>
 
       <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black text-white">
-        ${totalRevenue.toLocaleString()}
+        ${totalRevenue.toFixed(2)}
       </h2>
 
     </div>
