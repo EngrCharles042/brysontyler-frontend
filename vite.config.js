@@ -52,8 +52,20 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff2}"],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         importScripts: ["/push-handler.js"],
-        navigateFallback: "/offline.html",
-        navigateFallbackDenylist: [/^\/api\//, /^\/auth\//, /^\/admin\//],
+        clientsClaim: true,
+        skipWaiting: true,
+        cleanupOutdatedCaches: true,
+        navigateFallback: "/index.html",
+        navigateFallbackDenylist: [
+          /^\/api\//,
+          /^\/auth\//,
+          /^\/admin\//,
+          /^\/public\//,
+          /^\/sitemap\.xml$/,
+          /^\/robots\.txt$/,
+          /^\/profile\//,
+        ],
+        offlineGoogleAnalytics: false,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/,

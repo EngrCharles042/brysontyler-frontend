@@ -6,7 +6,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(facebookexternalhit|facebookcatalog|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|Pinterest|SkypeUriPreview|redditbot|embedly|vkShare|W3C_Validator|bingbot|googlebot|baiduspider|yandex|duckduckbot|applebot).*"
+          "value": "(?i).*(facebookexternalhit|facebookcatalog|facebot|twitterbot|linkedinbot|slackbot|discordbot|whatsapp|telegrambot|pinterest|skypeuripreview|redditbot|embedly|vkshare|w3c_validator|bingbot|googlebot|baiduspider|yandex|duckduckbot|applebot|iframely|snapchat|flipboard|tumblr|bitlybot|nuzzel|quora|outbrain|chatwork|google-inspectiontool|opengraph|ogproxy|metainspector|yahoo! slurp|bufferbot|ia_archiver|preview|crawler|spider|headlesschrome|puppeteer|playwright).*"
         }
       ],
       "destination": "https://brysontyler-backend-0dmk.onrender.com/public/og/profile/:username"
