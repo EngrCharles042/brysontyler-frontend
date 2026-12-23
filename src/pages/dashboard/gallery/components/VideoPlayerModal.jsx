@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import CommentsSection from "@/components/CommentsSection";
+import ReactionsBar from "@/components/ReactionsBar";
+import PollCard from "@/components/PollCard";
 
 export default function VideoPlayerModal({
   open,
@@ -701,10 +703,19 @@ export default function VideoPlayerModal({
 
           </div>
 
+          {/* REACTIONS + POLL */}
+
+          {video._id && (
+            <div className="mt-10 grid gap-5 lg:grid-cols-2">
+              <ReactionsBar contentId={video._id} />
+              <PollCard contentId={video._id} />
+            </div>
+          )}
+
           {/* COMMENTS */}
 
           {video._id && (
-            <div className="mt-10">
+            <div className="mt-6">
               <CommentsSection
                 contentId={video._id}
                 allowComments={video.allowComments !== false}

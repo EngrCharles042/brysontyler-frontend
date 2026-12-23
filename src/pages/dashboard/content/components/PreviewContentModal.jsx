@@ -12,6 +12,8 @@ import {
 import VisibilityBadge from "./VisisbilitBadge";
 import StatusBadge from "./StatusBadge";
 import CommentsSection from "@/components/CommentsSection";
+import ReactionsBar from "@/components/ReactionsBar";
+import PollCard from "@/components/PollCard";
 
 export default function PreviewContentModal({
   open,
@@ -599,7 +601,11 @@ export default function PreviewContentModal({
           </div>
 
           {content._id && content.status === "published" && (
-            <div className="px-5 sm:px-8 lg:px-10 pb-10">
+            <div className="px-5 sm:px-8 lg:px-10 pb-10 space-y-6">
+              <div className="grid gap-5 lg:grid-cols-2">
+                <ReactionsBar contentId={content._id} />
+                <PollCard contentId={content._id} isOwner />
+              </div>
               <CommentsSection
                 contentId={content._id}
                 allowComments={content.allowComments !== false}
