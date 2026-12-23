@@ -14,6 +14,13 @@ export const useMyPayouts = () =>
     queryFn: payoutService.getMyPayouts,
   });
 
+export const useMyStatements = ({ page = 1, limit = 25 } = {}) =>
+  useQuery({
+    queryKey: ["my-statements", page, limit],
+    queryFn: () => payoutService.getMyStatements({ page, limit }),
+    keepPreviousData: true,
+  });
+
 export const useRequestPayout = () => {
   const qc = useQueryClient();
   return useMutation({

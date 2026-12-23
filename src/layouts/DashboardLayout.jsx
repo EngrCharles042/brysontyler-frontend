@@ -18,6 +18,7 @@ import {
   ArrowLeft,
   Gift,
   Rss,
+  Receipt,
 } from "lucide-react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useEffect } from "react";
@@ -188,6 +189,12 @@ const creatorNavItems = [
     name: "Payouts",
     path: "/dashboard/payouts",
     icon: CreditCard,
+  },
+
+  {
+    name: "Statements",
+    path: "/dashboard/statements",
+    icon: Receipt,
   },
 
   {

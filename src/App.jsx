@@ -81,6 +81,7 @@ const DashboardSubscribersPage = lazy(() => import("@/pages/dashboard/subscriber
 const DashboardHistoryPage = lazy(() => import("@/pages/dashboard/history"));
 const DashboardAnalyticsPage = lazy(() => import("@/pages/dashboard/analytics"));
 const DashboardPayoutsPage = lazy(() => import("@/pages/dashboard/payouts"));
+const DashboardStatementsPage = lazy(() => import("@/pages/dashboard/statements"));
 const DashboardGalleryPage = lazy(() => import("@/pages/dashboard/gallery"));
 const DashboardCollaborationsPage = lazy(() => import("@/pages/dashboard/collaboration"));
 const DashBoardWalletPage = lazy(() => import("@/pages/dashboard/wallet/fan"));
@@ -213,6 +214,7 @@ export default function App() {
     <Route path="feed" element={<DashboardFeedPage />} />
     <Route path="analytics" element={<DashboardAnalyticsPage />} />
     <Route path="payouts" element={<DashboardPayoutsPage />} />
+    <Route path="statements" element={<DashboardStatementsPage />} />
     <Route path="notifications" element={<NotificationsPage />} />
   <Route
  path="payment/:paymentId"  element={<PaymentPage />}/>

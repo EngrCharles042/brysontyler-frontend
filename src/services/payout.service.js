@@ -4,6 +4,9 @@ export const getEarningsSummary = () => httpGet("/payouts/summary");
 
 export const getMyPayouts = () => httpGet("/payouts/mine");
 
+export const getMyStatements = ({ page = 1, limit = 25 } = {}) =>
+  httpGet(`/payouts/statements?page=${page}&limit=${limit}`);
+
 export const requestPayout = (payload) =>
   httpPost("/payouts/request", payload);
 
