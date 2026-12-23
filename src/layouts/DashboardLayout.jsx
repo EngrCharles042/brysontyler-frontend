@@ -17,6 +17,7 @@ import {
   Images,
   ArrowLeft,
   Gift,
+  Rss,
 } from "lucide-react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useEffect } from "react";
@@ -69,6 +70,12 @@ const fanNavItems = [
     name: "Membership",
     path: "/dashboard/membership",
     icon: CreditCard,
+  },
+
+  {
+    name: "Feed",
+    path: "/dashboard/feed",
+    icon: Rss,
   },
 
   {

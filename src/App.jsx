@@ -67,6 +67,7 @@ const DashboardContentPage = lazy(() => import("@/pages/dashboard/content"));
 const DashBoardSubscriptionsPage = lazy(() => import("@/pages/dashboard/subscriptions"));
 const DashBoardMembershipPage = lazy(() => import("@/pages/dashboard/membership"));
 const DashBoardReferralPage = lazy(() => import("@/pages/dashboard/referral"));
+const DashboardFeedPage = lazy(() => import("@/pages/dashboard/feed"));
 const DashboardMessagesPage = lazy(() => import("@/pages/dashboard/messages"));
 const DashboardSubscribersPage = lazy(() => import("@/pages/dashboard/subscribers"));
 const DashboardHistoryPage = lazy(() => import("@/pages/dashboard/history"));
@@ -189,6 +190,7 @@ export default function App() {
     <Route path="subscriptions" element={<DashBoardSubscriptionsPage />} />
     <Route path="membership" element={<DashBoardMembershipPage />} />
     <Route path="referral" element={<DashBoardReferralPage />} />
+    <Route path="feed" element={<DashboardFeedPage />} />
     <Route path="analytics" element={<DashboardAnalyticsPage />} />
     <Route path="payouts" element={<DashboardPayoutsPage />} />
     <Route path="notifications" element={<NotificationsPage />} />

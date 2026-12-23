@@ -11,6 +11,8 @@ import { usePublicProfile } from "@/hooks/usePublic";
 import FollowButton from "@/components/FollowButton";
 import { useFollowerCount } from "@/hooks/useFollow";
 import SeoHead from "@/components/SeoHead";
+import StatusPost from "@/components/StatusPost";
+import { useCreatorUpdates } from "@/hooks/useCommunity";
 
 export default function PublicProfilePage() {
 const { username } = useParams(); 
@@ -136,6 +138,10 @@ const { username } = useParams();
 
         </div>
 
+        {/* Updates */}
+
+        <ProfileUpdatesSection username={profile.creatorApplication?.stageName || profile.name} />
+
         {/* Preview */}
 
         <div className="mt-16 flex items-center justify-between">
@@ -242,6 +248,26 @@ const { username } = useParams();
 
       </div>
 
+    </div>
+  );
+}
+
+function ProfileUpdatesSection({ username }) {
+  const { data, isLoading } = useCreatorUpdates(username);
+  const posts = data?.posts || [];
+  if (isLoading) return null;
+  if (posts.length === 0) return null;
+  return (
+    <div className="mt-16">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-3xl font-black">Updates</h2>
+        <span className="text-yellow-400 text-sm">{posts.length} recent</span>
+      </div>
+      <div className="space-y-5 max-w-3xl">
+        {posts.slice(0, 5).map((p) => (
+          <StatusPost key={p._id} post={p} />
+        ))}
+      </div>
     </div>
   );
 }
