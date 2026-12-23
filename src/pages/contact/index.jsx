@@ -7,13 +7,12 @@ import SeoHead from "@/components/SeoHead";
 import { httpPost } from "@/lib/http";
 
 const SUBJECTS = [
-  "General question",
-  "Billing / payments",
-  "Creator application",
-  "Content moderation",
-  "Report abuse",
-  "DMCA notice",
-  "Partnerships",
+  "Account",
+  "Billing",
+  "Content Report",
+  "Technical",
+  "Creator Support",
+  "General",
   "Other",
 ];
 
@@ -21,9 +20,11 @@ export default function ContactPage() {
   const [form, setForm] = useState({
     name: "",
     email: "",
+    username: "",
     subject: SUBJECTS[0],
     message: "",
   });
+  const [confirmedAdult, setConfirmedAdult] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -37,6 +38,10 @@ export default function ContactPage() {
       toast.error("Please fill in all required fields.");
       return;
     }
+    if (!confirmedAdult) {
+      toast.error("Please confirm you are 18 or older.");
+      return;
+    }
     setSubmitting(true);
     try {
       await httpPost("/public/contact", form);
@@ -44,9 +49,11 @@ export default function ContactPage() {
       setForm({
         name: "",
         email: "",
+        username: "",
         subject: SUBJECTS[0],
         message: "",
       });
+      setConfirmedAdult(false);
     } catch (err) {
       toast.error(err?.message || "Could not send message. Try again.");
     } finally {
@@ -101,7 +108,7 @@ export default function ContactPage() {
             >
               <div className="grid sm:grid-cols-2 gap-4">
                 <Field
-                  label="Name"
+                  label="Full name"
                   name="name"
                   value={form.name}
                   onChange={onChange}
@@ -116,6 +123,12 @@ export default function ContactPage() {
                   required
                 />
               </div>
+              <Field
+                label="Username (optional)"
+                name="username"
+                value={form.username}
+                onChange={onChange}
+              />
               <div>
                 <label className="text-xs font-bold uppercase tracking-widest text-zinc-400">
                   Subject
@@ -148,9 +161,19 @@ export default function ContactPage() {
                   placeholder="How can we help?"
                 />
               </div>
+              <label className="flex items-start gap-3 text-xs text-zinc-400">
+                <input
+                  type="checkbox"
+                  checked={confirmedAdult}
+                  onChange={(e) => setConfirmedAdult(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-white/20 bg-black accent-yellow-500"
+                />
+                <span>I confirm I am 18 years old or older.</span>
+              </label>
+
               <button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || !confirmedAdult}
                 className="inline-flex items-center gap-2 rounded-2xl bg-yellow-500 hover:bg-yellow-400 px-6 py-3 text-sm font-black text-black disabled:opacity-60 transition"
               >
                 {submitting ? (

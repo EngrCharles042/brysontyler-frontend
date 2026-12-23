@@ -4,79 +4,99 @@ export default function DmcaPage() {
   return (
     <LegalPage
       eyebrow="Legal"
-      title="Reporting & DMCA"
+      title="Reporting System &amp; DMCA Policy"
       lastUpdated="[Insert Date]"
-      description="How to report content, request takedowns under the DMCA, and report non-consensual intimate imagery."
+      description="Bryson Tyler Productions takes reports of illegal content, non-consensual material, underage content, and harassment seriously."
     >
-      <p className="rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-5 text-sm text-yellow-100">
-        <strong>Placeholder.</strong> Paste the full Reporting &amp; DMCA
-        policy text here when approved. The structure below is a starting
-        outline.
+      <p>
+        We take reports of illegal content, non-consensual material,
+        underage content, and harassment seriously. This document outlines
+        our reporting process and DMCA takedown procedure.
       </p>
 
-      <h2>1. General Reporting</h2>
-      <p>
-        To report content that violates our Terms of Service or Community
-        Guidelines, use the in-product "Report" option or email{" "}
-        <a href="mailto:[insert abuse email]">[insert abuse email]</a>.
-      </p>
-
-      <h2>2. DMCA Copyright Notices</h2>
-      <p>
-        If you believe content on the Platform infringes your copyright,
-        send a notice to our designated DMCA agent containing:
-      </p>
+      <h2>1. What You Can Report</h2>
       <ul>
-        <li>A physical or electronic signature of the copyright owner or authorized agent.</li>
-        <li>Identification of the copyrighted work claimed to be infringed.</li>
-        <li>Identification of the allegedly infringing material (URL).</li>
-        <li>Your contact information (name, address, phone, email).</li>
+        <li>Content involving minors (under 18)</li>
+        <li>Non-consensual content or revenge content</li>
+        <li>Harassment, threats, or abusive behavior</li>
+        <li>Illegal activity</li>
+        <li>Copyright infringement (see DMCA section below)</li>
+      </ul>
+
+      <h2>2. How to Submit a Report</h2>
+      <p>Users can report content or accounts through:</p>
+      <ul>
+        <li>In-platform report buttons on posts, profiles, and messages</li>
         <li>
-          A statement of good-faith belief that use is not authorized by
-          the owner, agent, or law.
-        </li>
-        <li>
-          A statement, under penalty of perjury, that the information is
-          accurate and you are authorized to act on behalf of the owner.
+          Email to{" "}
+          <a href="mailto:[insert report email]">[insert report email]</a>
         </li>
       </ul>
       <p>
-        <strong>Designated DMCA Agent:</strong>
+        Include as much detail as possible: URLs, usernames, description of
+        the issue, and any supporting information.
+      </p>
+
+      <h2>3. Response Process</h2>
+      <ul>
+        <li>
+          Reports involving potential underage content or illegal material
+          are prioritized and reviewed as quickly as possible.
+        </li>
+        <li>We aim to review most reports within 24–48 hours.</li>
+        <li>
+          Appropriate action may include content removal, account
+          suspension, permanent ban, or reporting to law enforcement.
+        </li>
+        <li>
+          Reporters may receive a confirmation that their report was
+          received (where appropriate).
+        </li>
+      </ul>
+
+      <h2>4. DMCA Copyright Takedown</h2>
+      <p>
+        To submit a DMCA takedown notice, send the following information to
+        our designated agent:
+      </p>
+      <ul>
+        <li>Your physical or electronic signature</li>
+        <li>Identification of the copyrighted work</li>
+        <li>
+          Identification of the infringing material and its location on the
+          Platform
+        </li>
+        <li>Your contact information</li>
+        <li>
+          A statement of good faith belief that the use is not authorized
+        </li>
+        <li>
+          A statement under penalty of perjury that the information is
+          accurate and you are authorized to act
+        </li>
+      </ul>
+      <p>
+        <strong>Designated DMCA Agent</strong>
         <br />
-        [Insert agent name]
+        [Insert Agent Name]
         <br />
-        [Insert mailing address]
+        <a href="mailto:[insert DMCA email]">[Insert Email Address]</a>
         <br />
-        Email: <a href="mailto:[insert DMCA email]">[insert DMCA email]</a>
+        [Insert Mailing Address if required]
       </p>
 
-      <h2>3. Counter-Notice</h2>
+      <h2>5. Counter-Notification</h2>
       <p>
-        If your content was removed and you believe this was in error, you
-        may send a counter-notice to the address above containing the
-        statutory elements required by 17 U.S.C. § 512(g).
+        If your content was removed due to a DMCA notice and you believe it
+        was a mistake, you may submit a counter-notification. We will
+        forward valid counter-notifications to the original complainant as
+        required by law.
       </p>
 
-      <h2>4. Non-Consensual Intimate Imagery (NCII)</h2>
+      <h2>6. False Reports</h2>
       <p>
-        Reports of non-consensual intimate imagery or content depicting the
-        apparent likeness of a real person without their consent (including
-        AI-generated likeness) will be reviewed and removed within 48 hours
-        of a verified report, consistent with the TAKE IT DOWN Act. Email{" "}
-        <a href="mailto:[insert NCII email]">[insert NCII email]</a> with
-        the URL and a sworn statement of non-consent.
-      </p>
-
-      <h2>5. Child Safety</h2>
-      <p>
-        We have zero tolerance for CSAM. Reports are escalated immediately
-        and, where required, referred to NCMEC and law enforcement.
-      </p>
-
-      <h2>6. Repeat Infringers</h2>
-      <p>
-        We terminate accounts of repeat infringers in appropriate
-        circumstances.
+        Submitting false or malicious reports may result in account
+        restrictions.
       </p>
     </LegalPage>
   );

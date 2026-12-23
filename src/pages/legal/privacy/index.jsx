@@ -6,124 +6,108 @@ export default function PrivacyPage() {
       eyebrow="Legal"
       title="Privacy Policy"
       lastUpdated="[Insert Date]"
-      description="How we collect, use, and protect your personal information, including rights under GDPR and CCPA."
+      description="GDPR &amp; CCPA Compliant — Bryson Tyler Productions"
     >
-      <p className="rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-5 text-sm text-yellow-100">
-        <strong>Placeholder.</strong> Paste the full Privacy Policy
-        (GDPR/CCPA) text here when your lawyer approves it. The structure
-        below is a starting outline.
-      </p>
-
-      <h2>1. Who We Are</h2>
       <p>
-        Bryson Tyler Productions operates the Platform at brysontyler.com.
-        This Privacy Policy explains how we collect, use, disclose and
-        safeguard your information when you use our service.
+        This Privacy Policy explains how Bryson Tyler Productions ("we,"
+        "us," or "our") collects, uses, shares, and protects personal
+        information when you use the Bryson Tyler platform (the
+        "Platform"). It is designed to comply with the EU General Data
+        Protection Regulation (GDPR) and the California Consumer Privacy
+        Act (CCPA).
       </p>
 
-      <h2>2. Information We Collect</h2>
+      <h2>1. Information We Collect</h2>
+      <h3>Account Information</h3>
+      <ul>
+        <li>Name, username, email address, date of birth, and password</li>
+        <li>Profile details, verification documents, and preferences</li>
+      </ul>
+      <h3>Payment Information</h3>
       <ul>
         <li>
-          <strong>Account data:</strong> name, email, password, role
-          (fan/creator), date of birth, country.
+          Billing details processed by third-party payment providers (we do
+          not store full card numbers)
         </li>
+        <li>Transaction history and subscription status</li>
+      </ul>
+      <h3>Messaging and Content</h3>
+      <ul>
+        <li>Messages sent between users</li>
+        <li>Content you upload, view, or interact with</li>
+      </ul>
+      <h3>Automatically Collected Data</h3>
+      <ul>
+        <li>IP address, device information, browser type, and usage logs</li>
+        <li>Cookies and similar tracking technologies</li>
+      </ul>
+
+      <h2>2. How We Use Your Information</h2>
+      <ul>
+        <li>To create and manage your account</li>
+        <li>To process payments and manage subscriptions</li>
+        <li>To enable private messaging and content delivery</li>
+        <li>To improve the Platform and personalize your experience</li>
+        <li>To prevent fraud, abuse, and illegal activity</li>
+        <li>To comply with legal obligations</li>
+      </ul>
+
+      <h2>3. Legal Bases for Processing (GDPR)</h2>
+      <ul>
+        <li>Contract performance (providing the service you requested)</li>
+        <li>Legitimate interests (security, improvement, fraud prevention)</li>
+        <li>Consent (for non-essential cookies and certain marketing)</li>
+        <li>Legal obligation</li>
+      </ul>
+
+      <h2>4. Your Rights</h2>
+      <p>Under GDPR and CCPA you may have the right to:</p>
+      <ul>
+        <li>Access the personal information we hold about you</li>
+        <li>Correct inaccurate information</li>
+        <li>Delete your information (right to erasure)</li>
+        <li>Restrict or object to certain processing</li>
+        <li>Data portability</li>
         <li>
-          <strong>Payment data:</strong> processed by our third-party
-          payment providers; we do not store full card details.
-        </li>
-        <li>
-          <strong>Content data:</strong> posts, messages, livestream
-          activity, tips.
-        </li>
-        <li>
-          <strong>Technical data:</strong> IP address, device, browser,
-          cookies, analytics.
-        </li>
-        <li>
-          <strong>Verification data (Creators):</strong> government ID and
-          other KYC materials as required by law.
+          Opt out of the sale of personal information (CCPA — we do not sell
+          personal information)
         </li>
       </ul>
 
-      <h2>3. How We Use Your Information</h2>
-      <ul>
-        <li>Operating and improving the Platform.</li>
-        <li>Processing payments and payouts.</li>
-        <li>Enforcing our Terms and preventing fraud.</li>
-        <li>Communicating with you about your account and the service.</li>
-        <li>Complying with legal obligations (including 18 U.S.C. § 2257).</li>
-      </ul>
-
-      <h2>4. Sharing of Information</h2>
+      <h2>5. Cookie Consent Banner</h2>
       <p>
-        We do not sell personal information. We share data only with
-        third-party payment processors, cloud/CDN providers, moderation
-        partners, and when required by law.
+        We use a cookie consent banner that provides granular options:
       </p>
-
-      <h2>5. Your Rights</h2>
       <ul>
         <li>
-          <strong>GDPR (EU/UK):</strong> access, rectification, erasure,
-          restriction, portability, and objection. Contact us to exercise
-          these rights.
+          <strong>Essential cookies</strong> (always active — required for
+          login and security)
         </li>
         <li>
-          <strong>CCPA (California):</strong> right to know, delete, correct
-          and opt out of "sale" or "sharing" of personal information. We
-          do not sell personal information.
+          <strong>Analytics cookies</strong> (optional)
         </li>
         <li>
-          <strong>Marketing opt-out:</strong> unsubscribe link in every
-          marketing email.
+          <strong>Marketing / preference cookies</strong> (optional)
         </li>
       </ul>
-
-      <h2>6. Cookies &amp; Tracking</h2>
       <p>
-        We use essential cookies for sign-in and session, and optional
-        cookies for analytics and personalization. See our Cookie Policy for
-        details.
+        Users can accept all, reject non-essential, or customize their
+        preferences. Consent is recorded and can be withdrawn at any time
+        via account settings or the banner.
       </p>
 
-      <h2>7. Data Retention</h2>
+      <h2>6. Data Retention &amp; Security</h2>
       <p>
-        We retain data for as long as needed to provide the service and to
-        comply with legal obligations. 2257 records are retained for the
-        legally required period.
+        We retain information only as long as necessary for the purposes
+        described. We implement appropriate technical and organizational
+        security measures.
       </p>
 
-      <h2>8. International Transfers</h2>
+      <h2>7. Contact &amp; Data Protection Officer</h2>
       <p>
-        We may process data in the United States and other jurisdictions.
-        Where required, we rely on Standard Contractual Clauses and
-        equivalent safeguards for cross-border transfers.
-      </p>
-
-      <h2>9. Security</h2>
-      <p>
-        We implement technical and organizational safeguards appropriate
-        for the sensitivity of the data we handle. No system is 100%
-        secure.
-      </p>
-
-      <h2>10. Children's Privacy</h2>
-      <p>
-        The Platform is strictly 18+. We do not knowingly collect data from
-        anyone under 18. Any such account will be terminated and its data
-        deleted.
-      </p>
-
-      <h2>11. Changes to this Policy</h2>
-      <p>
-        We may update this Policy. Material changes will be notified where
-        required. Continued use after changes constitutes acceptance.
-      </p>
-
-      <h2>12. Contact</h2>
-      <p>
-        Data Protection Officer:{" "}
-        <a href="mailto:[insert DPO email]">[insert DPO email]</a>
+        For privacy requests or questions, contact us at{" "}
+        <a href="mailto:[insert privacy email]">[insert privacy email]</a>.
+        EU users may also contact their local supervisory authority.
       </p>
     </LegalPage>
   );
