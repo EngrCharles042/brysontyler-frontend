@@ -10,6 +10,7 @@ import {
 import { usePublicProfile } from "@/hooks/usePublic";
 import FollowButton from "@/components/FollowButton";
 import { useFollowerCount } from "@/hooks/useFollow";
+import SeoHead from "@/components/SeoHead";
 
 export default function PublicProfilePage() {
 const { username } = useParams(); 
@@ -44,6 +45,16 @@ const { username } = useParams();
 
   return (
     <div className="min-h-screen bg-black text-white">
+
+      <SeoHead
+        title={profile.stageName || profile.name}
+        description={
+          profile.bio ||
+          `Follow ${profile.stageName || profile.name} on Bryson Tyler for exclusive videos, livestreams and members-only content.`
+        }
+        image={profile.coverImage || profile.profileImage}
+        type="profile"
+      />
 
       {/* Cover */}
 

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import CreatorCard from '@/components/CreatorCard';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import SeoHead from '@/components/SeoHead';
 import { useRouter } from '@/compat/navigation';
 import { usePublicCreators, usePublicLive } from '@/hooks/usePublic';
 import { Loader2 } from 'lucide-react';
@@ -30,6 +31,10 @@ export default function AllCreatorsView() {
 
   return (
    <>
+   <SeoHead
+     title="All Creators"
+     description="Browse every creator on Bryson Tyler — exclusive videos, live streams and members-only content."
+   />
    <Navbar/>
     <section className="pt-32 pb-20 px-6 ">
       <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-12 gap-8">

@@ -11,6 +11,7 @@ import Image from "@/compat/Image";
 import { useRouter } from "@/compat/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SeoHead from "@/components/SeoHead";
 import { usePublicLive } from "@/hooks/usePublic";
 import { useAuthStore } from "@/store/useAuthStore";
 
@@ -62,6 +63,10 @@ export default function ViewAllStreams() {
 
   return (
     <>
+      <SeoHead
+        title="Live Now"
+        description="See every creator streaming live right now on Bryson Tyler."
+      />
       <Navbar />
 
       <main className="min-h-screen bg-[#020202] text-white py-28 px-6">

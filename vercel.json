@@ -1,5 +1,18 @@
 {
   "rewrites": [
+    {
+      "source": "/profile/:username",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|facebookcatalog|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|Pinterest|SkypeUriPreview|redditbot|embedly|vkShare|W3C_Validator|bingbot|googlebot|baiduspider|yandex|duckduckbot|applebot).*"
+        }
+      ],
+      "destination": "https://brysontyler-backend-0dmk.onrender.com/public/og/profile/:username"
+    },
+    { "source": "/sitemap.xml", "destination": "https://brysontyler-backend-0dmk.onrender.com/public/sitemap.xml" },
+    { "source": "/robots.txt", "destination": "https://brysontyler-backend-0dmk.onrender.com/public/robots.txt" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

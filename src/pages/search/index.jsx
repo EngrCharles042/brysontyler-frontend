@@ -11,6 +11,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Image from "@/compat/Image";
+import SeoHead from "@/components/SeoHead";
 import { usePublicSearch, usePublicCategories } from "@/hooks/usePublic";
 
 const MEDIA_TYPES = [
@@ -82,6 +83,10 @@ export default function SearchPage() {
 
   return (
     <>
+      <SeoHead
+        title="Search"
+        description="Search videos, images, and creators on Bryson Tyler."
+      />
       <Navbar />
       <main className="min-h-screen bg-[#020202] text-white pt-28 pb-24 px-5 sm:px-6">
         <div className="max-w-7xl mx-auto">
