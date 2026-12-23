@@ -279,12 +279,17 @@ if (isLoading) {
                 }
           }
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className={`rounded-[32px] border bg-zinc-900 p-8 transition-all ${
-            highlightPlan === "VIP"
-              ? "border-yellow-400 shadow-[0_0_60px_rgba(234,179,8,0.35)] ring-2 ring-yellow-400/50"
-              : "border-white/5"
-          }`}
+          className="relative rounded-[32px] border border-white/5 bg-zinc-900 p-8"
         >
+          {highlightPlan === "VIP" && (
+            <>
+              <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-black uppercase tracking-[0.25em] text-black shadow-lg">
+                <Sparkles size={12} />
+                Your Pick
+              </span>
+              <span className="pointer-events-none absolute -inset-0.5 rounded-[32px] border-2 border-yellow-400 animate-pulse" />
+            </>
+          )}
 
           <div className="flex justify-between">
 
@@ -368,12 +373,17 @@ disabled={loadingPlan !== null || currentPlan === "VIP"}
                 }
           }
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className={`rounded-[32px] border bg-zinc-900 p-8 transition-all ${
-            highlightPlan === "ELITE"
-              ? "border-yellow-400 shadow-[0_0_60px_rgba(234,179,8,0.35)] ring-2 ring-yellow-400/50"
-              : "border-white/5"
-          }`}
+          className="relative rounded-[32px] border border-white/5 bg-zinc-900 p-8"
         >
+          {highlightPlan === "ELITE" && (
+            <>
+              <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-yellow-400 px-3 py-1 text-[10px] font-black uppercase tracking-[0.25em] text-black shadow-lg">
+                <Sparkles size={12} />
+                Your Pick
+              </span>
+              <span className="pointer-events-none absolute -inset-0.5 rounded-[32px] border-2 border-yellow-400 animate-pulse" />
+            </>
+          )}
 
           <h2 className="text-3xl font-black">
 
