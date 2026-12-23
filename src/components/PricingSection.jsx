@@ -136,24 +136,22 @@ export default function PricingSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.15 }}
-              whileHover={{ y: -10 }}
-              className={`relative rounded-[36px] overflow-hidden border transition-all duration-500 ${
-                plan.popular
-                  ? "scale-105 border-yellow-400 shadow-[0_0_80px_rgba(250,204,21,.15)] bg-gradient-to-b from-yellow-500/10 to-[#0d0d0d]"
-                  : "border-white/10 bg-[#0a0a0a]"
+              whileHover={{
+                y: -10,
+                borderColor: "rgb(250,204,21)",
+                boxShadow: "0 0 80px rgba(250,204,21,.25)",
+              }}
+              className={`relative rounded-[36px] overflow-hidden border border-white/10 bg-[#0a0a0a] transition-colors duration-500 hover:bg-gradient-to-b hover:from-yellow-500/10 hover:to-[#0d0d0d] ${
+                plan.popular ? "lg:scale-105" : ""
               }`}
             >
               {plan.popular && (
-                <>
-                  <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/5 via-transparent to-transparent" />
-
-                  <div className="absolute top-6 right-6">
-                    <div className="flex items-center gap-2 rounded-full bg-yellow-400 px-5 py-2 text-black text-xs font-black uppercase">
-                      <Crown size={15} />
-                      Most Popular
-                    </div>
+                <div className="absolute top-6 right-6 z-20">
+                  <div className="flex items-center gap-2 rounded-full bg-yellow-400 px-5 py-2 text-black text-xs font-black uppercase">
+                    <Crown size={15} />
+                    Most Popular
                   </div>
-                </>
+                </div>
               )}
 
               <div className="p-10 relative z-10">
