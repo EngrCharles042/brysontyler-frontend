@@ -46,3 +46,8 @@ export const endLiveSession = (id) =>
 
 export const deleteLiveSession = (id) =>
   httpDelete(`/live/delete/${id}`);
+
+/* TIP GOAL */
+
+export const updateLiveGoal = ({ id, amount, description }) =>
+  httpPatch(`/live/${id}/goal`, { amount, description });

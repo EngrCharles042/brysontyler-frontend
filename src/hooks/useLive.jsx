@@ -14,6 +14,7 @@ import {
   leaveLiveSession,
   endLiveSession,
   deleteLiveSession,
+  updateLiveGoal,
 } from "@/services/live.service";
 
 import { toast } from "react-toastify";
@@ -185,6 +186,26 @@ export const useDeleteLive = () => {
 
     onError: (err) => {
       toast.error(err?.message || "Unable to delete stream.");
+    },
+  });
+};
+
+export const useUpdateLiveGoal = () => {
+  const qc = useQueryClient();
+
+  return useMutation({
+    mutationFn: updateLiveGoal,
+
+    onSuccess: (_, variables) => {
+      qc.invalidateQueries({ queryKey: ["live-session", variables.id] });
+      qc.invalidateQueries({ queryKey: ["live-sessions"] });
+      qc.invalidateQueries({ queryKey: ["my-live-sessions"] });
+      qc.invalidateQueries({ queryKey: ["public-live"] });
+      toast.success("Goal updated.");
+    },
+
+    onError: (err) => {
+      toast.error(err?.message || "Could not update goal.");
     },
   });
 };

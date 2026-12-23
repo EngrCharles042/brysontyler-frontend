@@ -20,6 +20,7 @@ import TipsFeed from "./components/TipsFeed";
 import ViewersList from "./components/ViewersList";
 import StreamInfo from "./components/StreamInfo";
 import EndStreamModal from "./components/EndStreamModal";
+import TipGoalBar from "@/components/TipGoalBar";
 
 const SOCKET_URL =
   import.meta.env.VITE_SOCKET_URL ||
@@ -201,6 +202,11 @@ attachCamera();
 
       socket.on("tips:new", (tip) => {
         setTips((prev) => [tip, ...prev]);
+        setStream((prev) =>
+          prev
+            ? { ...prev, tips: (prev.tips || 0) + (tip?.quantity || 1) }
+            : prev
+        );
       });
 
       socket.on("viewers:update", (list) => {
@@ -476,6 +482,15 @@ if (enabled) {
                   setShowEndModal(true)
                 }
               />
+
+              {stream?._id && (
+                <TipGoalBar
+                  sessionId={stream._id}
+                  tips={stream.tips || 0}
+                  goal={stream.goal}
+                  canEdit
+                />
+              )}
 
             </div>
 

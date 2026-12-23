@@ -1,4 +1,5 @@
 import "@livekit/components-styles";
+import TipGoalBar from "@/components/TipGoalBar";
 import {
   LiveKitRoom,
   VideoTrack,
@@ -641,6 +642,16 @@ const [showTipModal, setShowTipModal] = useState(false);
           </div>
 
         </div>
+
+        {session?._id && (session?.goal?.amount || 0) > 0 && (
+          <div className="mt-6">
+            <TipGoalBar
+              sessionId={session._id}
+              tips={session.tips || 0}
+              goal={session.goal}
+            />
+          </div>
+        )}
 
       </div>
 {showTipModal && (
