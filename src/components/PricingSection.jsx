@@ -129,19 +129,31 @@ export default function PricingSection() {
         {/* Pricing Cards */}
 
         <div className="grid lg:grid-cols-3 gap-10 items-center">
-          {plans.map((plan, index) => (
+          {plans.map((plan, index) => {
+            const hoverEffect =
+              plan.plan === "VIP"
+                ? {
+                    y: -10,
+                    borderColor: "rgb(250,204,21)",
+                    boxShadow: "0 0 80px rgba(250,204,21,.25)",
+                  }
+                : plan.plan === "ELITE"
+                ? {
+                    y: -10,
+                    borderColor: "rgb(34,197,94)",
+                    boxShadow: "0 0 80px rgba(34,197,94,.25)",
+                  }
+                : {};
+
+            return (
             <motion.div
               key={plan.name}
               initial={{ opacity: 0, y: 80 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.15 }}
-              whileHover={{
-                y: -10,
-                borderColor: "rgb(250,204,21)",
-                boxShadow: "0 0 80px rgba(250,204,21,.25)",
-              }}
-              className={`relative rounded-[36px] overflow-hidden border border-white/10 bg-[#0a0a0a] transition-colors duration-500 hover:bg-gradient-to-b hover:from-yellow-500/10 hover:to-[#0d0d0d] ${
+              whileHover={hoverEffect}
+              className={`relative rounded-[36px] overflow-hidden border border-white/10 bg-[#0a0a0a] ${
                 plan.popular ? "lg:scale-105" : ""
               }`}
             >
@@ -172,8 +184,10 @@ export default function PricingSection() {
                 <button
                   onClick={() => handleSelectPlan(plan.plan)}
                   className={`w-full mt-10 py-5 rounded-2xl font-black transition-all duration-300 ${
-                    plan.popular
+                    plan.plan === "VIP"
                       ? "bg-yellow-400 text-black hover:scale-105"
+                      : plan.plan === "ELITE"
+                      ? "bg-green-500 text-black hover:scale-105"
                       : "bg-white/5 border border-white/10 hover:border-yellow-400"
                   }`}
                 >
@@ -211,7 +225,8 @@ export default function PricingSection() {
                 </div>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Bottom Statistics */}
