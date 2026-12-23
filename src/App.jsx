@@ -14,6 +14,7 @@ import AuthRoute from "@/guards/AuthRoute";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useEffect } from "react";
 import AgeGate from "@/components/AgeGate";
+import InstallPrompt from "@/components/InstallPrompt";
 
 // Public pages
 const HomePage = lazy(() => import("@/pages/home"));
@@ -118,6 +119,7 @@ export default function App() {
   return (
     <>
     <AgeGate />
+    <InstallPrompt />
     <Routes>
       {/* <Route path="/" element={<Landing />} /> */}
       <Route path="/" element={<HomePage />} />
