@@ -11,6 +11,7 @@ import {
 
 import VisibilityBadge from "./VisisbilitBadge";
 import StatusBadge from "./StatusBadge";
+import CommentsSection from "@/components/CommentsSection";
 
 export default function PreviewContentModal({
   open,
@@ -596,6 +597,16 @@ export default function PreviewContentModal({
               </button>
             </div>
           </div>
+
+          {content._id && content.status === "published" && (
+            <div className="px-5 sm:px-8 lg:px-10 pb-10">
+              <CommentsSection
+                contentId={content._id}
+                allowComments={content.allowComments !== false}
+                postCreatorId={content.creatorId}
+              />
+            </div>
+          )}
         </div>
       </div>
     </div>

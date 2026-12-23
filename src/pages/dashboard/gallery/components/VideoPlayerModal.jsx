@@ -11,6 +11,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import CommentsSection from "@/components/CommentsSection";
 
 export default function VideoPlayerModal({
   open,
@@ -699,6 +700,18 @@ export default function VideoPlayerModal({
             </div>
 
           </div>
+
+          {/* COMMENTS */}
+
+          {video._id && (
+            <div className="mt-10">
+              <CommentsSection
+                contentId={video._id}
+                allowComments={video.allowComments !== false}
+                postCreatorId={video.creatorId}
+              />
+            </div>
+          )}
 
         </div>
 
