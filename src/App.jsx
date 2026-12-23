@@ -15,6 +15,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { useEffect } from "react";
 import AgeGate from "@/components/AgeGate";
 import InstallPrompt from "@/components/InstallPrompt";
+import EnablePushPrompt from "@/components/EnablePushPrompt";
 
 // Public pages
 const HomePage = lazy(() => import("@/pages/home"));
@@ -120,6 +121,7 @@ export default function App() {
     <>
     <AgeGate />
     <InstallPrompt />
+    <EnablePushPrompt />
     <Routes>
       {/* <Route path="/" element={<Landing />} /> */}
       <Route path="/" element={<HomePage />} />

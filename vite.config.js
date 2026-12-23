@@ -51,6 +51,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff2}"],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
+        importScripts: ["/push-handler.js"],
         navigateFallback: "/offline.html",
         navigateFallbackDenylist: [/^\/api\//, /^\/auth\//, /^\/admin\//],
         runtimeCaching: [
