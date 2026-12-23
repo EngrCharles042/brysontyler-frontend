@@ -34,6 +34,7 @@ export default function SignupPage() {
   const router = useRouter();
 
   const role = searchParams.get("role") || "fan";
+  const plan = searchParams.get("plan");
 
   const { mutateAsync, isPending } = useSignUp();
 
@@ -62,6 +63,8 @@ export default function SignupPage() {
 
     if (role === "creator") {
       router.push("/CreatorProfilePage");
+    } else if (plan && plan.toUpperCase() !== "FREE") {
+      router.push(`/dashboard/membership?plan=${plan.toUpperCase()}`);
     } else {
       router.push("/dashboard");
     }
@@ -203,7 +206,7 @@ export default function SignupPage() {
       <div className="text-center text-sm text-zinc-400">
         Already have an account?{" "}
         <Link
-          href="/login"
+          href={plan ? `/login?plan=${plan}` : "/login"}
           className="font-bold text-yellow-400 hover:text-yellow-300"
         >
           Login

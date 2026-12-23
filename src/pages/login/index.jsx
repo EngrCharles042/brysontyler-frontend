@@ -3,6 +3,7 @@ import Link from "@/compat/Link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { useRouter, useSearchParams } from "@/compat/navigation";
 
 import {
   Mail,
@@ -24,6 +25,9 @@ const loginSchema = z.object({
 
 export default function LoginPage() {
   const { mutateAsync, isPending } = useSignIn();
+  const { replace } = useRouter();
+  const searchParams = useSearchParams();
+  const plan = searchParams.get("plan");
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -37,13 +41,11 @@ export default function LoginPage() {
 
   const onSubmit = async (data) => {
   try {
-    console.log("Submitting login...");
-
     const result = await mutateAsync(data);
 
-    console.log("RESULT:", result);
-
-    console.log("Finished");
+    if (plan && plan.toUpperCase() !== "FREE" && result?.user?.role === "fan") {
+      replace(`/dashboard/membership?plan=${plan.toUpperCase()}`);
+    }
   } catch (e) {
     console.error("LOGIN FAILED", e);
   }
