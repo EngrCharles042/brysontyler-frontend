@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Check, Crown, Sparkles } from "lucide-react";
 import { useRouter } from "@/compat/navigation";
 import { usePublicStats } from "@/hooks/usePublic";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const formatCount = (n) => {
   if (n == null) return "—";
@@ -13,6 +14,7 @@ const formatCount = (n) => {
 const plans = [
   {
     name: "Fan",
+    plan: "FREE",
     price: "Free",
     popular: false,
     button: "Explore Platform",
@@ -27,6 +29,7 @@ const plans = [
   },
   {
     name: "VIP",
+    plan: "VIP",
     price: "$14.99",
     popular: true,
     button: "Start Free Trial",
@@ -43,6 +46,7 @@ const plans = [
   },
   {
     name: "Elite",
+    plan: "ELITE",
     price: "$29.99",
     popular: false,
     button: "Become Elite",
@@ -63,6 +67,19 @@ export default function PricingSection() {
   const { push } = useRouter();
   const { data: statsRes } = usePublicStats();
   const stats = statsRes?.stats;
+  const user = useAuthStore((state) => state.user);
+
+  const handleSelectPlan = (plan) => {
+    if (!user) {
+      push(`/signup?role=fan&plan=${plan}`);
+      return;
+    }
+    if (plan === "FREE") {
+      push("/dashboard");
+      return;
+    }
+    push(`/dashboard/membership?plan=${plan}`);
+  };
 
   const bottomStats = [
     [formatCount(stats?.totalMembers), "Active Members"],
@@ -154,7 +171,8 @@ export default function PricingSection() {
                   )}
                 </div>
 
-                              <button
+                <button
+                  onClick={() => handleSelectPlan(plan.plan)}
                   className={`w-full mt-10 py-5 rounded-2xl font-black transition-all duration-300 ${
                     plan.popular
                       ? "bg-yellow-400 text-black hover:scale-105"
