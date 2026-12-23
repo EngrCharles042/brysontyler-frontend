@@ -58,8 +58,9 @@ const [copied, setCopied] = useState(false);
 const username =
   user?.name?.replace(/\s+/g, "").toLowerCase();
 
-const profileLink =
-`${window.location.origin}/profile/${username}`;
+const profileLink = username
+  ? `${window.location.origin}/profile/${encodeURIComponent(username)}`
+  : "";
 
 const copyProfileLink = async () => {
   await navigator.clipboard.writeText(profileLink);
