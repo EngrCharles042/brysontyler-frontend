@@ -16,6 +16,8 @@ export default function CreatorAnalyticsPage() {
 
   const analytics = data?.analytics || {};
 
+  const money = (v) => `$${Number(v || 0).toFixed(2)}`;
+
   if (isLoading) {
     return (
       <div className="h-[70vh] flex items-center justify-center text-zinc-500">
@@ -27,7 +29,7 @@ export default function CreatorAnalyticsPage() {
  const cards = [
   {
     title: "Total Earnings",
-    value: `$${analytics.totalEarnings || 0}`,
+    value: money(analytics.totalEarnings),
     icon: DollarSign,
     color: "text-green-400",
     bg: "bg-green-500/10",
@@ -161,22 +163,22 @@ export default function CreatorAnalyticsPage() {
 
     <Row
       title="Today"
-      value={`$${analytics.todayEarnings || 0}`}
+      value={money(analytics.todayEarnings)}
     />
 
     <Row
       title="This Week"
-      value={`$${analytics.weeklyEarnings || 0}`}
+      value={money(analytics.weeklyEarnings)}
     />
 
     <Row
       title="This Month"
-      value={`$${analytics.monthlyEarnings || 0}`}
+      value={money(analytics.monthlyEarnings)}
     />
 
     <Row
       title="Lifetime"
-      value={`$${analytics.totalEarnings || 0}`}
+      value={money(analytics.totalEarnings)}
     />
 
   </div>
@@ -252,12 +254,12 @@ export default function CreatorAnalyticsPage() {
 
   <Highlight
     title="Subscription Revenue"
-    value={`$${analytics.subscriptionRevenue || 0}`}
+    value={money(analytics.subscriptionRevenue)}
   />
 
   <Highlight
     title="Coin Revenue"
-    value={`$${analytics.coinRevenue || 0}`}
+    value={money(analytics.coinRevenue)}
   />
 
 </div>
