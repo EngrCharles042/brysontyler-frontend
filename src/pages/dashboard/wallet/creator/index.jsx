@@ -10,23 +10,26 @@ import {
   Download,
   TrendingUp,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useCreatorPayments } from "@/hooks/useCreator";
-import { useEarningsSummary } from "@/hooks/usePayout";
+import { useEarningsSummary, useMyStatements } from "@/hooks/usePayout";
 import WithdrawalModal from "@/components/modals/WithdrawalModal";
 
 export default function CreatorWalletPage() {
   const navigate = useNavigate();
-  const { data, isLoading } = useCreatorPayments();
-  const { data: summaryData } = useEarningsSummary();
+  const { data: summaryData, isLoading: summaryLoading } = useEarningsSummary();
+  const { data: statementsData, isLoading: statementsLoading } = useMyStatements({
+    limit: 8,
+  });
   const [withdrawOpen, setWithdrawOpen] = useState(false);
 
-  const transactions = data?.payments || [];
   const summary = summaryData?.summary || {};
+  const statements = statementsData?.statements || [];
+  const totalStatements = statementsData?.total || 0;
   const minWithdrawal = summary.minWithdrawal || 20;
+  const isLoading = summaryLoading || statementsLoading;
 
   const handleWithdraw = () => {
     const bal = summary.availableBalance || 0;
@@ -42,17 +45,19 @@ export default function CreatorWalletPage() {
   };
 
   const handleExportReport = () => {
-    if (!transactions.length) {
-      toast.info("No transactions to export yet.");
+    if (!statements.length) {
+      toast.info("No earnings to export yet.");
       return;
     }
 
-    const header = ["Date", "Amount", "Status", "Reference"];
-    const rows = transactions.map((t) => [
-      new Date(t.createdAt).toISOString(),
-      t.amount,
-      t.paymentStatus,
-      t._id,
+    const header = ["Date", "Type", "Amount", "Fee", "Net", "Reference"];
+    const rows = statements.map((s) => [
+      new Date(s.createdAt).toISOString(),
+      s.paymentType,
+      s.amount,
+      s.fee,
+      s.net,
+      s._id,
     ]);
 
     const csv = [header, ...rows]
@@ -75,25 +80,9 @@ export default function CreatorWalletPage() {
     URL.revokeObjectURL(url);
   };
 
-  const availableBalance =
-    summary.availableBalance != null
-      ? summary.availableBalance
-      : transactions
-          .filter((t) => t.paymentStatus === "finished")
-          .reduce((sum, t) => sum + Number(t.amount), 0);
-
-  const pendingBalance = useMemo(() => {
-    return transactions
-      .filter((t) => t.paymentStatus === "pending")
-      .reduce((sum, t) => sum + Number(t.amount), 0);
-  }, [transactions]);
-
-  const totalEarnings = useMemo(() => {
-    return transactions.reduce(
-      (sum, t) => sum + Number(t.amount),
-      0
-    );
-  }, [transactions]);
+  const availableBalance = summary.availableBalance || 0;
+  const pendingBalance = summary.pendingPayout || 0;
+  const totalEarnings = summary.lifetimeEarnings || 0;
 
   if (isLoading) {
     return (
@@ -169,7 +158,7 @@ export default function CreatorWalletPage() {
 
         <Card
           title="Transactions"
-          value={transactions.length}
+          value={totalStatements}
           icon={<Receipt size={22} />}
           color="text-purple-400"
           bg="bg-purple-500/10"
@@ -280,7 +269,10 @@ export default function CreatorWalletPage() {
 
           </div>
 
-          <button className="text-zinc-500 hover:text-white">
+          <button
+            onClick={() => navigate("/dashboard/statements")}
+            className="text-zinc-500 hover:text-white"
+          >
 
             View All
 
@@ -288,7 +280,7 @@ export default function CreatorWalletPage() {
 
         </div>
 
-        {transactions.length === 0 ? (
+        {statements.length === 0 ? (
 
           <div className="py-24 text-center text-zinc-500">
 
@@ -298,10 +290,10 @@ export default function CreatorWalletPage() {
 
         ) : (
 
-          transactions.map((payment) => (
+          statements.map((row) => (
 
             <div
-              key={payment._id}
+              key={row._id}
               className="flex justify-between items-center gap-3 px-5 sm:px-8 py-5 sm:py-6 border-b border-white/5 last:border-none hover:bg-white/[0.02] transition"
             >
 
@@ -309,35 +301,21 @@ export default function CreatorWalletPage() {
 
                 <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center shrink-0">
 
-                  {payment.paymentStatus === "finished" ? (
-
-                    <ArrowDownRight
-                      className="text-green-400"
-                    />
-
-                  ) : (
-
-                    <Clock3
-                      className="text-yellow-400"
-                    />
-
-                  )}
+                  <ArrowDownRight className="text-green-400" />
 
                 </div>
 
                 <div>
 
-                  <h3 className="font-bold">
+                  <h3 className="font-bold capitalize">
 
-                    Subscription Revenue
+                    {row.paymentType} from {row.fan?.label || "anonymous"}
 
                   </h3>
 
                   <p className="text-zinc-500 text-sm">
 
-                    {new Date(
-                      payment.createdAt
-                    ).toLocaleString()}
+                    {new Date(row.createdAt).toLocaleString()}
 
                   </p>
 
@@ -349,18 +327,12 @@ export default function CreatorWalletPage() {
 
                 <h3 className="font-black text-lg">
 
-                  +${payment.amount}
+                  +${Number(row.net || 0).toFixed(2)}
 
                 </h3>
 
-                <p
-                  className={`capitalize text-sm ${
-                    payment.paymentStatus === "finished"
-                      ? "text-green-400"
-                      : "text-yellow-400"
-                  }`}
-                >
-                  {payment.paymentStatus}
+                <p className="text-sm text-green-400">
+                  Net
                 </p>
 
               </div>
