@@ -13,6 +13,7 @@ import ProtectedRoute from "@/guards/ProtectedRoute";
 import AuthRoute from "@/guards/AuthRoute";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useEffect } from "react";
+import AgeGate from "@/components/AgeGate";
 
 // Public pages
 const HomePage = lazy(() => import("@/pages/home"));
@@ -114,6 +115,8 @@ export default function App() {
     console.log("ROUTE CHANGED:", location.pathname);
   }, [location.pathname]);
   return (
+    <>
+    <AgeGate />
     <Routes>
       {/* <Route path="/" element={<Landing />} /> */}
       <Route path="/" element={<HomePage />} />
@@ -249,5 +252,6 @@ export default function App() {
       {/* ---------- Catch-all ---------- */}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </>
   );
 }
