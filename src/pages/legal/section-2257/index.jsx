@@ -33,7 +33,7 @@ export default function Section2257Page() {
         [Insert mailing address]
         <br />
         Email:{" "}
-        <a href="mailto:[insert 2257 email]">[insert 2257 email]</a>
+        <a href="mailto:support@brysontyler.com">support@brysontyler.com</a>
       </p>
 
       <h2>3. Contact for Verification</h2>

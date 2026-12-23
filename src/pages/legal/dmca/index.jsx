@@ -29,7 +29,7 @@ export default function DmcaPage() {
         <li>In-platform report buttons on posts, profiles, and messages</li>
         <li>
           Email to{" "}
-          <a href="mailto:[insert report email]">[insert report email]</a>
+          <a href="mailto:support@brysontyler.com">support@brysontyler.com</a>
         </li>
       </ul>
       <p>
@@ -80,7 +80,7 @@ export default function DmcaPage() {
         <br />
         [Insert Agent Name]
         <br />
-        <a href="mailto:[insert DMCA email]">[Insert Email Address]</a>
+        <a href="mailto:support@brysontyler.com">support@brysontyler.com</a>
         <br />
         [Insert Mailing Address if required]
       </p>

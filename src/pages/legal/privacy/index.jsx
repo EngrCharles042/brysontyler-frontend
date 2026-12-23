@@ -106,7 +106,7 @@ export default function PrivacyPage() {
       <h2>7. Contact &amp; Data Protection Officer</h2>
       <p>
         For privacy requests or questions, contact us at{" "}
-        <a href="mailto:[insert privacy email]">[insert privacy email]</a>.
+        <a href="mailto:support@brysontyler.com">support@brysontyler.com</a>.
         EU users may also contact their local supervisory authority.
       </p>
     </LegalPage>

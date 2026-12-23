@@ -195,7 +195,7 @@ export default function TermsPage() {
       <h2>12. Contact</h2>
       <p>
         For questions about these Terms, contact us at{" "}
-        <a href="mailto:[insert contact email]">[insert contact email]</a>.
+        <a href="mailto:support@brysontyler.com">support@brysontyler.com</a>.
       </p>
 
       <p className="pt-6 italic text-zinc-500">
