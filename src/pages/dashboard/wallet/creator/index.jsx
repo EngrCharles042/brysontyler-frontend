@@ -10,24 +10,35 @@ import {
   Download,
   TrendingUp,
 } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useCreatorPayments } from "@/hooks/useCreator";
+import { useEarningsSummary } from "@/hooks/usePayout";
+import WithdrawalModal from "@/components/modals/WithdrawalModal";
 
 export default function CreatorWalletPage() {
   const navigate = useNavigate();
   const { data, isLoading } = useCreatorPayments();
+  const { data: summaryData } = useEarningsSummary();
+  const [withdrawOpen, setWithdrawOpen] = useState(false);
 
   const transactions = data?.payments || [];
+  const summary = summaryData?.summary || {};
+  const minWithdrawal = summary.minWithdrawal || 20;
 
   const handleWithdraw = () => {
-    toast.info("Withdrawals are coming soon.");
+    const bal = summary.availableBalance || 0;
+    if (bal < minWithdrawal) {
+      toast.info(`You need at least $${minWithdrawal} to withdraw.`);
+      return;
+    }
+    setWithdrawOpen(true);
   };
 
   const handleBankAccount = () => {
-    toast.info("Bank account setup is coming soon.");
+    navigate("/dashboard/payouts");
   };
 
   const handleExportReport = () => {
@@ -64,11 +75,12 @@ export default function CreatorWalletPage() {
     URL.revokeObjectURL(url);
   };
 
-  const availableBalance = useMemo(() => {
-    return transactions
-      .filter((t) => t.paymentStatus === "finished")
-      .reduce((sum, t) => sum + Number(t.amount), 0);
-  }, [transactions]);
+  const availableBalance =
+    summary.availableBalance != null
+      ? summary.availableBalance
+      : transactions
+          .filter((t) => t.paymentStatus === "finished")
+          .reduce((sum, t) => sum + Number(t.amount), 0);
 
   const pendingBalance = useMemo(() => {
     return transactions
@@ -360,6 +372,13 @@ export default function CreatorWalletPage() {
         )}
 
       </div>
+
+      <WithdrawalModal
+        open={withdrawOpen}
+        onClose={() => setWithdrawOpen(false)}
+        availableBalance={availableBalance}
+        minWithdrawal={minWithdrawal}
+      />
 
     </div>
   );
