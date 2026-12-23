@@ -41,7 +41,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-[#050505] border-t border-yellow-500/10">
+    <footer className="relative overflow-hidden bg-[#050505] border-t border-yellow-500/10 pb-20 lg:pb-0">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,204,21,.08),transparent_60%)]" />
 
       <div className="relative max-w-7xl mx-auto px-5 sm:px-6 py-14 sm:py-20 lg:py-24">

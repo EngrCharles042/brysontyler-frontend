@@ -16,6 +16,7 @@ import { useEffect } from "react";
 import AgeGate from "@/components/AgeGate";
 import InstallPrompt from "@/components/InstallPrompt";
 import EnablePushPrompt from "@/components/EnablePushPrompt";
+import BottomNav from "@/components/BottomNav";
 
 // Public pages
 const HomePage = lazy(() => import("@/pages/home"));
@@ -258,6 +259,7 @@ export default function App() {
       {/* ---------- Catch-all ---------- */}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    <BottomNav />
     </>
   );
 }
