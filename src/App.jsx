@@ -68,6 +68,14 @@ const DashBoardSubscriptionsPage = lazy(() => import("@/pages/dashboard/subscrip
 const DashBoardMembershipPage = lazy(() => import("@/pages/dashboard/membership"));
 const DashBoardReferralPage = lazy(() => import("@/pages/dashboard/referral"));
 const DashboardFeedPage = lazy(() => import("@/pages/dashboard/feed"));
+const TermsPage = lazy(() => import("@/pages/legal/terms"));
+const PrivacyPage = lazy(() => import("@/pages/legal/privacy"));
+const DmcaPage = lazy(() => import("@/pages/legal/dmca"));
+const Section2257Page = lazy(() => import("@/pages/legal/section-2257"));
+const CommunityGuidelinesPage = lazy(() => import("@/pages/legal/community-guidelines"));
+const CookiePolicyPage = lazy(() => import("@/pages/legal/cookies"));
+const HelpCenterPage = lazy(() => import("@/pages/help"));
+const ContactPage = lazy(() => import("@/pages/contact"));
 const DashboardMessagesPage = lazy(() => import("@/pages/dashboard/messages"));
 const DashboardSubscribersPage = lazy(() => import("@/pages/dashboard/subscribers"));
 const DashboardHistoryPage = lazy(() => import("@/pages/dashboard/history"));
@@ -133,7 +141,18 @@ export default function App() {
       <Route path="/all-streams" element={<AllStreamsPage />} />
       <Route path="/live/:id" element={<LivePage />} />
       <Route path="/onboarding" element={<OnboardingPage />} />
-<Route path="/profile/:username" element={<PublicProfilePage />} />      {/* ---------- Auth group (AuthLayout) ---------- */}
+<Route path="/profile/:username" element={<PublicProfilePage />} />
+
+      <Route path="/terms" element={<TermsPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/dmca" element={<DmcaPage />} />
+      <Route path="/2257" element={<Section2257Page />} />
+      <Route path="/community-guidelines" element={<CommunityGuidelinesPage />} />
+      <Route path="/cookies" element={<CookiePolicyPage />} />
+      <Route path="/help" element={<HelpCenterPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+
+      {/* ---------- Auth group (AuthLayout) ---------- */}
       <Route element={<AuthLayout />}>
         {/* Redirect to / if already signed in */}
         <Route element={<AuthRoute />}>

@@ -8,34 +8,36 @@ import {
   FaCcPaypal,
 } from "react-icons/fa6";
 import { FaLock } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   const footerLinks = [
     {
       title: "Platform",
       links: [
-        "Discover Creators",
-        "Live Streams",
-        "Membership",
-        "Become a Creator",
+        { label: "Discover Creators", href: "/creators" },
+        { label: "Live Streams", href: "/all-streams" },
+        { label: "Membership", href: "/dashboard/membership" },
+        { label: "Become a Creator", href: "/signup?role=creator" },
       ],
     },
     {
       title: "Support",
       links: [
-        "Help Center",
-        "Contact",
-        "Billing",
-        "Report Abuse",
+        { label: "Help Center", href: "/help" },
+        { label: "Contact", href: "/contact" },
+        { label: "Report Abuse", href: "/dmca" },
+        { label: "Community Guidelines", href: "/community-guidelines" },
       ],
     },
     {
       title: "Legal",
       links: [
-        "Terms of Service",
-        "Privacy Policy",
-        "2257 Compliance",
-        "Cookie Policy",
+        { label: "Terms of Service", href: "/terms" },
+        { label: "Privacy Policy", href: "/privacy" },
+        { label: "2257 Compliance", href: "/2257" },
+        { label: "DMCA", href: "/dmca" },
+        { label: "Cookie Policy", href: "/cookies" },
       ],
     },
   ];
@@ -113,13 +115,13 @@ export default function Footer() {
 
               <ul className="space-y-5">
                 {section.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
+                  <li key={link.label}>
+                    <Link
+                      to={link.href}
                       className="text-zinc-500 hover:text-yellow-300 transition-all"
                     >
-                      {link}
-                    </a>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>

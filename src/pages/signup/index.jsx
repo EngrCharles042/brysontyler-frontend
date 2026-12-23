@@ -57,6 +57,8 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] =
     useState(false);
 
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -189,9 +191,30 @@ export default function SignupPage() {
           </button>
         </div>
 
+        <label className="flex items-start gap-3 text-xs text-zinc-400">
+          <input
+            type="checkbox"
+            checked={agreedToTerms}
+            onChange={(e) => setAgreedToTerms(e.target.checked)}
+            className="mt-0.5 h-4 w-4 rounded border-white/20 bg-black accent-yellow-500"
+          />
+          <span>
+            I confirm I am at least 18 years old and agree to the{" "}
+            <Link to="/terms" className="text-yellow-400 hover:underline">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link to="/privacy" className="text-yellow-400 hover:underline">
+              Privacy Policy
+            </Link>
+            .
+          </span>
+        </label>
+
         <Button
           type="submit"
           isLoading={isPending}
+          disabled={!agreedToTerms}
           className="h-14 w-full text-lg"
         >
           {isPending
