@@ -18,6 +18,7 @@ import AgeGate from "@/components/AgeGate";
 // Public pages
 const HomePage = lazy(() => import("@/pages/home"));
 const CreatorsPage = lazy(() => import("@/pages/creators"));
+const SearchPage = lazy(() => import("@/pages/search"));
 const AllStreamsPage = lazy(() => import("@/pages/all-streams"));
 const LivePage = lazy(() => import("@/pages/live"));
 const OnboardingPage = lazy(() => import("@/pages/onboarding"));
@@ -121,6 +122,7 @@ export default function App() {
       {/* <Route path="/" element={<Landing />} /> */}
       <Route path="/" element={<HomePage />} />
       <Route path="/creators" element={<CreatorsPage />} />
+      <Route path="/search" element={<SearchPage />} />
       <Route path="/all-streams" element={<AllStreamsPage />} />
       <Route path="/live/:id" element={<LivePage />} />
       <Route path="/onboarding" element={<OnboardingPage />} />

@@ -11,3 +11,15 @@ export const getPublicCreators = (limit = 12) =>
 
 export const getPublicLive = () =>
   httpGet("/public/live");
+
+export const getPublicSearch = ({ q = "", category, mediaType, limit = 24 } = {}) => {
+  const params = new URLSearchParams();
+  if (q) params.set("q", q);
+  if (category && category !== "All") params.set("category", category);
+  if (mediaType && mediaType !== "all") params.set("mediaType", mediaType);
+  params.set("limit", String(limit));
+  return httpGet(`/public/search?${params.toString()}`);
+};
+
+export const getPublicCategories = () =>
+  httpGet("/public/categories");

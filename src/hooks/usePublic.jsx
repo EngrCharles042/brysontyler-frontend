@@ -29,3 +29,18 @@ export const usePublicLive = () =>
     queryFn: publicService.getPublicLive,
     refetchInterval: 60 * 1000,
   });
+
+export const usePublicSearch = (params) =>
+  useQuery({
+    queryKey: ["public-search", params],
+    queryFn: () => publicService.getPublicSearch(params),
+    keepPreviousData: true,
+    staleTime: 60 * 1000,
+  });
+
+export const usePublicCategories = () =>
+  useQuery({
+    queryKey: ["public-categories"],
+    queryFn: publicService.getPublicCategories,
+    staleTime: 10 * 60 * 1000,
+  });

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Search } from "lucide-react";
 
 import AuthModal from "./modals/AuthModal";
 import { useAuthStore } from "../store/useAuthStore";
@@ -157,6 +157,14 @@ export default function Navbar() {
 
           <div className="hidden lg:flex items-center gap-4">
 
+            <button
+              onClick={() => navigate("/search")}
+              aria-label="Search"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-zinc-300 hover:bg-zinc-900 hover:text-yellow-400 transition-all"
+            >
+              <Search size={18} />
+            </button>
+
             {isInitializing ? (
               <AnimatedPulseLoader className="w-32 h-10 rounded-full" />
             ) : (
@@ -167,8 +175,17 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
 
+          <div className="lg:hidden flex items-center gap-1">
+            <button
+              onClick={() => navigate("/search")}
+              aria-label="Search"
+              className="p-2 text-zinc-300 hover:text-yellow-400 transition-all"
+            >
+              <Search size={22} />
+            </button>
+
           <button
-            className="lg:hidden p-2 text-white"
+            className="p-2 text-white"
             onClick={() =>
               setIsMenuOpen(!isMenuOpen)
             }
@@ -179,6 +196,7 @@ export default function Navbar() {
               <Menu size={24} />
             )}
           </button>
+          </div>
 
         </div>
 
