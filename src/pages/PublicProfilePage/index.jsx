@@ -8,6 +8,8 @@ import {
 } from "lucide-react";
 
 import { usePublicProfile } from "@/hooks/usePublic";
+import FollowButton from "@/components/FollowButton";
+import { useFollowerCount } from "@/hooks/useFollow";
 
 export default function PublicProfilePage() {
 const { username } = useParams(); 
@@ -38,6 +40,7 @@ const { username } = useParams();
 
   const profile = data.profile;
   const videos = data.videos || [];
+  const initialFollowerCount = data?.stats?.followerCount;
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -94,17 +97,28 @@ const { username } = useParams();
             </p>
 
             {profile.role === "creator" && (
-              <div className="mt-6 flex gap-6 text-sm text-zinc-400">
+              <>
+                <div className="mt-6 flex flex-wrap gap-6 text-sm text-zinc-400">
 
-                <span>
-                  💰 ${profile.subscriptionPrice}/month
-                </span>
+                  <span>
+                    💰 ${profile.subscriptionPrice}/month
+                  </span>
 
-                <span>
-                  🎬 {videos.length} Videos
-                </span>
+                  <span>
+                    🎬 {videos.length} Videos
+                  </span>
 
-              </div>
+                  <ProfileFollowerPill
+                    creatorId={profile._id}
+                    initial={initialFollowerCount}
+                  />
+
+                </div>
+
+                <div className="mt-6">
+                  <FollowButton creatorId={profile._id} size="lg" />
+                </div>
+              </>
             )}
 
           </div>
@@ -219,4 +233,16 @@ const { username } = useParams();
 
     </div>
   );
+}
+
+function ProfileFollowerPill({ creatorId, initial }) {
+  const { data } = useFollowerCount(creatorId);
+  const count = data?.count ?? initial ?? 0;
+  const formatted =
+    count >= 1_000_000
+      ? `${(count / 1_000_000).toFixed(1)}M`
+      : count >= 1_000
+      ? `${(count / 1_000).toFixed(1)}k`
+      : `${count}`;
+  return <span>❤️ {formatted} Followers</span>;
 }

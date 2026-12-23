@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Video,
 } from "lucide-react";
+import FollowButton from "./FollowButton";
 
 const formatCount = (n) => {
   if (n == null) return "0";
@@ -16,6 +17,7 @@ const formatCount = (n) => {
 };
 
 export default function CreatorCard({
+  _id,
   name,
   stageName,
   bio,
@@ -151,15 +153,11 @@ export default function CreatorCard({
         </p>
 
         <div className="grid grid-cols-2 gap-3 pt-2">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onSubscribe?.();
-            }}
-            className="rounded-2xl py-4 bg-gradient-to-r from-yellow-400 via-yellow-500 to-amber-500 text-black font-black transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_35px_rgba(250,204,21,.45)]"
-          >
-            Subscribe
-          </button>
+          <FollowButton
+            creatorId={_id}
+            size="lg"
+            className="w-full !rounded-2xl !py-4 !text-sm !tracking-wider"
+          />
 
           <button
             onClick={(e) => {
