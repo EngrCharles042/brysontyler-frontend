@@ -17,6 +17,7 @@ import {
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import { useSignUp } from "@/hooks/useAuth";
+import { useReferrerPreview } from "@/hooks/useReferral";
 
 import { useEffect } from "react";
 
@@ -35,6 +36,15 @@ export default function SignupPage() {
 
   const role = searchParams.get("role") || "fan";
   const plan = searchParams.get("plan");
+  const ref = searchParams.get("ref");
+
+  useEffect(() => {
+    if (ref) {
+      try {
+        localStorage.setItem("brysontyler_ref", ref);
+      } catch (_) {}
+    }
+  }, [ref]);
 
   const { mutateAsync, isPending } = useSignUp();
 
@@ -59,7 +69,16 @@ export default function SignupPage() {
   });
 
   const onSubmit = async (data) => {
-    await mutateAsync(data);
+    let refCode = ref;
+    if (!refCode) {
+      try {
+        refCode = localStorage.getItem("brysontyler_ref") || null;
+      } catch (_) {}
+    }
+    await mutateAsync({ ...data, ref: refCode || undefined });
+    try {
+      localStorage.removeItem("brysontyler_ref");
+    } catch (_) {}
 
     if (role === "creator") {
       router.push("/CreatorProfilePage");
@@ -72,6 +91,7 @@ export default function SignupPage() {
 
   return (
     <div className="space-y-8">
+      {ref && <ReferralBadge code={ref} />}
       <div className="text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-yellow-500/20 bg-yellow-500/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-yellow-300">
           {role === "creator" ? (
@@ -211,6 +231,33 @@ export default function SignupPage() {
         >
           Login
         </Link>
+      </div>
+    </div>
+  );
+}
+
+function ReferralBadge({ code }) {
+  const { data } = useReferrerPreview(code);
+  if (!data?.valid) return null;
+  const name = data.referrer?.name || "A creator";
+  return (
+    <div className="flex items-center gap-3 rounded-2xl border border-yellow-500/30 bg-yellow-500/5 px-4 py-3">
+      {data.referrer?.profileImage ? (
+        <img
+          src={data.referrer.profileImage}
+          alt=""
+          className="h-9 w-9 rounded-full object-cover border border-yellow-500/40"
+        />
+      ) : (
+        <div className="h-9 w-9 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-300 font-black">
+          {name.charAt(0).toUpperCase()}
+        </div>
+      )}
+      <div className="text-sm leading-tight">
+        <p className="font-bold">You were invited by {name}</p>
+        <p className="text-xs text-yellow-200/80">
+          Finish signing up to join them on Bryson Tyler.
+        </p>
       </div>
     </div>
   );
