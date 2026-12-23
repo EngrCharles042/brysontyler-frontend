@@ -5,7 +5,7 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import {
   useMembership,
@@ -14,14 +14,18 @@ import {
   useCreateMembership,
 } from "@/hooks/usePayment";
 import { useAuthStore } from "@/store/useAuthStore";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { motion } from "framer-motion";
 import PaymentMethodModal from "@/components/modals/PaymentMethodModal";
 export default function FanMembershipPage() {
  const user = useAuthStore((state) => state.user);
 const navigate = useNavigate();
+const [searchParams, setSearchParams] = useSearchParams();
 const [loadingPlan, setLoadingPlan] = useState(null);
+const vipRef = useRef(null);
+const eliteRef = useRef(null);
+const highlightPlan = searchParams.get("plan")?.toUpperCase();
 
 const [showPaymentModal, setShowPaymentModal] =
     useState(false);
@@ -55,6 +59,23 @@ const status =
 
 const expiry =
     membership?.endDate;
+
+useEffect(() => {
+    if (!highlightPlan) return;
+    const target =
+        highlightPlan === "VIP" ? vipRef.current :
+        highlightPlan === "ELITE" ? eliteRef.current : null;
+    if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    const timer = setTimeout(() => {
+        const next = new URLSearchParams(searchParams);
+        next.delete("plan");
+        setSearchParams(next, { replace: true });
+    }, 2500);
+    return () => clearTimeout(timer);
+}, [highlightPlan]);
+
 const handleMembership = (plan) => {
     setSelectedPlan(plan);
     setShowPaymentModal(true);
@@ -247,6 +268,7 @@ if (isLoading) {
         {/* VIP */}
 
         <motion.div
+          ref={vipRef}
           whileHover={
             currentPlan === "VIP"
               ? undefined
@@ -257,7 +279,11 @@ if (isLoading) {
                 }
           }
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="rounded-[32px] border border-white/5 bg-zinc-900 p-8"
+          className={`rounded-[32px] border bg-zinc-900 p-8 transition-all ${
+            highlightPlan === "VIP"
+              ? "border-yellow-400 shadow-[0_0_60px_rgba(234,179,8,0.35)] ring-2 ring-yellow-400/50"
+              : "border-white/5"
+          }`}
         >
 
           <div className="flex justify-between">
@@ -331,6 +357,7 @@ disabled={loadingPlan !== null || currentPlan === "VIP"}
         {/* ELITE */}
 
         <motion.div
+          ref={eliteRef}
           whileHover={
             currentPlan === "ELITE"
               ? undefined
@@ -341,7 +368,11 @@ disabled={loadingPlan !== null || currentPlan === "VIP"}
                 }
           }
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="rounded-[32px] border border-white/5 bg-zinc-900 p-8"
+          className={`rounded-[32px] border bg-zinc-900 p-8 transition-all ${
+            highlightPlan === "ELITE"
+              ? "border-yellow-400 shadow-[0_0_60px_rgba(234,179,8,0.35)] ring-2 ring-yellow-400/50"
+              : "border-white/5"
+          }`}
         >
 
           <h2 className="text-3xl font-black">
