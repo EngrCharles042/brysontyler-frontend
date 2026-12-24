@@ -93,7 +93,11 @@ export default function FansPage() {
 
       if (planFilter === "all") return true;
       if (planFilter === "active")
-        return !fan.isSuspended && fan.membership?.status === "active";
+        return (
+          !fan.isSuspended &&
+          fan.membership?.status === "active" &&
+          (fan.membership?.plan || "FREE") !== "FREE"
+        );
       if (planFilter === "suspended") return !!fan.isSuspended;
       return (fan.membership?.plan || "FREE") === planFilter;
     });
@@ -103,7 +107,10 @@ export default function FansPage() {
     (f) => (f.membership?.plan || "FREE") !== "FREE"
   );
   const activeFans = fans.filter(
-    (f) => !f.isSuspended && f.membership?.status === "active"
+    (f) =>
+      !f.isSuspended &&
+      f.membership?.status === "active" &&
+      (f.membership?.plan || "FREE") !== "FREE"
   );
   const totalRevenue = fans.reduce(
     (sum, f) => sum + Number(f.totalSpent || 0),
