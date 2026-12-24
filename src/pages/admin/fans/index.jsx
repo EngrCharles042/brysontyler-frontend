@@ -212,7 +212,7 @@ export default function FansPage() {
           />
           <StatCard
             icon={DollarSign}
-            title="Revenue"
+            title="Fan Spend"
             value={formatMoney(totalRevenue)}
             color="green"
           />
