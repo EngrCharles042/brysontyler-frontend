@@ -105,7 +105,7 @@ export default function CreatorPayoutsPage() {
         </button>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         <Card
           title="Available"
           value={money(availableBalance)}
@@ -255,11 +255,13 @@ function Card({ title, value, icon, color, bg }) {
       className="group rounded-3xl border border-white/5 bg-zinc-900 p-7"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="text-xs font-bold uppercase tracking-widest text-zinc-500 transition-colors group-hover:text-yellow-400">
             {title}
           </p>
-          <h2 className="mt-4 text-3xl font-black text-white">{value}</h2>
+          <h2 className="mt-4 break-words text-2xl font-black text-white xl:text-3xl">
+            {value}
+          </h2>
         </div>
         <div
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${bg} ${color}`}
