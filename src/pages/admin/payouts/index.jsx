@@ -15,6 +15,7 @@ import {
   useAdminPayoutStats,
   useApproveAdminPayout,
   useDeclineAdminPayout,
+  useCompleteAdminPayout,
 } from "@/hooks/useAdmin";
 
 const HOVER = {
@@ -54,12 +55,15 @@ export default function AdminPayoutsPage() {
   const [selectedPayout, setSelectedPayout] = useState(null);
   const [declineTarget, setDeclineTarget] = useState(null);
   const [declineReason, setDeclineReason] = useState("");
+  const [payTarget, setPayTarget] = useState(null);
+  const [payTxId, setPayTxId] = useState("");
 
   const { data, isLoading } = useAdminPayouts();
   const { data: statsData } = useAdminPayoutStats();
 
   const approveMutation = useApproveAdminPayout();
   const declineMutation = useDeclineAdminPayout();
+  const completeMutation = useCompleteAdminPayout();
 
   const payouts = data?.payouts || [];
   const stats = statsData?.stats || {};
@@ -114,6 +118,27 @@ export default function AdminPayoutsPage() {
           setDeclineTarget(null);
           setDeclineReason("");
           if (selectedPayout?._id === declineTarget._id) {
+            setSelectedPayout(null);
+          }
+        },
+      }
+    );
+  };
+
+  const handleOpenPay = (payout) => {
+    setPayTxId("");
+    setPayTarget(payout);
+  };
+
+  const handleConfirmPay = () => {
+    if (!payTarget?._id) return;
+    completeMutation.mutate(
+      { id: payTarget._id, transactionId: payTxId.trim() },
+      {
+        onSuccess: () => {
+          setPayTarget(null);
+          setPayTxId("");
+          if (selectedPayout?._id === payTarget._id) {
             setSelectedPayout(null);
           }
         },
@@ -483,6 +508,18 @@ export default function AdminPayoutsPage() {
                   </button>
                 </div>
               )}
+
+              {["approved", "processing"].includes(selectedPayout.status) && (
+                <div className="flex flex-wrap gap-4 pt-2">
+                  <button
+                    onClick={() => handleOpenPay(selectedPayout)}
+                    className="rounded-2xl bg-emerald-500 px-6 py-4 text-black font-black flex items-center gap-2 hover:bg-emerald-400 transition-colors"
+                  >
+                    <CheckCircle2 size={18} />
+                    Mark as Paid
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -540,6 +577,66 @@ export default function AdminPayoutsPage() {
                 {declineMutation.isPending
                   ? "Declining..."
                   : "Decline Payout"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mark-as-Paid Modal */}
+      {payTarget && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-6">
+          <div className="w-full max-w-lg rounded-3xl border border-emerald-500/30 bg-[#0b0b0b] p-8">
+            <div className="flex items-center gap-3">
+              <div className="rounded-xl bg-emerald-500/10 text-emerald-400 p-3">
+                <CheckCircle2 size={22} />
+              </div>
+              <h2 className="text-2xl font-black">Mark as Paid</h2>
+            </div>
+
+            <p className="mt-5 text-zinc-400">
+              Marking this payout of{" "}
+              <span className="text-white font-bold">
+                {formatMoney(payTarget.amount, payTarget.currency)}
+              </span>{" "}
+              to{" "}
+              <span className="text-white font-bold">
+                {payTarget.creatorId?.name}
+              </span>{" "}
+              as paid. Do this once the transfer has been sent from your bank
+              or payment provider.
+            </p>
+
+            <p className="mt-6 text-sm text-zinc-500">
+              Transaction ID (optional)
+            </p>
+
+            <input
+              value={payTxId}
+              onChange={(e) => setPayTxId(e.target.value)}
+              placeholder="e.g. BT-39218821"
+              className="mt-2 w-full rounded-2xl border border-white/10 bg-black/30 p-4 outline-none focus:border-emerald-500"
+            />
+
+            <div className="flex justify-end gap-4 mt-6">
+              <button
+                onClick={() => {
+                  setPayTarget(null);
+                  setPayTxId("");
+                }}
+                className="rounded-2xl border border-white/10 px-6 py-3 hover:border-white/30 transition-colors"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={handleConfirmPay}
+                disabled={completeMutation.isPending}
+                className="rounded-2xl bg-emerald-500 px-6 py-3 font-black text-black disabled:opacity-40 hover:bg-emerald-400 transition-colors"
+              >
+                {completeMutation.isPending
+                  ? "Marking..."
+                  : "Mark as Paid"}
               </button>
             </div>
           </div>

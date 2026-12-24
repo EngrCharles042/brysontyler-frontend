@@ -24,7 +24,9 @@ import {
   getAdminPayouts,
   getAdminPayoutStats,
   approveAdminPayout,
-  declineAdminPayout,    getAdminReports, manualUpgradeMembership,
+  declineAdminPayout,
+  completeAdminPayout,
+  getAdminReports, manualUpgradeMembership,
 getBankTransferPayments,
 approveBankTransferPayment,
 rejectBankTransferPayment,
@@ -481,6 +483,26 @@ export function useDeclineAdminPayout() {
 
       toast.success(
         "Payout declined."
+      );
+    },
+  });
+}
+
+export function useCompleteAdminPayout() {
+  const qc = useQueryClient();
+
+  return useMutation({
+    mutationFn: completeAdminPayout,
+
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin-payouts"] });
+      qc.invalidateQueries({ queryKey: ["admin-payout-stats"] });
+      toast.success("Payout marked as paid.");
+    },
+
+    onError: (err) => {
+      toast.error(
+        err?.response?.data?.error || "Failed to mark payout as paid."
       );
     },
   });
