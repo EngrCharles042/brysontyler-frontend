@@ -117,7 +117,7 @@ export default function CreatorWalletPage() {
 
         <button
           onClick={handleWithdraw}
-          className="px-7 py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center gap-2 transition"
+          className="w-full sm:w-auto sm:self-end justify-center px-7 py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center gap-2 transition"
         >
 
           <ArrowUpRight size={18} />
