@@ -49,24 +49,32 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff2}"],
+        globPatterns: ["**/*.{js,css,ico,png,svg,jpg,jpeg,webp,woff2}"],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         importScripts: ["/push-handler.js"],
         clientsClaim: true,
         skipWaiting: true,
         cleanupOutdatedCaches: true,
-        navigateFallback: "/index.html",
-        navigateFallbackDenylist: [
-          /^\/api\//,
-          /^\/auth\//,
-          /^\/admin\//,
-          /^\/public\//,
-          /^\/sitemap\.xml$/,
-          /^\/robots\.txt$/,
-          /^\/profile\//,
-        ],
+        navigationPreload: true,
+        navigateFallback: null,
         offlineGoogleAnalytics: false,
         runtimeCaching: [
+          {
+            // iOS Safari hangs onto service workers aggressively. Cache
+            // index.html / navigations network-first so a new deploy is
+            // picked up on the next request instead of serving a stale
+            // HTML that references deleted hashed assets.
+            urlPattern: ({ request }) => request.mode === "navigate",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "html-pages",
+              networkTimeoutSeconds: 5,
+              expiration: {
+                maxEntries: 20,
+                maxAgeSeconds: 60 * 60 * 24,
+              },
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/,
             handler: "CacheFirst",
