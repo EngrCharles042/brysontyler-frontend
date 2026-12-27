@@ -3,20 +3,26 @@ import { useEffect, useState } from "react";
 
 const ALL_PROVIDERS = [
   {
+    key: "wallet",
+    title: "Wallet Balance",
+    description: "Pay instantly from your in-app wallet",
+  },
+  {
     key: "chain2pay",
     title: "Crypto",
     description: "BTC • ETH • USDT and more",
   },
-  {
-    key: "paxum",
-    title: "Credit / Debit Card",
-    description: "Secure card payment via Paxum",
-  },
-  {
-    key: "bank_transfer",
-    title: "Bank Transfer",
-    description: "Manual transfer & upload receipt",
-  },
+  // Temporarily disabled — uncomment to re-enable card and bank payments.
+  // {
+  //   key: "paxum",
+  //   title: "Credit / Debit Card",
+  //   description: "Secure card payment via Paxum",
+  // },
+  // {
+  //   key: "bank_transfer",
+  //   title: "Bank Transfer",
+  //   description: "Manual transfer & upload receipt",
+  // },
 ];
 
 export default function PaymentMethodModal({

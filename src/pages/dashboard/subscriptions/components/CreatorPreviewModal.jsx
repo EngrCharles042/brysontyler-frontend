@@ -83,18 +83,29 @@ export default function CreatorPreviewModal({
 
       setShowPaymentModal(false);
 
-      if (provider === "chain2pay" && res.payment.invoiceUrl) {
-        window.location.href = res.payment.invoiceUrl;
+      if (provider === "wallet") {
+        toast.success("Subscribed! Wallet charged.");
+        onClose?.();
         return;
       }
 
-      if (provider === "paxum") {
-        navigate(`/dashboard/payment/card/${res.payment._id}`);
-      } else if (provider === "bank_transfer") {
-        navigate(`/dashboard/payment/bank/${res.payment._id}`);
-      } else {
-        navigate(`/dashboard/payment/${res.payment._id}`);
+      if (provider === "chain2pay") {
+        const checkoutUrl =
+          res.payment?.invoiceUrl || res.checkout?.checkout_url;
+        if (checkoutUrl) {
+          window.location.href = checkoutUrl;
+          return;
+        }
       }
+
+      // Temporarily disabled — uncomment when Paxum/Bank Transfer are re-enabled.
+      // if (provider === "paxum") {
+      //   navigate(`/dashboard/payment/card/${res.payment._id}`);
+      // } else if (provider === "bank_transfer") {
+      //   navigate(`/dashboard/payment/bank/${res.payment._id}`);
+      // } else {
+      //   navigate(`/dashboard/payment/${res.payment._id}`);
+      // }
     } catch (err) {
       console.error(err);
       toast.error(err.message || "Payment failed. Please try again.");
