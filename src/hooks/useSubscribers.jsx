@@ -1,31 +1,15 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import api from "@/lib/api";
 import {  useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "../store/useAuthStore";
-   import { httpPut } from "@/lib/http"; // wherever this file lives
+import { httpGet, httpPut } from "@/lib/http";
 import { toast } from "react-toastify";
 
 
-   
+
 export const useCreatorSubscribers = () => {
   return useQuery({
     queryKey: ["creator-subscribers"],
-    queryFn: async () => {
-      const res = await fetch(
-        "http://localhost:5000/subscriptions/creator/subscribers",
-        {
-          headers: {
-            Authorization: localStorage.getItem("token"),
-          },
-        }
-      );
-
-      const data = await res.json();
-
-      console.log(data);
-
-      return data;
-    },
+    queryFn: () => httpGet("/subscriptions/creator/subscribers"),
   });
 };
 
