@@ -210,8 +210,10 @@ export default function DashboardLayout() {
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Mobile top bar */}
-        <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-[#050505]/90 backdrop-blur border-b border-white/5 px-4 py-3">
+        {/* Mobile top bar — fixed so it never scrolls away.
+            Using fixed instead of sticky because iOS Safari's viewport
+            quirks can let sticky elements scroll off with the body. */}
+        <header className="lg:hidden fixed top-0 inset-x-0 z-30 flex items-center justify-between bg-[#050505]/90 backdrop-blur border-b border-white/5 px-4 py-3">
           <button
             onClick={() => setMobileOpen(true)}
             className="p-2 -ml-2 text-zinc-300 hover:text-white"
@@ -225,7 +227,7 @@ export default function DashboardLayout() {
           <div className="w-8" />
         </header>
 
-        <main className="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 lg:p-12">
+        <main className="flex-1 min-w-0 overflow-y-auto p-4 pt-20 sm:p-6 sm:pt-20 lg:p-12">
           <AnimatedOutlet />
         </main>
       </div>
