@@ -196,7 +196,7 @@ className="absolute top-3 right-3 sm:top-6 sm:right-6 bg-black/70 backdrop-blur 
 
 <Button
     disabled={saving}
-    className="w-full sm:w-auto bg-yellow-500 text-black px-8 disabled:opacity-60"
+    className="w-full sm:w-auto sm:self-end bg-yellow-500 text-black px-8 disabled:opacity-60"
     onClick={handleSave}>
     {saving ? "Saving..." : "Save Changes"}
 </Button>
