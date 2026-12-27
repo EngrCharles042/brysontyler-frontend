@@ -224,7 +224,7 @@ const recentActivity = [
   </div>
 
   {/* Right Side */}
-  <div className="grid w-full grid-cols-2 gap-3 sm:gap-5 xl:max-w-md">
+  <div className="grid w-full grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5 xl:max-w-md">
 
     <motion.div
       whileHover={{
