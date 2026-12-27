@@ -219,7 +219,7 @@ export default function ContentPage() {
             className="
               w-full
               sm:w-auto
-              sm:self-start
+              sm:self-end
               justify-center
               bg-yellow-500
               hover:bg-yellow-400
