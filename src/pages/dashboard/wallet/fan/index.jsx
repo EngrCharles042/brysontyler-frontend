@@ -19,6 +19,12 @@ import { useWallet  } from "@/hooks/useWallet";
 
 import AddFundsModal from "./components/AddFundsModal";
 import PaymentMethodModal from "@/components/modals/PaymentMethodModal";
+import FanWithdrawalModal from "@/components/modals/FanWithdrawalModal";
+import {
+  useFanWithdrawalSummary,
+  useMyFanWithdrawals,
+  useCancelFanWithdrawal,
+} from "@/hooks/useFanWithdrawal";
 
 const STATUS_BADGES = {
   waiting: { label: "Waiting", className: "bg-amber-500/10 text-amber-400" },
@@ -35,6 +41,12 @@ export default function FanWalletPage() {
  const navigate = useNavigate();
 const [showModal, setShowModal] =
   useState(false);
+const [showWithdrawModal, setShowWithdrawModal] = useState(false);
+const { data: withdrawalSummaryData } = useFanWithdrawalSummary();
+const { data: fanWithdrawalsData } = useMyFanWithdrawals();
+const cancelWithdrawal = useCancelFanWithdrawal();
+const withdrawalSummary = withdrawalSummaryData?.summary || {};
+const fanWithdrawals = fanWithdrawalsData?.payouts || [];
 const user = useAuthStore((state) => state.user);
 const [showPaymentModal, setShowPaymentModal] = useState(false);
 const [isCreatingPayment, setIsCreatingPayment] = useState(false);
@@ -195,13 +207,24 @@ const handleContinuePayment = async (provider) => {
 
         </div>
 
-        <button
-  onClick={() => setShowModal(true)}
-  className="px-6 py-3 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black transition flex items-center gap-2"
->
-  <Plus size={18} />
-  Add Funds
-</button>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <button
+            onClick={() => setShowWithdrawModal(true)}
+            disabled={(withdrawalSummary.walletBalance || 0) < (withdrawalSummary.minWithdrawal || 10)}
+            className="px-6 py-3 rounded-2xl border border-white/10 hover:border-white/30 text-white font-black transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <ArrowUpRight size={18} />
+            Withdraw
+          </button>
+
+          <button
+            onClick={() => setShowModal(true)}
+            className="px-6 py-3 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black transition flex items-center gap-2"
+          >
+            <Plus size={18} />
+            Add Funds
+          </button>
+        </div>
 
       </div>
 
@@ -493,6 +516,79 @@ ${wallet?.balance?.toFixed(2) || "0.00"}
 </div>
 
 
+      {/* Withdrawal history */}
+
+      {fanWithdrawals.length > 0 && (
+        <div className="bg-zinc-900 rounded-3xl border border-white/5 overflow-hidden">
+
+          <div className="flex items-center gap-3 px-8 py-6 border-b border-white/5">
+
+            <ArrowUpRight className="text-yellow-400" />
+
+            <h2 className="text-xl font-black">
+              Withdrawals
+            </h2>
+
+          </div>
+
+          <div className="divide-y divide-white/5">
+            {fanWithdrawals.map((w) => {
+              const badge = STATUS_BADGES[w.status] || { label: w.status, className: "bg-white/5 text-zinc-300" };
+              return (
+                <div
+                  key={w._id}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-8 py-5"
+                >
+                  <div>
+                    <p className="font-bold">
+                      ${Number(w.amount).toFixed(2)}{" "}
+                      <span className="text-xs font-normal text-zinc-500">
+                        via {w.method?.replace("_", " ")}
+                      </span>
+                    </p>
+                    <p className="text-xs text-zinc-500 mt-1">
+                      {new Date(w.createdAt).toLocaleString()}
+                    </p>
+                    {w.rejectionReason && (
+                      <p className="text-xs text-red-400 mt-1">
+                        Declined: {w.rejectionReason}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${badge.className}`}
+                    >
+                      {badge.label || w.status}
+                    </span>
+                    {w.status === "pending" && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await cancelWithdrawal.mutateAsync(w._id);
+                            toast.success("Withdrawal cancelled. Funds returned.");
+                          } catch (err) {
+                            toast.error(
+                              err?.response?.data?.error ||
+                                "Couldn't cancel request."
+                            );
+                          }
+                        }}
+                        disabled={cancelWithdrawal.isPending}
+                        className="text-xs font-bold text-red-400 hover:text-red-300 disabled:opacity-50"
+                      >
+                        Cancel
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Transactions */}
 
       <div className="bg-zinc-900 rounded-3xl border border-white/5 overflow-hidden">
@@ -612,6 +708,12 @@ tx.paymentType==="subscription" &&
   onClose={() => setShowPaymentModal(false)}
   onConfirm={handleContinuePayment}
   isLoading={isCreatingPayment}
+/>
+<FanWithdrawalModal
+  open={showWithdrawModal}
+  onClose={() => setShowWithdrawModal(false)}
+  walletBalance={withdrawalSummary.walletBalance || 0}
+  minWithdrawal={withdrawalSummary.minWithdrawal || 10}
 />
     </div>
   );
