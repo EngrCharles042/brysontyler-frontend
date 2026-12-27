@@ -679,6 +679,7 @@ export default function CreatorPreviewModal({
         onClose={() => setShowPaymentModal(false)}
         onConfirm={handleContinuePayment}
         isLoading={isCreatingPayment}
+        providers={["wallet", "chain2pay"]}
       />
 
     </div>

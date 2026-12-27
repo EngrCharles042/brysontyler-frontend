@@ -33,9 +33,12 @@ export default function PaymentMethodModal({
   isLoading = false,
   defaultProvider = "chain2pay",
 }) {
+  // Wallet only makes sense for outgoing payments (e.g. subscribe),
+  // not for incoming top-ups. Callsites that want it must opt in by
+  // passing `providers` explicitly.
   const available = providers
     ? ALL_PROVIDERS.filter((p) => providers.includes(p.key))
-    : ALL_PROVIDERS;
+    : ALL_PROVIDERS.filter((p) => p.key !== "wallet");
 
   const [selected, setSelected] = useState(defaultProvider);
 
