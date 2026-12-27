@@ -118,7 +118,7 @@ if (isLoading) {
 
       <button
   onClick={() => setShowCreators(true)}
-  className="px-6 py-3 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black transition"
+  className="w-full sm:w-auto sm:self-end px-6 py-3 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black transition"
 >
   Discover More Creators
 </button>
