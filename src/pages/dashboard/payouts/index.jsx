@@ -98,7 +98,7 @@ export default function CreatorPayoutsPage() {
 
         <button
           onClick={openWithdraw}
-          className="flex items-center gap-2 rounded-2xl bg-yellow-500 px-6 py-4 font-black text-black transition hover:bg-yellow-400"
+          className="w-full sm:w-auto sm:self-end justify-center flex items-center gap-2 rounded-2xl bg-yellow-500 px-6 py-4 font-black text-black transition hover:bg-yellow-400"
         >
           <Wallet size={18} />
           Withdraw Funds
