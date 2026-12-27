@@ -164,10 +164,11 @@ export default function AdminPayoutsPage() {
               Finance
             </p>
             <h1 className="mt-3 text-3xl sm:text-4xl font-black">
-              Creator Payout Requests
+              Payout Requests
             </h1>
             <p className="mt-3 text-zinc-500">
-              Review, approve and process creator withdrawals.
+              Review, approve and process creator earnings payouts and fan
+              wallet withdrawals.
             </p>
           </div>
         </div>
@@ -299,9 +300,12 @@ export default function AdminPayoutsPage() {
                         className="h-10 w-10 rounded-full object-cover"
                       />
                       <div>
-                        <p className="font-bold">
-                          {payout.creatorId?.name || "-"}
-                        </p>
+                        <div className="flex items-center gap-2">
+                          <p className="font-bold">
+                            {payout.creatorId?.name || "-"}
+                          </p>
+                          <KindBadge kind={payout.kind} />
+                        </div>
                         <p className="text-xs text-zinc-500">
                           {payout.creatorId?.email || ""}
                         </p>
@@ -392,9 +396,10 @@ export default function AdminPayoutsPage() {
                   className="h-14 w-14 rounded-full object-cover"
                 />
                 <div>
-                  <p className="font-black text-lg flex items-center gap-2">
+                  <p className="font-black text-lg flex items-center gap-2 flex-wrap">
                     <User size={16} className="text-zinc-500" />
                     {selectedPayout.creatorId?.name || "-"}
+                    <KindBadge kind={selectedPayout.kind} />
                   </p>
                   <p className="text-sm text-zinc-500 mt-1">
                     {selectedPayout.creatorId?.email || "-"}
@@ -696,6 +701,22 @@ function StatusBadge({ status }) {
       }`}
     >
       {status}
+    </span>
+  );
+}
+
+function KindBadge({ kind }) {
+  const resolved = kind === "fan_wallet" ? "fan_wallet" : "creator_earnings";
+  const label = resolved === "fan_wallet" ? "Fan wallet" : "Creator";
+  const style =
+    resolved === "fan_wallet"
+      ? "bg-purple-500/10 text-purple-300 border-purple-500/30"
+      : "bg-amber-500/10 text-amber-300 border-amber-500/30";
+  return (
+    <span
+      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-black uppercase tracking-wider ${style}`}
+    >
+      {label}
     </span>
   );
 }
