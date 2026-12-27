@@ -243,11 +243,6 @@ export default function CreatorAnalyticsPage() {
   />
 
   <Highlight
-    title="Average Watch Time"
-    value={analytics.watchTime || "0 mins"}
-  />
-
-  <Highlight
     title="Most Popular Live"
     value={analytics.bestLive || "No live sessions"}
   />
@@ -258,8 +253,8 @@ export default function CreatorAnalyticsPage() {
   />
 
   <Highlight
-    title="Coin Revenue"
-    value={money(analytics.coinRevenue)}
+    title="Tip Revenue"
+    value={money(analytics.tipRevenue)}
   />
 
 </div>
