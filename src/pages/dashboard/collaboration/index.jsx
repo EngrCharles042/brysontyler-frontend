@@ -95,7 +95,7 @@ const filtered = useMemo(() => {
 
        <button
   onClick={() => setShowModal(true)}
-  className="px-6 py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center gap-2"
+  className="w-full sm:w-auto sm:self-end justify-center px-6 py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-black font-black flex items-center gap-2"
 >
           <Send size={18} />
           New Request
