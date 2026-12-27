@@ -148,11 +148,22 @@ export const useStartKYC = () => {
   });
 };
 
-export const useMe = () =>
-  useQuery({
+export const useMe = () => {
+  const setUser = useAuthStore((s) => s.setUser);
+
+  return useQuery({
     queryKey: ["me"],
-    queryFn: getMe,
+    queryFn: async () => {
+      const res = await getMe();
+      if (res?.user) {
+        setUser(res.user);
+      }
+      return res;
+    },
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: true,
   });
+};
 
   import { httpPatch } from "@/lib/http";
 import { useNavigate } from "react-router-dom";

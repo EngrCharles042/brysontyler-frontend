@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useEffect } from "react";
-import { useLogout } from "@/hooks/useAuth";
+import { useLogout, useMe } from "@/hooks/useAuth";
 
 
 
@@ -32,6 +32,10 @@ export default function DashboardLayout() {
 
   const auth = useAuthStore();
   const { mutate: logout } = useLogout();
+
+  // Keeps the Zustand user fresh so admin-side changes (membership
+  // upgrade, suspension, role changes) reflect without a re-login.
+  useMe();
 
   console.log("Dashboard mounted");
   console.log(auth);
